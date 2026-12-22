@@ -44,9 +44,11 @@ public partial class RegisterPage : ContentPage
         }
 
         // Закрываем и регистрацию, и страницу входа под ней — возвращаемся в приложение.
-        await Navigation.PopModalAsync();
-        await Navigation.PopModalAsync();
-        await Navigation.PushModalAsync(new ProfilePage());
+        // Навигация берётся у Shell: у уже закрытой страницы она больше не работает.
+        var navigation = Shell.Current.Navigation;
+        await navigation.PopModalAsync();
+        await navigation.PopModalAsync();
+        await navigation.PushModalAsync(new ProfilePage());
     }
 
     private async void OnBackToLoginTapped(object sender, TappedEventArgs e)

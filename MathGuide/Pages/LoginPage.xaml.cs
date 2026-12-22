@@ -31,8 +31,10 @@ public partial class LoginPage : ContentPage
             return;
         }
 
-        await Navigation.PopModalAsync();
-        await Navigation.PushModalAsync(new ProfilePage());
+        // Навигация берётся у Shell: у уже закрытой страницы она больше не работает.
+        var navigation = Shell.Current.Navigation;
+        await navigation.PopModalAsync();
+        await navigation.PushModalAsync(new ProfilePage());
     }
 
     private async void OnGuestTapped(object sender, TappedEventArgs e)
