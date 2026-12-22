@@ -60,7 +60,8 @@ def fill(*values):
         adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
         time.sleep(1)
         adb("shell", "input", "text", value)
-        adb("shell", "input", "keyevent", "KEYCODE_ESCAPE")  # hides the keyboard
+        if b"mInputShown=true" in adb("shell", "dumpsys", "input_method"):
+            adb("shell", "input", "keyevent", "KEYCODE_BACK")  # hides the keyboard
         time.sleep(1)
 
 
@@ -117,8 +118,8 @@ tap("Məsələn: 5x")
 adb("shell", "input", "text", "5x=5x+1")
 adb("shell", "input", "keyevent", "KEYCODE_ENTER")
 find("Həlli yoxdur")
+time.sleep(2)
 shot("7-calculator")
-adb("shell", "input", "keyevent", "KEYCODE_ESCAPE")
 tap("İnkişaf")
 find("cavab")
 shot("8-progress")

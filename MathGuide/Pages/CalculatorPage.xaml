@@ -18,7 +18,7 @@
                 <!-- Поле ввода с камерой -->
                 <Border Style="{StaticResource QuestionField}">
                     <Grid ColumnDefinitions="*,Auto">
-                        <Entry Text="{Binding Question}" Placeholder="{loc:Tr Calc_Placeholder}" ReturnType="Send" MaxLength="300"
+                        <Entry x:Name="QuestionEntry" Text="{Binding Question}" Placeholder="{loc:Tr Calc_Placeholder}" ReturnType="Send" MaxLength="300"
                                ReturnCommand="{Binding SolveCommand}" SemanticProperties.Description="{loc:Tr Calc_Placeholder}" />
                         <ImageButton Grid.Column="1" Source="camera.png" WidthRequest="44" HeightRequest="44" Padding="12"
                                      BackgroundColor="Transparent" Command="{Binding TakePhotoCommand}"

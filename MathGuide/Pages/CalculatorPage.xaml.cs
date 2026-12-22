@@ -8,5 +8,12 @@ public partial class CalculatorPage : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
+
+        // The keyboard would cover the steps.
+        viewModel.PropertyChanged += async (_, e) =>
+        {
+            if (e.PropertyName == nameof(CalculatorViewModel.HasResult) && viewModel.HasResult)
+                await QuestionEntry.HideSoftInputAsync(CancellationToken.None);
+        };
     }
 }
