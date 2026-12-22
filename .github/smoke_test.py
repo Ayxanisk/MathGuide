@@ -46,6 +46,18 @@ def find(text, timeout=40):
     sys.exit(f"'{text}' did not appear")
 
 
+def find_in_formula_view(text):
+    """Like find. The web view sometimes reports no text to uiautomator until it is scrolled."""
+    for _ in range(5):
+        if any(node.get(name, "").startswith(text) for node in nodes() for name in ("text", "content-desc")):
+            return
+        adb("shell", "input", "swipe", "540", "1100", "540", "900", "300")
+        time.sleep(2)
+        adb("shell", "input", "swipe", "540", "900", "540", "1100", "300")
+        time.sleep(2)
+    find(text)
+
+
 def tap(text):
     left, top, right, bottom = map(int, re.findall(r"\d+", find(text).get("bounds")))
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
@@ -83,7 +95,7 @@ shot("2-lessons")
 tap("Ədədlər və hesab")
 tap("Adi kəsrlər")
 find("Test həll et")
-find("Əsas xassə")  # inside the formula view
+find_in_formula_view("Əsas xassə")
 time.sleep(3)
 shot("3-topic")
 
@@ -99,7 +111,7 @@ tap("Məsələlər")
 tap("Hesabla")
 tap("İpucu göstər")
 tap("Həlli göstər")
-find("Addım-addım həll")
+find_in_formula_view("Addım-addım həll")
 time.sleep(3)
 shot("5-solution")
 adb("shell", "input", "keyevent", "KEYCODE_BACK")
