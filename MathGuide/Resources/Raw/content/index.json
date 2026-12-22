@@ -81,6 +81,15 @@
   ],
   "documents": [
     {
+      "id": "fractions-ru",
+      "title": {
+        "az": "Adi, onluq və dövri kəsrlər",
+        "ru": "Обыкновенные, десятичные и периодические дроби"
+      },
+      "file": "pdf/grade-05/fractions-ru.pdf",
+      "language": "ru"
+    },
+    {
       "id": "powers-ru",
       "title": {
         "az": "Qüvvətin xassələri",

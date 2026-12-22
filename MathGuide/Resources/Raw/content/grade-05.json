@@ -207,6 +207,9 @@
           ]
         }
       ],
+      "documents": [
+        "fractions-ru"
+      ],
       "problems": [
         {
           "id": "5-02-1",
