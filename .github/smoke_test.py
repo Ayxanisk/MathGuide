@@ -35,7 +35,8 @@ def find(text, timeout=40):
         labels = [(label.casefold(), node) for node in nodes() for label in (node.get("text", ""), node.get("content-desc", ""))]
         matches = [(label, node) for label, node in labels if label.startswith(text.casefold())]
         if matches:
-            return min(matches, key=lambda match: len(match[0]))[1]  # an exact label wins over a longer one
+            # An exact label wins over a longer one, and a button over a title with the same text.
+            return min(matches, key=lambda match: (len(match[0]), match[1].get("clickable") != "true"))[1]
         time.sleep(1)
     shot("failure")
     print("On screen:", [n.get("text") or n.get("content-desc") for n in nodes() if n.get("text") or n.get("content-desc")])
