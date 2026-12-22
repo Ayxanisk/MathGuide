@@ -40,7 +40,9 @@ def find(text, timeout=40):
         time.sleep(1)
     shot("failure")
     print("On screen:", [n.get("text") or n.get("content-desc") for n in nodes() if n.get("text") or n.get("content-desc")])
-    print(adb("logcat", "-d", "-t", "400", "AndroidRuntime:E", "DOTNET:V", "mono-rt:E", "*:S", check=False).decode("utf-8", "replace"))
+    (output / "logcat.txt").write_bytes(adb("logcat", "-d", "-b", "all", check=False))
+    print(adb("logcat", "-d", "-b", "crash", check=False).decode("utf-8", "replace")[-6000:])
+    print(adb("shell", "dumpsys", "activity", "exit-info", PACKAGE, check=False).decode("utf-8", "replace")[:3000])
     sys.exit(f"'{text}' did not appear")
 
 
@@ -84,12 +86,14 @@ find("Əsas xassə")  # inside the formula view
 time.sleep(3)
 shot("3-topic")
 
-tap("Test həll et")
-find("Sual 1/3")
-time.sleep(3)
-shot("4-quiz")
-adb("shell", "input", "keyevent", "KEYCODE_BACK")
-tap("Testdən çıx")
+# The questions come in random order, so several visits show both answer buttons and the answer field.
+for visit in range(1, 6):
+    tap("Test həll et")
+    find("Sual 1/3")
+    time.sleep(3)
+    shot(f"4-quiz-{visit}")
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    tap("Testdən çıx")
 tap("Məsələlər")
 tap("Hesabla")
 tap("İpucu göstər")
