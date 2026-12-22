@@ -42,7 +42,7 @@
                 <!-- Классы 1–11 -->
                 <VerticalStackLayout Spacing="12">
                     <Label Style="{StaticResource SectionTitle}" Text="{loc:Tr Home_ChooseGrade}" />
-                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <c:ChipScrollView>
                     <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Grades}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="m:GradeChip">
@@ -58,7 +58,7 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </HorizontalStackLayout>
-                </ScrollView>
+                </c:ChipScrollView>
                 </VerticalStackLayout>
 
                 <!-- Продолжить изучение -->

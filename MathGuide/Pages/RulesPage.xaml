@@ -12,7 +12,7 @@
     <Grid RowDefinitions="Auto,Auto,*">
         <c:HeaderView Title="{loc:Tr Tab_Lessons}" />
         <ContentView Grid.Row="1" Padding="20,0,20,8">
-                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <c:ChipScrollView>
                     <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Grades}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="m:GradeChip">
@@ -28,7 +28,7 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </HorizontalStackLayout>
-                </ScrollView>
+                </c:ChipScrollView>
         </ContentView>
 
         <!-- ───── Карточки разделов ───── -->
