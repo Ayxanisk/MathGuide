@@ -32,9 +32,10 @@ def find(text, timeout=40):
     """Waits for a node whose text or description starts with the text."""
     deadline = time.time() + timeout
     while time.time() < deadline:
-        for node in nodes():
-            if any(node.get(name, "").casefold().startswith(text.casefold()) for name in ("text", "content-desc")):
-                return node
+        labels = [(label.casefold(), node) for node in nodes() for label in (node.get("text", ""), node.get("content-desc", ""))]
+        matches = [(label, node) for label, node in labels if label.startswith(text.casefold())]
+        if matches:
+            return min(matches, key=lambda match: len(match[0]))[1]  # an exact label wins over a longer one
         time.sleep(1)
     shot("failure")
     print("On screen:", [n.get("text") or n.get("content-desc") for n in nodes() if n.get("text") or n.get("content-desc")])
@@ -46,6 +47,18 @@ def tap(text):
     left, top, right, bottom = map(int, re.findall(r"\d+", find(text).get("bounds")))
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
     time.sleep(2)
+
+
+def fill(*values):
+    """Types the values into the text fields of the current screen, from top to bottom."""
+    for index, value in enumerate(values):
+        field = [node for node in nodes() if node.get("class") == "android.widget.EditText"][index]
+        left, top, right, bottom = map(int, re.findall(r"\d+", field.get("bounds")))
+        adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+        time.sleep(1)
+        adb("shell", "input", "text", value)
+        adb("shell", "input", "keyevent", "KEYCODE_ESCAPE")  # hides the keyboard
+        time.sleep(1)
 
 
 def shot(name):
@@ -104,5 +117,20 @@ adb("shell", "input", "keyevent", "KEYCODE_ESCAPE")
 tap("İnkişaf")
 find("cavab")
 shot("8-progress")
+
+# Create an account, sign out and sign in again.
+tap("Profil")
+tap("Qeydiyyatdan keç")
+find("Artıq hesabın var?")
+fill("Test", "test@example.com", "secret1", "secret1")
+tap("Qeydiyyatdan keç")
+find("Şəxsi məlumat")
+shot("9-profile")
+tap("Hesabdan çıx")
+tap("Profil")
+find("Hesabın yoxdur?")
+fill("TEST@example.com", "secret1")
+tap("Daxil ol")
+find("Şəxsi məlumat")
 
 print("All screens opened.")
