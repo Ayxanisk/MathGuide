@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:MathGuide.Controls"
+             xmlns:loc="clr-namespace:MathGuide.Localization"
+             xmlns:m="clr-namespace:MathGuide.Models"
+             xmlns:vm="clr-namespace:MathGuide.ViewModels"
+             x:Class="MathGuide.Pages.QuizResultPage"
+             x:Name="PageRoot"
+             x:DataType="vm:QuizResultViewModel"
+             Title="{loc:Tr Result_Title}">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <VerticalStackLayout Padding="20,12" Spacing="8" MaximumWidthRequest="820">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                <Label Text="{Binding Score}" FontSize="44" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                <Label Text="/ 100" FontSize="18" VerticalOptions="End" Margin="0,0,0,10" TextColor="{StaticResource TextSecondary}" />
+            </HorizontalStackLayout>
+            <ProgressBar Progress="{Binding ScoreShare}" ProgressColor="{StaticResource Primary}" />
+            <Label Text="{Binding Summary}" HorizontalTextAlignment="Center" TextColor="{StaticResource TextPrimary}" />
+            <Label Text="{Binding Note}" HorizontalTextAlignment="Center" Style="{StaticResource Caption}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Questions}" SelectionMode="None" Margin="20,8" MaximumWidthRequest="820">
+            <CollectionView.EmptyView>
+                <Label Text="" Style="{StaticResource Caption}" FontSize="14" Padding="24"
+                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:LinkItem">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,10" SemanticProperties.Description="{Binding Title}">
+                        <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:QuizResultViewModel}}, x:DataType=vm:QuizResultViewModel}"
+                                                          CommandParameter="{Binding Id}" />
+                                </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Title}" TextColor="{StaticResource TextPrimary}" FontSize="15"
+                                       MaxLines="3" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Subtitle}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Image Grid.Column="1" Source="chevron.png" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Grid.Row="2" Text="{loc:Tr Common_Done}" Command="{Binding DoneCommand}" Style="{StaticResource PrimaryAction}"
+                Margin="20,8,20,16" MaximumWidthRequest="720" />
+    </Grid>
+</ContentPage>

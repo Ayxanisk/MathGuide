@@ -1,28 +1,42 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:loc="clr-namespace:MathGuide.Localization"
        xmlns:pages="clr-namespace:MathGuide.Pages"
        x:Class="MathGuide.AppShell"
        FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="{StaticResource PageBg}"
+       Shell.ForegroundColor="{StaticResource Primary}"
+       Shell.TitleColor="{StaticResource TextPrimary}"
        Shell.TabBarBackgroundColor="{StaticResource Surface}"
        Shell.TabBarForegroundColor="{StaticResource Primary}"
        Shell.TabBarTitleColor="{StaticResource Primary}"
        Shell.TabBarUnselectedColor="{StaticResource TextMuted}">
 
     <TabBar>
-        <ShellContent Title="Главная"
+        <ShellContent Title="{loc:Tr Tab_Home}"
                       Icon="home.png"
                       Route="home"
                       ContentTemplate="{DataTemplate pages:HomePage}" />
 
-        <ShellContent Title="Правила"
+        <ShellContent Title="{loc:Tr Tab_Lessons}"
                       Icon="book.png"
                       Route="rules"
                       ContentTemplate="{DataTemplate pages:RulesPage}" />
 
-        <ShellContent Title="Калькулятор"
+        <ShellContent Title="{loc:Tr Tab_Tests}"
+                      Icon="quiz.png"
+                      Route="tests"
+                      ContentTemplate="{DataTemplate pages:QuizSetupPage}" />
+
+        <ShellContent Title="{loc:Tr Tab_Calculator}"
                       Icon="calculator.png"
                       Route="calc"
                       ContentTemplate="{DataTemplate pages:CalculatorPage}" />
+
+        <ShellContent Title="{loc:Tr Tab_Progress}"
+                      Icon="chart.png"
+                      Route="progress"
+                      ContentTemplate="{DataTemplate pages:ProgressPage}" />
     </TabBar>
 </Shell>

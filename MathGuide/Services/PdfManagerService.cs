@@ -2,23 +2,24 @@ namespace MathGuide.Services;
 
 public sealed class PdfManagerService
 {
-    public async Task<string> GetPdfFilePathAsync(string fileName, CancellationToken ct = default)
+    /// <summary>Copies a bundled PDF to the cache, because other apps cannot open files inside the package.</summary>
+    public async Task<string> GetPdfFilePathAsync(string packagePath, CancellationToken ct = default)
     {
-        if (string.IsNullOrWhiteSpace(fileName))
-            throw new ArgumentException("Имя PDF-файла не задано.", nameof(fileName));
+        if (string.IsNullOrWhiteSpace(packagePath))
+            throw new ArgumentException("PDF path is empty.", nameof(packagePath));
 
-        var safeFileName = Path.GetFileName(fileName);
-        if (!string.Equals(safeFileName, fileName, StringComparison.Ordinal))
-            throw new ArgumentException("Недопустимое имя PDF-файла.", nameof(fileName));
-
-        var cachePath = Path.Combine(FileSystem.CacheDirectory, safeFileName);
+        // The build number is in the folder name so that an app update replaces old copies.
+        var folder = Path.Combine(FileSystem.CacheDirectory, $"pdf-{AppInfo.Current.BuildString}");
+        var cachePath = Path.Combine(folder, packagePath.Replace('/', '_'));
         if (File.Exists(cachePath))
             return cachePath;
 
-        await using var source = await FileSystem.OpenAppPackageFileAsync(safeFileName);
-        await using var destination = new FileStream(
-            cachePath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, useAsync: true);
-        await source.CopyToAsync(destination, ct);
+        Directory.CreateDirectory(folder);
+        var partialPath = cachePath + ".part";
+        await using (var source = await FileSystem.OpenAppPackageFileAsync(packagePath))
+        await using (var destination = File.Create(partialPath))
+            await source.CopyToAsync(destination, ct);
+        File.Move(partialPath, cachePath, overwrite: true);
         return cachePath;
     }
 }

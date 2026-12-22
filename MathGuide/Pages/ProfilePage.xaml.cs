@@ -1,3 +1,4 @@
+using MathGuide.Localization;
 using MathGuide.Services;
 
 namespace MathGuide.Pages;
@@ -17,18 +18,29 @@ public partial class ProfilePage : ContentPage
 
     private async void OnChangeAvatarTapped(object sender, TappedEventArgs e)
     {
-        var photo = await MediaPicker.Default.PickPhotoAsync();
-        if (photo is null)
-            return;
+        try
+        {
+            if (await MediaPicker.Default.PickPhotoAsync() is not { } photo)
+                return;
 
-        var extension = Path.GetExtension(photo.FileName);
-        var targetPath = Path.Combine(FileSystem.Current.AppDataDirectory, $"profile-avatar{extension}");
-        await using var source = await photo.OpenReadAsync();
-        await using var target = File.Create(targetPath);
-        await source.CopyToAsync(target);
+            // A new name every time: image controls cache by path. The id keeps accounts apart.
+            var previous = UserSession.AvatarPath;
+            var targetPath = Path.Combine(FileSystem.Current.AppDataDirectory,
+                $"avatar-{UserSession.UserId}-{DateTime.UtcNow.Ticks}{Path.GetExtension(photo.FileName)}");
+            await using (var source = await photo.OpenReadAsync())
+            await using (var target = File.Create(targetPath))
+                await source.CopyToAsync(target);
 
-        await UserSession.SetAvatarPathAsync(targetPath);
-        AvatarImage.Source = targetPath;
+            await UserSession.SetAvatarPathAsync(targetPath);
+            AvatarImage.Source = targetPath;
+            if (Path.GetFileName(previous).StartsWith($"avatar-{UserSession.UserId}-", StringComparison.Ordinal))
+                File.Delete(previous);
+        }
+        catch (Exception exception)
+        {
+            System.Diagnostics.Debug.WriteLine(exception);
+            await DisplayAlert(L.T("Common_Failed"), L.T("Profile_PhotoFailed"), L.T("Common_Ok"));
+        }
     }
 
     private async void OnSaveProfileTapped(object sender, TappedEventArgs e)
@@ -37,7 +49,7 @@ public partial class ProfilePage : ContentPage
         var email = EmailEntry.Text?.Trim();
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(email))
         {
-            await DisplayAlert("Проверь поля", "Заполни имя и email.", "Ок");
+            await DisplayAlert(L.T("Account_CheckFields"), L.T("Account_FillName"), L.T("Common_Ok"));
             return;
         }
 
@@ -47,10 +59,10 @@ public partial class ProfilePage : ContentPage
         }
         catch (Exception exception)
         {
-            await DisplayAlert("Не удалось сохранить", exception.Message, "Ок");
+            await DisplayAlert(L.T("Common_Failed"), exception.Message, L.T("Common_Ok"));
             return;
         }
-        await DisplayAlert("Сохранено", "Данные профиля обновлены.", "Ок");
+        await DisplayAlert(L.T("Profile_Saved"), L.T("Profile_SavedText"), L.T("Common_Ok"));
     }
 
     private async void OnChangePasswordTapped(object sender, TappedEventArgs e)
@@ -58,13 +70,13 @@ public partial class ProfilePage : ContentPage
         var password = PasswordEntry.Text;
         if (string.IsNullOrWhiteSpace(password) || password.Length < 6)
         {
-            await DisplayAlert("Слишком короткий пароль", "Пароль должен содержать минимум 6 символов.", "Ок");
+            await DisplayAlert(L.T("Account_CheckFields"), L.T("Account_ShortPassword"), L.T("Common_Ok"));
             return;
         }
 
         if (password != ConfirmPasswordEntry.Text)
         {
-            await DisplayAlert("Пароли не совпадают", "Проверь оба поля с паролем.", "Ок");
+            await DisplayAlert(L.T("Account_CheckFields"), L.T("Account_Mismatch"), L.T("Common_Ok"));
             return;
         }
 
@@ -74,12 +86,12 @@ public partial class ProfilePage : ContentPage
         }
         catch (Exception exception)
         {
-            await DisplayAlert("Не удалось изменить пароль", exception.Message, "Ок");
+            await DisplayAlert(L.T("Common_Failed"), exception.Message, L.T("Common_Ok"));
             return;
         }
         PasswordEntry.Text = string.Empty;
         ConfirmPasswordEntry.Text = string.Empty;
-        await DisplayAlert("Сохранено", "Пароль успешно изменён.", "Ок");
+        await DisplayAlert(L.T("Profile_Saved"), L.T("Profile_PasswordChanged"), L.T("Common_Ok"));
     }
 
     private async void OnLogoutTapped(object sender, TappedEventArgs e)

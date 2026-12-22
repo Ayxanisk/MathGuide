@@ -1,50 +1,59 @@
-using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MathGuide.Localization;
 using MathGuide.Models;
+using MathGuide.Progress;
 using MathGuide.Services;
 
 namespace MathGuide.ViewModels;
 
-public class HomeViewModel
+public partial class HomeViewModel(ContentService content, ProgressStore progress) : PageViewModel
 {
-    public string UserName => UserSession.IsAuthenticated ? UserSession.Name : "Айхан";
-    public int Points { get; } = 300;
-    public int WeeklyGoal { get; } = 500;
-    public int NewTopicsCount { get; } = 4;
+    private const int CardCount = 4;
 
-    public ObservableCollection<RuleCard> ContinueList { get; } = new()
+    [ObservableProperty] private string _greeting = L.T("Home_Hello");
+    [ObservableProperty] private string _streakText = "";
+    [ObservableProperty] private int _points;
+    [ObservableProperty] private double _goalProgress;
+    [ObservableProperty] private string _goalText = "";
+    [ObservableProperty] private string _cardsTitle = "";
+    [ObservableProperty] private IReadOnlyList<TopicCard> _cards = [];
+    [ObservableProperty] private IReadOnlyList<GradeChip> _grades = [];
+
+    protected override async Task OnLoadAsync()
     {
-        new RuleCard
-        {
-            Title = "Формулы сокращённого умножения",
-            Section = "Алгебра", SectionColor = Color.FromArgb("#4F5BD5"),
-            Meta = "12 формул", Progress = 0.6
-        },
-        new RuleCard
-        {
-            Title = "Признаки равенства треугольников",
-            Section = "Геометрия", SectionColor = Color.FromArgb("#F0453C"),
-            Meta = "3 признака", Progress = 0.35
-        },
-        new RuleCard
-        {
-            Title = "Основные тригонометрические тождества",
-            Section = "Тригонометрия", SectionColor = Color.FromArgb("#B93EC9"),
-            Meta = "9 формул", Progress = 0.8
-        },
-        new RuleCard
-        {
-            Title = "Действия с обыкновенными дробями",
-            Section = "Арифметика", SectionColor = Color.FromArgb("#C09257"),
-            Meta = "6 правил", Progress = 1.0
-        },
-    };
+        await UserSession.InitializeAsync();
+        var library = await content.GetLibraryAsync();
+        var answers = await progress.GetAnswersAsync(UserSession.UserId);
+        var statistics = ProgressStatistics.Compute(answers, DateTime.UtcNow, TimeZoneInfo.Local);
 
-    public ObservableCollection<SectionChip> Sections { get; } = new()
+        Greeting = UserSession.IsAuthenticated ? L.T("Home_HelloName", UserSession.Name) : L.T("Home_Hello");
+        StreakText = statistics.CurrentStreak > 0 ? L.T("Home_Streak", statistics.CurrentStreak) : L.T("Home_NoStreak");
+        Points = statistics.WeeklyPoints;
+        GoalProgress = Math.Min(1, (double)Points / ProgressStatistics.WeeklyGoal);
+        GoalText = Points >= ProgressStatistics.WeeklyGoal
+            ? L.T("Home_GoalDone")
+            : L.T("Home_Goal", ProgressStatistics.WeeklyGoal - Points, ProgressStatistics.WeeklyGoal);
+        Grades = Texts.GradeChips(AppSettings.Grade);
+
+        var recent = (await progress.GetRecentTopicsAsync(UserSession.UserId, CardCount))
+            .Select(visit => library.FindTopic(visit.TopicId)).OfType<Content.TopicEntry>().ToList();
+        CardsTitle = L.T(recent.Count > 0 ? "Home_Continue" : "Home_Start");
+        if (recent.Count == 0)
+            recent = library.GetTopics(AppSettings.Grade).Take(CardCount).ToList();
+        Cards = recent.Select(entry => Texts.Card(entry, library, answers)).ToList();
+    }
+
+    [RelayCommand]
+    private Task OpenTopicAsync(string id) => Nav.TopicAsync(id);
+
+    [RelayCommand]
+    private Task OpenGradeAsync(int grade)
     {
-        new SectionChip { Title = "Арифметика",    Background = (Brush)Application.Current!.Resources["GradIndigo"] },
-        new SectionChip { Title = "Алгебра",       Background = (Brush)Application.Current!.Resources["GradFire"] },
-        new SectionChip { Title = "Геометрия",     Background = (Brush)Application.Current!.Resources["GradMagenta"] },
-        new SectionChip { Title = "Тригонометрия", Background = (Brush)Application.Current!.Resources["GradGold"] },
-    };
+        AppSettings.Grade = grade;
+        return Nav.TabAsync("rules");
+    }
 
+    [RelayCommand]
+    private Task PractiseAsync() => Nav.TabAsync("tests");
 }

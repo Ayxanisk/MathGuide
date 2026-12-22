@@ -1,30 +1,20 @@
-using MathGuide.Services;
 using MathGuide.ViewModels;
 
 namespace MathGuide.Pages;
 
 public partial class HomePage : ContentPage
 {
-    public HomePage()
+    private readonly HomeViewModel _viewModel;
+
+    public HomePage(HomeViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new HomeViewModel();
+        BindingContext = _viewModel = viewModel;
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        BindingContext = new HomeViewModel();
-    }
-
-    private async void OnSolveTapped(object sender, TappedEventArgs e)
-        => await Shell.Current.GoToAsync("//calc");
-
-    private async void OnProfileTapped(object sender, TappedEventArgs e)
-    {
-        if (UserSession.IsAuthenticated)
-            await Navigation.PushModalAsync(new ProfilePage());
-        else
-            await Navigation.PushModalAsync(new LoginPage());
+        await _viewModel.LoadAsync();
     }
 }

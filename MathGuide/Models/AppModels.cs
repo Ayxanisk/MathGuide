@@ -1,43 +1,38 @@
 namespace MathGuide.Models;
 
-/// <summary>Крупная карточка раздела на странице «Правила».</summary>
+/// <summary>Крупная карточка раздела на странице «Уроки».</summary>
 public class MathSection
 {
+    public string Id { get; set; } = "";
     public string Title { get; set; } = "";
     public string Subtitle { get; set; } = "";
-    public int RuleCount { get; set; }
     public Brush Background { get; set; } = Brush.Default;
     /// <summary>Сдвиг карточки влево/вправо — даёт «лесенку», как в макете.</summary>
     public Thickness Offset { get; set; } = new(0);
 }
 
-/// <summary>Маленькая плитка раздела (сетка 2×2).</summary>
-public class SectionChip
+/// <summary>Кнопка выбора класса.</summary>
+public sealed record GradeChip(int Grade, string Title, bool IsSelected);
+
+/// <summary>Карточка темы: в списках и в блоке «Продолжить».</summary>
+public sealed record TopicCard
 {
-    public string Title { get; set; } = "";
-    public Brush Background { get; set; } = Brush.Default;
+    public string Id { get; init; } = "";
+    public string Title { get; init; } = "";
+    public string Summary { get; init; } = "";
+    public string Section { get; init; } = "";
+    public string Meta { get; init; } = "";
+    public double Progress { get; init; }
 }
 
-/// <summary>Карточка правила/темы в списке «Продолжить».</summary>
-public class RuleCard
-{
-    public string Title { get; set; } = "";
-    public string Section { get; set; } = "";
-    public Color SectionColor { get; set; } = Colors.Gray;
-    public string Meta { get; set; } = "";
-    public double Progress { get; set; }
-}
+/// <summary>Строка со ссылкой на тему или задачу.</summary>
+public sealed record LinkItem(string Id, string Title, string Subtitle, bool IsTopic = false);
 
-/// <summary>Часто задаваемый вопрос на странице калькулятора.</summary>
-public class FaqItem
-{
-    public string Question { get; set; } = "";
-}
+/// <summary>Оценка письменного задания: доля балла и подпись.</summary>
+public sealed record MarkChoice(double Value, string Title);
 
-/// <summary>Результат разбора задачи умным калькулятором.</summary>
-public class SolutionResult
+/// <summary>Пункт списка выбора: значение и подпись.</summary>
+public sealed record Choice<T>(T Value, string Title)
 {
-    public string Recognized { get; set; } = "";
-    public string Answer { get; set; } = "";
-    public List<string> Steps { get; set; } = new();
+    public override string ToString() => Title;
 }

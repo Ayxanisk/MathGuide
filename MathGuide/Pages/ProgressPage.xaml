@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:MathGuide.Controls"
+             xmlns:loc="clr-namespace:MathGuide.Localization"
+             xmlns:m="clr-namespace:MathGuide.Models"
+             xmlns:vm="clr-namespace:MathGuide.ViewModels"
+             x:Class="MathGuide.Pages.ProgressPage"
+             x:Name="PageRoot"
+             x:DataType="vm:ProgressViewModel"
+             Shell.NavBarIsVisible="False">
+    <Grid RowDefinitions="Auto,*">
+        <c:HeaderView Title="{loc:Tr Tab_Progress}" />
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,4,20,28" Spacing="20" MaximumWidthRequest="860">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Answers}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            <Label Text="{loc:Tr Progress_Answers}" Style="{StaticResource Caption}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Grid.Row="0" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Accuracy}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            <Label Text="{loc:Tr Progress_Accuracy}" Style="{StaticResource Caption}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="0" Grid.Row="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Streak}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            <Label Text="{loc:Tr Progress_Streak}" Style="{StaticResource Caption}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Grid.Row="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding BestStreak}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            <Label Text="{loc:Tr Progress_BestStreak}" Style="{StaticResource Caption}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Label Text="{loc:Tr Progress_Empty}" Style="{StaticResource Caption}" FontSize="14" HorizontalTextAlignment="Center">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding HasAnswers}" Value="True">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+
+                <VerticalStackLayout IsVisible="{Binding HasWeakTopics}" Spacing="10">
+                    <Label Text="{loc:Tr Progress_Weak}" Style="{StaticResource SectionTitle}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding WeakTopics}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="m:TopicCard">
+                                <Border Style="{StaticResource Card}" Margin="0,0,0,12" SemanticProperties.Description="{Binding Title}"
+                                        SemanticProperties.Hint="{loc:Tr Topic_OpenHint}">
+                                    <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenTopicCommand, Source={RelativeSource AncestorType={x:Type vm:ProgressViewModel}}, x:DataType=vm:ProgressViewModel}"
+                                                          CommandParameter="{Binding Id}" />
+                                </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="{Binding Title}" Style="{StaticResource SectionTitle}" />
+                                        <Label Text="{Binding Section}" Style="{StaticResource Caption}" />
+                                        <ProgressBar Progress="{Binding Progress}" ProgressColor="{StaticResource Primary}" />
+                                        <Label Text="{Binding Meta}" Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding HasAnswers}" Spacing="10">
+                    <Label Text="{loc:Tr Progress_Topics}" Style="{StaticResource SectionTitle}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Topics}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="m:TopicCard">
+                                <Border Style="{StaticResource Card}" Margin="0,0,0,12" SemanticProperties.Description="{Binding Title}"
+                                        SemanticProperties.Hint="{loc:Tr Topic_OpenHint}">
+                                    <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenTopicCommand, Source={RelativeSource AncestorType={x:Type vm:ProgressViewModel}}, x:DataType=vm:ProgressViewModel}"
+                                                          CommandParameter="{Binding Id}" />
+                                </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="{Binding Title}" Style="{StaticResource SectionTitle}" />
+                                        <Label Text="{Binding Section}" Style="{StaticResource Caption}" />
+                                        <ProgressBar Progress="{Binding Progress}" ProgressColor="{StaticResource Primary}" />
+                                        <Label Text="{Binding Meta}" Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding HasHistory}" Spacing="10">
+                    <Label Text="{loc:Tr Progress_History}" Style="{StaticResource SectionTitle}" />
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding History}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="m:LinkItem">
+                                <Border Style="{StaticResource Card}">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="{Binding Title}" TextColor="{StaticResource TextPrimary}" FontSize="15" />
+                                        <Label Text="{Binding Subtitle}" Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Настройки и резервная копия -->
+                <Border Style="{StaticResource Card}" Padding="18">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{loc:Tr Progress_Settings}" Style="{StaticResource SectionTitle}" />
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{loc:Tr Progress_Language}" Style="{StaticResource FieldLabel}" />
+                            <Picker ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" MinimumHeightRequest="48"
+                                    SemanticProperties.Description="{loc:Tr Progress_Language}" />
+                        </VerticalStackLayout>
+                        <Label Text="{loc:Tr Progress_BackupText}" Style="{StaticResource Caption}" FontSize="13" />
+                        <Button Text="{loc:Tr Progress_Export}" Command="{Binding ExportCommand}" Style="{StaticResource SecondaryAction}" />
+                        <Button Text="{loc:Tr Progress_Import}" Command="{Binding ImportCommand}" Style="{StaticResource SecondaryAction}" />
+                        <Button Text="{loc:Tr Progress_Clear}" Command="{Binding ClearCommand}" Style="{StaticResource SecondaryAction}"
+                                TextColor="{StaticResource Wrong}" BorderColor="{StaticResource Wrong}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+        <c:StateView Grid.Row="1" />
+    </Grid>
+</ContentPage>

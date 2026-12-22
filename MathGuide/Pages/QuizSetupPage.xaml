@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:MathGuide.Controls"
+             xmlns:loc="clr-namespace:MathGuide.Localization"
+             xmlns:m="clr-namespace:MathGuide.Models"
+             xmlns:vm="clr-namespace:MathGuide.ViewModels"
+             x:Class="MathGuide.Pages.QuizSetupPage"
+             x:Name="PageRoot"
+             x:DataType="vm:QuizSetupViewModel"
+             Shell.NavBarIsVisible="False">
+    <Grid RowDefinitions="Auto,*">
+        <c:HeaderView Title="{loc:Tr Tab_Tests}" />
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,4,20,28" Spacing="20" MaximumWidthRequest="720">
+
+                <!-- Тренировка -->
+                <Border Style="{StaticResource Card}" Padding="18">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{loc:Tr Quiz_Practice}" Style="{StaticResource SectionTitle}" />
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{loc:Tr Quiz_Grade}" Style="{StaticResource FieldLabel}" />
+                            <Picker ItemsSource="{Binding Grades}" SelectedItem="{Binding Grade}" MinimumHeightRequest="48"
+                                    SemanticProperties.Description="{loc:Tr Quiz_Grade}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{loc:Tr Quiz_Topic}" Style="{StaticResource FieldLabel}" />
+                            <Picker ItemsSource="{Binding Topics}" SelectedItem="{Binding Topic}" MinimumHeightRequest="48"
+                                    SemanticProperties.Description="{loc:Tr Quiz_Topic}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{loc:Tr Quiz_Difficulty}" Style="{StaticResource FieldLabel}" />
+                            <Picker ItemsSource="{Binding Difficulties}" SelectedItem="{Binding Difficulty}" MinimumHeightRequest="48"
+                                    SemanticProperties.Description="{loc:Tr Quiz_Difficulty}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{loc:Tr Quiz_Count}" Style="{StaticResource FieldLabel}" />
+                            <Picker ItemsSource="{Binding Counts}" SelectedItem="{Binding Count}" MinimumHeightRequest="48"
+                                    SemanticProperties.Description="{loc:Tr Quiz_Count}" />
+                        </VerticalStackLayout>
+                        <Label Text="{Binding Available}" Style="{StaticResource Caption}" FontSize="13" />
+                        <Button Text="{loc:Tr Quiz_Start}" Command="{Binding StartPracticeCommand}" IsEnabled="{Binding CanStart}"
+                                Style="{StaticResource PrimaryAction}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label Text="{loc:Tr Quiz_VerifiedOnly}" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" IsToggled="{Binding VerifiedOnly}" OnColor="{StaticResource Primary}"
+                            SemanticProperties.Description="{loc:Tr Quiz_VerifiedOnly}" />
+                </Grid>
+
+                <!-- Экзамены -->
+                <Label Text="{loc:Tr Quiz_Exams}" Style="{StaticResource SectionTitle}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Exams}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ExamCard">
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="{Binding Title}" Style="{StaticResource SectionTitle}" />
+                                    <Label Text="{Binding Description}" Style="{StaticResource Caption}" FontSize="13" />
+                                    <Button Text="{loc:Tr Quiz_Start}" Style="{StaticResource SecondaryAction}" HorizontalOptions="Start"
+                                            Command="{Binding StartExamCommand, Source={RelativeSource AncestorType={x:Type vm:QuizSetupViewModel}}, x:DataType=vm:QuizSetupViewModel}" CommandParameter="{Binding Id}"
+                                            SemanticProperties.Hint="{Binding Title}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+        <c:StateView Grid.Row="1" />
+    </Grid>
+</ContentPage>
