@@ -144,6 +144,8 @@ fill("Test", "test@example.com", "secret1", "secret1")
 tap("Qeydiyyatdan keç")
 find("Şəxsi məlumat")
 shot("9-profile")
+adb("shell", "input", "swipe", "540", "1700", "540", "500", "300")  # the button is below the fold
+time.sleep(2)
 tap("Hesabdan çıx")
 tap("Profil")
 find("Hesabın yoxdur?")
