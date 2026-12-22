@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "grade": 3,
+  "topics": [
+    {
+      "id": "g03-multiplication-table",
+      "section": "arithmetic",
+      "title": {
+        "az": "Vurma cədvəli və bölmə",
+        "ru": "Таблица умножения и деление"
+      },
+      "summary": {
+        "az": "Cədvəl daxilində vurma, bölmə və qalıq.",
+        "ru": "Табличное умножение, деление и остаток."
+      },
+      "subtopics": [
+        {
+          "id": "g03-multiplication-table-1",
+          "title": {
+            "az": "Vurma cədvəli",
+            "ru": "Таблица умножения"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "9-a qədər ədədlərin hasillərini əzbər bilmək lazımdır. Çətin hasili asan hissələrə bölmək olar."
+            },
+            {
+              "kind": "example",
+              "text": "$7 \\cdot 8 = 7 \\cdot 4 + 7 \\cdot 4 = 28 + 28 = 56$"
+            }
+          ]
+        },
+        {
+          "id": "g03-multiplication-table-2",
+          "title": {
+            "az": "Qalıqlı bölmə",
+            "ru": "Деление с остатком"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Ədəd tam bölünməyəndə qalıq alınır. Qalıq həmişə böləndən kiçikdir."
+            },
+            {
+              "kind": "formula",
+              "text": "$$a = b \\cdot q + r, \\quad r < b$$"
+            },
+            {
+              "kind": "example",
+              "text": "$23 : 5 = 4$ (qalıq 3), çünki $5 \\cdot 4 + 3 = 23$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "3-01-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $6 \\cdot 9$",
+          "answers": [
+            "54"
+          ],
+          "answer": "54",
+          "hints": [
+            "$6 \\cdot 10$ hasilindən başla."
+          ],
+          "steps": [
+            {
+              "text": "$6 \\cdot 10 = 60$"
+            },
+            {
+              "text": "$60 - 6 = 54$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "3-01-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "$38 : 7$ bölməsində qalıq neçədir?",
+          "answers": [
+            "3"
+          ],
+          "answer": "3",
+          "hints": [
+            "38-dən kiçik və 7-yə bölünən ən böyük ədədi tap."
+          ],
+          "steps": [
+            {
+              "text": "$7 \\cdot 5 = 35$",
+              "rule": "Qalıq böləndən kiçik olmalıdır."
+            },
+            {
+              "text": "$38 - 35 = 3$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "3-01-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "50 şagird 8 nəfərlik maşınlarla gedir. Ən azı neçə maşın lazımdır?",
+          "options": [
+            "5",
+            "7",
+            "8",
+            "9",
+            "6"
+          ],
+          "correctOption": 1,
+          "answer": "7",
+          "hints": [
+            "Yerdə qalan şagirdlərə də maşın lazımdır."
+          ],
+          "steps": [
+            {
+              "text": "$50 : 8 = 6$ (qalıq 2)."
+            },
+            {
+              "text": "6 maşında 48 nəfər gedər, qalan 2 nəfər üçün daha 1 maşın lazımdır."
+            },
+            {
+              "text": "$6 + 1 = 7$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g03-numbers-1000",
+      "section": "arithmetic",
+      "title": {
+        "az": "1000 dairəsində ədədlər",
+        "ru": "Числа до 1000"
+      },
+      "summary": {
+        "az": "Yüzlük, onluq, təklik və hesablama.",
+        "ru": "Сотни, десятки, единицы и вычисления."
+      },
+      "subtopics": [
+        {
+          "id": "g03-numbers-1000-1",
+          "title": {
+            "az": "Mərtəbə vahidləri",
+            "ru": "Разряды"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$1 \\text{ yüzlük} = 10 \\text{ onluq} = 100 \\text{ təklik}$$"
+            },
+            {
+              "kind": "example",
+              "text": "$537 = 500 + 30 + 7$"
+            }
+          ]
+        },
+        {
+          "id": "g03-numbers-1000-2",
+          "title": {
+            "az": "Sütunla hesablama",
+            "ru": "Вычисления в столбик"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Ədədləri mərtəbələr üst-üstə düşəcək şəkildə yaz və təkliklərdən başla."
+            },
+            {
+              "kind": "tip",
+              "text": "Nəticəni əks əməllə yoxla."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "3-02-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $425 + 368$",
+          "answers": [
+            "793"
+          ],
+          "answer": "793",
+          "hints": [
+            "Təkliklərdən başla: $5 + 8 = 13$."
+          ],
+          "steps": [
+            {
+              "text": "Təkliklər: $5 + 8 = 13$, 3 yazırıq, 1 yadda qalır."
+            },
+            {
+              "text": "Onluqlar: $2 + 6 + 1 = 9$."
+            },
+            {
+              "text": "Yüzlüklər: $4 + 3 = 7$. Cavab 793."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "3-02-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $702 - 358$",
+          "answers": [
+            "344"
+          ],
+          "answer": "344",
+          "hints": [
+            "Onluq yoxdur, yüzlükdən borc al."
+          ],
+          "steps": [
+            {
+              "text": "702-ni 6 yüzlük, 9 onluq və 12 təklik kimi yazırıq."
+            },
+            {
+              "text": "$12 - 8 = 4$, $9 - 5 = 4$, $6 - 3 = 3$."
+            },
+            {
+              "text": "Cavab 344."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "3-02-3",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "608 ədədində neçə onluq rəqəmi yazılıb?",
+          "options": [
+            "6",
+            "8",
+            "60",
+            "68",
+            "0"
+          ],
+          "correctOption": 4,
+          "answer": "0",
+          "hints": [
+            "Ortadakı rəqəmə bax."
+          ],
+          "steps": [
+            {
+              "text": "$608 = 600 + 0 + 8$, onluqlar mərtəbəsində 0 var."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g03-fractions-intro",
+      "section": "arithmetic",
+      "title": {
+        "az": "Hissə anlayışı",
+        "ru": "Понятие доли"
+      },
+      "summary": {
+        "az": "Yarım, üçdə bir, dörddə bir.",
+        "ru": "Половина, треть, четверть."
+      },
+      "subtopics": [
+        {
+          "id": "g03-fractions-intro-1",
+          "title": {
+            "az": "Tamın hissəsi",
+            "ru": "Доля целого"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Tam bərabər hissələrə bölünəndə hər hissə kəsrlə yazılır. $\\frac{1}{4}$ dörd bərabər hissədən biridir."
+            },
+            {
+              "kind": "example",
+              "text": "12 almanın $\\frac{1}{4}$ hissəsi: $12 : 4 = 3$ alma."
+            },
+            {
+              "kind": "tip",
+              "text": "Məxrəc böyüdükcə hissə kiçilir: $\\frac{1}{2} > \\frac{1}{4}$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "3-03-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "20 konfetin $\\frac{1}{5}$ hissəsi neçə konfetdir?",
+          "answers": [
+            "4"
+          ],
+          "answer": "4",
+          "hints": [
+            "20-ni 5 bərabər hissəyə böl."
+          ],
+          "steps": [
+            {
+              "text": "$20 : 5 = 4$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "3-03-2",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Hansı hissə ən böyükdür?",
+          "options": [
+            "$\\frac{1}{2}$",
+            "$\\frac{1}{3}$",
+            "$\\frac{1}{6}$",
+            "$\\frac{1}{8}$",
+            "$\\frac{1}{4}$"
+          ],
+          "correctOption": 0,
+          "answer": "$\\frac{1}{2}$",
+          "hints": [
+            "Tortu neçə yerə bölsən, hər pay daha böyük olar?"
+          ],
+          "steps": [
+            {
+              "text": "Surətlər bərabər olanda məxrəci kiçik olan kəsr böyükdür."
+            },
+            {
+              "text": "Ən kiçik məxrəc 2-dir."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "3-03-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "Kitabın $\\frac{1}{3}$ hissəsi 30 səhifədir. Kitab neçə səhifədir?",
+          "answers": [
+            "90"
+          ],
+          "answer": "90",
+          "hints": [
+            "Bütün kitab belə 3 hissədən ibarətdir."
+          ],
+          "steps": [
+            {
+              "text": "$30 \\cdot 3 = 90$ səhifə."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g03-rectangle",
+      "section": "geometry",
+      "title": {
+        "az": "Düzbucaqlının perimetri və sahəsi",
+        "ru": "Периметр и площадь прямоугольника"
+      },
+      "summary": {
+        "az": "Kvadrat vahidlər və düsturlar.",
+        "ru": "Квадратные единицы и формулы."
+      },
+      "subtopics": [
+        {
+          "id": "g03-rectangle-1",
+          "title": {
+            "az": "Perimetr",
+            "ru": "Периметр"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Tərəfləri $a$ və $b$ olan düzbucaqlı üçün:"
+            },
+            {
+              "kind": "formula",
+              "text": "$$P = 2 \\cdot (a + b)$$"
+            }
+          ]
+        },
+        {
+          "id": "g03-rectangle-2",
+          "title": {
+            "az": "Sahə",
+            "ru": "Площадь"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Sahə fiqurun içinə yerləşən vahid kvadratların sayıdır."
+            },
+            {
+              "kind": "formula",
+              "text": "$$S = a \\cdot b$$"
+            },
+            {
+              "kind": "example",
+              "text": "$a = 6$ sm, $b = 4$ sm: $S = 6 \\cdot 4 = 24$ sm², $P = 2 \\cdot 10 = 20$ sm."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "3-04-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Düzbucaqlının tərəfləri 8 sm və 5 sm-dir. Sahəsini tap (sm²).",
+          "answers": [
+            "40"
+          ],
+          "answer": "40 sm²",
+          "hints": [
+            "Tərəfləri vur."
+          ],
+          "steps": [
+            {
+              "text": "$8 \\cdot 5 = 40$ sm²",
+              "rule": "$S = a \\cdot b$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "3-04-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Kvadratın perimetri 36 sm-dir. Sahəsini tap (sm²).",
+          "answers": [
+            "81"
+          ],
+          "answer": "81 sm²",
+          "hints": [
+            "Əvvəlcə tərəfi tap."
+          ],
+          "steps": [
+            {
+              "text": "Tərəf: $36 : 4 = 9$ sm."
+            },
+            {
+              "text": "$9 \\cdot 9 = 81$ sm²",
+              "rule": "$S = a \\cdot a$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "3-04-3",
+          "type": "choice",
+          "difficulty": "hard",
+          "prompt": "Düzbucaqlının sahəsi 42 sm², bir tərəfi 6 sm-dir. Perimetri neçədir?",
+          "options": [
+            "48 sm",
+            "26 sm",
+            "36 sm",
+            "7 sm",
+            "13 sm"
+          ],
+          "correctOption": 1,
+          "answer": "26 sm",
+          "hints": [
+            "O biri tərəfi sahədən tap."
+          ],
+          "steps": [
+            {
+              "text": "$42 : 6 = 7$ sm."
+            },
+            {
+              "text": "$2 \\cdot (6 + 7) = 26$ sm",
+              "rule": "$P = 2(a + b)$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

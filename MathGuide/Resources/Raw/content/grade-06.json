@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "grade": 6,
+  "topics": [
+    {
+      "id": "g06-ratio-proportion",
+      "section": "arithmetic",
+      "title": {
+        "az": "Nisbət və tənasüb",
+        "ru": "Отношение и пропорция"
+      },
+      "summary": {
+        "az": "Düz və tərs mütənasiblik.",
+        "ru": "Прямая и обратная пропорциональность."
+      },
+      "subtopics": [
+        {
+          "id": "g06-ratio-proportion-1",
+          "title": {
+            "az": "Tənasübün əsas xassəsi",
+            "ru": "Основное свойство пропорции"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "İki nisbətin bərabərliyi tənasübdür. Kənar hədlərin hasili orta hədlərin hasilinə bərabərdir."
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\frac{a}{b} = \\frac{c}{d} \\Rightarrow ad = bc$$"
+            }
+          ]
+        },
+        {
+          "id": "g06-ratio-proportion-2",
+          "title": {
+            "az": "Mütənasiblik",
+            "ru": "Пропорциональность"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Düz mütənasib: biri neçə dəfə artırsa, o biri də o qədər dəfə artır, $y = kx$. Tərs mütənasib: biri neçə dəfə artırsa, o biri o qədər dəfə azalır, $xy = k$."
+            },
+            {
+              "kind": "example",
+              "text": "Sürət 2 dəfə artarsa, eyni yola sərf olunan vaxt 2 dəfə azalar."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "6-01-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Tənasübün məchul həddini tap: $\\frac{x}{12} = \\frac{5}{4}$",
+          "answers": [
+            "15"
+          ],
+          "answer": "$x = 15$",
+          "hints": [
+            "Çarpaz hasilləri yaz."
+          ],
+          "steps": [
+            {
+              "text": "$4x = 12 \\cdot 5 = 60$",
+              "rule": "$ad = bc$"
+            },
+            {
+              "text": "$x = 60 : 4 = 15$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-01-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "6 fəhlə işi 10 günə görür. Eyni məhsuldarlıqla 15 fəhlə bu işi neçə günə görər?",
+          "options": [
+            "9",
+            "4",
+            "5",
+            "6",
+            "25"
+          ],
+          "correctOption": 1,
+          "answer": "4",
+          "hints": [
+            "Fəhlə çoxaldıqca gün azalır."
+          ],
+          "steps": [
+            {
+              "text": "$6 \\cdot 10 = 60$ iş günü",
+              "rule": "Tərs mütənasiblik: $xy = k$"
+            },
+            {
+              "text": "$60 : 15 = 4$ gün."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-01-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "120 manatı $3 : 5$ nisbətində böldülər. Böyük hissə neçə manatdır?",
+          "answers": [
+            "75"
+          ],
+          "answer": "75 manat",
+          "hints": [
+            "Cəmi neçə pay var?"
+          ],
+          "steps": [
+            {
+              "text": "$3 + 5 = 8$ pay."
+            },
+            {
+              "text": "Bir pay: $120 : 8 = 15$ manat."
+            },
+            {
+              "text": "$15 \\cdot 5 = 75$ manat."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g06-integers",
+      "section": "arithmetic",
+      "title": {
+        "az": "Tam ədədlər",
+        "ru": "Целые числа"
+      },
+      "summary": {
+        "az": "Mənfi ədədlər, modul və əməllər.",
+        "ru": "Отрицательные числа, модуль и действия."
+      },
+      "subtopics": [
+        {
+          "id": "g06-integers-1",
+          "title": {
+            "az": "Modul",
+            "ru": "Модуль"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Ədədin modulu onun sıfırdan məsafəsidir və mənfi olmur."
+            },
+            {
+              "kind": "formula",
+              "text": "$$|a| = \\begin{cases} a, & a \\geq 0 \\\\ -a, & a < 0 \\end{cases}$$"
+            }
+          ]
+        },
+        {
+          "id": "g06-integers-2",
+          "title": {
+            "az": "İşarə qaydaları",
+            "ru": "Правила знаков"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Eyni işarəli iki ədədin hasili müsbət, müxtəlif işarəli ədədlərin hasili mənfidir."
+            },
+            {
+              "kind": "example",
+              "text": "$-7 + 3 = -4$, $-7 - 3 = -10$, $(-7) \\cdot (-3) = 21$"
+            },
+            {
+              "kind": "tip",
+              "text": "Mənfi ədədi çıxmaq toplamaq deməkdir: $5 - (-2) = 5 + 2 = 7$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "6-02-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $-15 + 9$",
+          "answers": [
+            "-6"
+          ],
+          "answer": "$-6$",
+          "hints": [
+            "Modulları çıx, modulu böyük olanın işarəsini yaz."
+          ],
+          "steps": [
+            {
+              "text": "$15 - 9 = 6$"
+            },
+            {
+              "text": "Modulu böyük olan $-15$ mənfidir, cavab $-6$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-02-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $(-4) \\cdot 5 - (-12)$",
+          "answers": [
+            "-8"
+          ],
+          "answer": "$-8$",
+          "hints": [
+            "Əvvəlcə vurma."
+          ],
+          "steps": [
+            {
+              "text": "$(-4) \\cdot 5 = -20$",
+              "rule": "Müxtəlif işarəli ədədlərin hasili mənfidir."
+            },
+            {
+              "text": "$-20 + 12 = -8$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-02-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "$|x| = 7$ tənliyinin həlləri hansılardır?",
+          "options": [
+            "yalnız $7$",
+            "yalnız $-7$",
+            "$0$ və $7$",
+            "həlli yoxdur",
+            "$-7$ və $7$"
+          ],
+          "correctOption": 4,
+          "answer": "$-7$ və $7$",
+          "hints": [
+            "Sıfırdan 7 vahid məsafədə neçə nöqtə var?"
+          ],
+          "steps": [
+            {
+              "text": "$x = 7$ və ya $x = -7$",
+              "rule": "Modul sıfırdan məsafədir."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g06-simple-equations",
+      "section": "algebra",
+      "title": {
+        "az": "Sadə tənliklər",
+        "ru": "Простые уравнения"
+      },
+      "summary": {
+        "az": "Tənliyin həlli və tənliklə məsələ həlli.",
+        "ru": "Решение уравнений и задач с их помощью."
+      },
+      "subtopics": [
+        {
+          "id": "g06-simple-equations-1",
+          "title": {
+            "az": "Tənliyin həlli",
+            "ru": "Решение уравнения"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Həddi tənliyin o biri tərəfinə keçirəndə işarəsi dəyişir. Hər iki tərəfi sıfırdan fərqli eyni ədədə bölmək olar."
+            },
+            {
+              "kind": "example",
+              "text": "$3x + 5 = 20 \\Rightarrow 3x = 15 \\Rightarrow x = 5$"
+            },
+            {
+              "kind": "tip",
+              "text": "Tapdığın ədədi tənlikdə yerinə qoyub yoxla."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "6-03-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Tənliyi həll et: $4x - 7 = 21$",
+          "answers": [
+            "7"
+          ],
+          "answer": "$x = 7$",
+          "hints": [
+            "$-7$ həddini sağ tərəfə keçir."
+          ],
+          "steps": [
+            {
+              "text": "$4x = 21 + 7 = 28$"
+            },
+            {
+              "text": "$x = 28 : 4 = 7$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-03-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Tənliyi həll et: $5(x - 2) = 3x + 4$",
+          "answers": [
+            "7"
+          ],
+          "answer": "$x = 7$",
+          "hints": [
+            "Mötərizəni aç."
+          ],
+          "steps": [
+            {
+              "text": "$5x - 10 = 3x + 4$",
+              "rule": "$a(b - c) = ab - ac$"
+            },
+            {
+              "text": "$5x - 3x = 4 + 10$"
+            },
+            {
+              "text": "$2x = 14$, $x = 7$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-03-3",
+          "type": "written",
+          "difficulty": "hard",
+          "prompt": "Ata oğlundan 3 dəfə böyükdür. Onların yaşları cəmi 48-dir. Hərəsinin neçə yaşı var? Tənlik qur və həll et.",
+          "answer": "Oğul 12, ata 36 yaşındadır",
+          "hints": [
+            "Oğlun yaşını $x$ ilə işarə et."
+          ],
+          "steps": [
+            {
+              "text": "Oğlun yaşı $x$, atanın yaşı $3x$."
+            },
+            {
+              "text": "$x + 3x = 48$, $4x = 48$, $x = 12$."
+            },
+            {
+              "text": "Atanın yaşı: $3 \\cdot 12 = 36$. Yoxlama: $12 + 36 = 48$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g06-circle-basics",
+      "section": "geometry",
+      "title": {
+        "az": "Çevrə və dairə",
+        "ru": "Окружность и круг"
+      },
+      "summary": {
+        "az": "Çevrənin uzunluğu və dairənin sahəsi.",
+        "ru": "Длина окружности и площадь круга."
+      },
+      "subtopics": [
+        {
+          "id": "g06-circle-basics-1",
+          "title": {
+            "az": "Əsas düsturlar",
+            "ru": "Основные формулы"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "$r$ radius, $d = 2r$ diametrdir."
+            },
+            {
+              "kind": "formula",
+              "text": "$$C = 2\\pi r, \\quad S = \\pi r^2$$"
+            },
+            {
+              "kind": "example",
+              "text": "$r = 5$ sm: $C = 10\\pi \\approx 31{,}4$ sm, $S = 25\\pi \\approx 78{,}5$ sm²."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "6-04-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Radiusu 7 sm olan çevrənin uzunluğu neçədir?",
+          "options": [
+            "$14\\pi$ sm",
+            "$49\\pi$ sm",
+            "$3{,}5\\pi$ sm",
+            "$7\\pi$ sm",
+            "$28\\pi$ sm"
+          ],
+          "correctOption": 0,
+          "answer": "$14\\pi$ sm",
+          "hints": [
+            "$C = 2\\pi r$ düsturundan istifadə et."
+          ],
+          "steps": [
+            {
+              "text": "$C = 2\\pi \\cdot 7 = 14\\pi$ sm",
+              "rule": "$C = 2\\pi r$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-04-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Dairənin diametri 20 sm-dir. $\\pi \\approx 3{,}14$ götürüb sahəsini tap (sm²).",
+          "answers": [
+            "314"
+          ],
+          "answer": "314 sm²",
+          "hints": [
+            "Əvvəlcə radiusu tap."
+          ],
+          "steps": [
+            {
+              "text": "$r = 20 : 2 = 10$ sm."
+            },
+            {
+              "text": "$S = 3{,}14 \\cdot 100 = 314$ sm²",
+              "rule": "$S = \\pi r^2$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-04-3",
+          "type": "choice",
+          "difficulty": "hard",
+          "prompt": "Dairənin radiusu 3 dəfə artırıldı. Sahəsi neçə dəfə artdı?",
+          "options": [
+            "9",
+            "27",
+            "12",
+            "6",
+            "3"
+          ],
+          "correctOption": 0,
+          "answer": "9",
+          "hints": [
+            "$S = \\pi r^2$ düsturunda $r$ yerinə $3r$ yaz."
+          ],
+          "steps": [
+            {
+              "text": "$\\pi (3r)^2 = 9\\pi r^2$"
+            },
+            {
+              "text": "Sahə 9 dəfə artır."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g06-probability-intro",
+      "section": "statistics",
+      "title": {
+        "az": "Hadisələr və ehtimal",
+        "ru": "События и вероятность"
+      },
+      "summary": {
+        "az": "Klassik ehtimal.",
+        "ru": "Классическая вероятность."
+      },
+      "subtopics": [
+        {
+          "id": "g06-probability-intro-1",
+          "title": {
+            "az": "Klassik ehtimal",
+            "ru": "Классическая вероятность"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "$m$ əlverişli, $n$ bütün eyni imkanlı halların sayıdır."
+            },
+            {
+              "kind": "formula",
+              "text": "$$P(A) = \\frac{m}{n}, \\quad 0 \\leq P(A) \\leq 1$$"
+            },
+            {
+              "kind": "example",
+              "text": "Zər atılır. Cüt ədəd düşməsi: $P = \\frac{3}{6} = \\frac{1}{2}$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "6-05-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Qutuda 3 qırmızı və 7 mavi kürə var. Təsadüfən götürülən kürənin qırmızı olması ehtimalı neçədir?",
+          "options": [
+            "$\\frac{3}{10}$",
+            "$\\frac{1}{3}$",
+            "$\\frac{1}{10}$",
+            "$\\frac{3}{7}$",
+            "$\\frac{7}{10}$"
+          ],
+          "correctOption": 0,
+          "answer": "$\\frac{3}{10}$",
+          "hints": [
+            "Bütün kürələrin sayını tap."
+          ],
+          "steps": [
+            {
+              "text": "$n = 3 + 7 = 10$, $m = 3$."
+            },
+            {
+              "text": "$P = \\frac{3}{10}$",
+              "rule": "$P = \\frac{m}{n}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-05-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Zər atılır. 4-dən böyük ədəd düşməsi ehtimalını kəsrlə yaz.",
+          "answers": [
+            "1/3"
+          ],
+          "answer": "$\\frac{1}{3}$",
+          "hints": [
+            "4-dən böyük üzləri say."
+          ],
+          "steps": [
+            {
+              "text": "Əlverişli hallar: 5 və 6, yəni $m = 2$."
+            },
+            {
+              "text": "$P = \\frac{2}{6} = \\frac{1}{3}$",
+              "rule": "$P = \\frac{m}{n}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "6-05-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "Qutuda bir neçə ağ və 6 qara kürə var. Ağ kürə çıxması ehtimalı $\\frac{1}{4}$-dir. Neçə ağ kürə var?",
+          "answers": [
+            "2"
+          ],
+          "answer": "2",
+          "hints": [
+            "Qara kürə çıxması ehtimalı neçədir?"
+          ],
+          "steps": [
+            {
+              "text": "Qara kürənin ehtimalı $1 - \\frac{1}{4} = \\frac{3}{4}$."
+            },
+            {
+              "text": "Bütün kürələr: $6 : \\frac{3}{4} = 8$."
+            },
+            {
+              "text": "Ağ kürələr: $8 - 6 = 2$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

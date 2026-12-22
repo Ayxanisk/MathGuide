@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "grade": 10,
+  "topics": [
+    {
+      "id": "g10-functions",
+      "section": "functions",
+      "title": {
+        "az": "Funksiya və onun xassələri",
+        "ru": "Функция и её свойства"
+      },
+      "summary": {
+        "az": "Təyin oblastı, tərs və mürəkkəb funksiya.",
+        "ru": "Область определения, обратная и сложная функции."
+      },
+      "subtopics": [
+        {
+          "id": "g10-functions-1",
+          "title": {
+            "az": "Təyin oblastı",
+            "ru": "Область определения"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Məxrəc sıfırdan fərqli, cüt dərəcəli kökün altı mənfi olmayan, loqarifmin arqumenti müsbət olmalıdır."
+            },
+            {
+              "kind": "example",
+              "text": "$y = \\frac{\\sqrt{x - 1}}{x - 3}$: $x \\geq 1$ və $x \\neq 3$, yəni $[1; 3) \\cup (3; +\\infty)$."
+            }
+          ]
+        },
+        {
+          "id": "g10-functions-2",
+          "title": {
+            "az": "Cüt, tək və tərs funksiya",
+            "ru": "Чётная, нечётная и обратная функции"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$f(-x) = f(x) \\text{ (cüt)}$$ $$f(-x) = -f(x) \\text{ (tək)}$$"
+            },
+            {
+              "kind": "text",
+              "text": "Tərs funksiyanı tapmaq üçün $y = f(x)$ bərabərliyindən $x$-i tap, sonra $x$ ilə $y$-in yerini dəyiş."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "10-01-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Hansı funksiya cütdür?",
+          "options": [
+            "$y = x^2 + 3$",
+            "$y = \\frac{1}{x}$",
+            "$y = x^2 + x$",
+            "$y = x^3$",
+            "$y = x + 1$"
+          ],
+          "correctOption": 0,
+          "answer": "$y = x^2 + 3$",
+          "hints": [
+            "$x$ yerinə $-x$ yaz."
+          ],
+          "steps": [
+            {
+              "text": "$(-x)^2 + 3 = x^2 + 3$",
+              "rule": "$f(-x) = f(x)$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-01-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "$f(x) = 3x - 5$ funksiyasının tərs funksiyası üçün $f^{-1}(7)$-ni tap.",
+          "answers": [
+            "4"
+          ],
+          "answer": "4",
+          "hints": [
+            "$f(x) = 7$ tənliyini həll et."
+          ],
+          "steps": [
+            {
+              "text": "$3x - 5 = 7$"
+            },
+            {
+              "text": "$3x = 12$, $x = 4$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-01-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "$y = \\sqrt{6 - 2x}$ funksiyasının təyin oblastı hansıdır?",
+          "options": [
+            "$(-\\infty; 3]$",
+            "$(-\\infty; 3)$",
+            "$[0; 3]$",
+            "$[3; +\\infty)$",
+            "$(-\\infty; -3]$"
+          ],
+          "correctOption": 0,
+          "answer": "$(-\\infty; 3]$",
+          "hints": [
+            "Kökün altı mənfi ola bilməz."
+          ],
+          "steps": [
+            {
+              "text": "$6 - 2x \\geq 0$",
+              "rule": "Kvadrat kökün altı mənfi olmamalıdır."
+            },
+            {
+              "text": "$x \\leq 3$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-01-4",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "$f(x) = 2x + 1$, $g(x) = x^2$. $f(g(3)) - g(f(1))$ ifadəsini hesabla.",
+          "answers": [
+            "10"
+          ],
+          "answer": "10",
+          "hints": [
+            "İçəridəki funksiyadan başla."
+          ],
+          "steps": [
+            {
+              "text": "$g(3) = 9$, $f(9) = 19$"
+            },
+            {
+              "text": "$f(1) = 3$, $g(3) = 9$"
+            },
+            {
+              "text": "$19 - 9 = 10$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g10-trig-identities",
+      "section": "trigonometry",
+      "title": {
+        "az": "Triqonometrik eyniliklər",
+        "ru": "Тригонометрические тождества"
+      },
+      "summary": {
+        "az": "Əsas eynilik, toplama və ikiqat bucaq düsturları.",
+        "ru": "Основное тождество, формулы сложения и двойного угла."
+      },
+      "subtopics": [
+        {
+          "id": "g10-trig-identities-1",
+          "title": {
+            "az": "Əsas eyniliklər",
+            "ru": "Основные тождества"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\sin^2\\alpha + \\cos^2\\alpha = 1$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$1 + \\mathrm{tg}^2\\alpha = \\frac{1}{\\cos^2\\alpha}$$ $$\\mathrm{tg}\\,\\alpha \\cdot \\mathrm{ctg}\\,\\alpha = 1$$"
+            }
+          ]
+        },
+        {
+          "id": "g10-trig-identities-2",
+          "title": {
+            "az": "Toplama və ikiqat bucaq",
+            "ru": "Сложение и двойной угол"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$$ $$\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$$"
+            },
+            {
+              "kind": "tip",
+              "text": "İşarəni seçmək üçün bucağın hansı rübdə olduğuna bax."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "10-02-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "$\\sin\\alpha = 0{,}6$ və $\\alpha$ iti bucaqdır. $\\cos\\alpha$-nı tap.",
+          "answers": [
+            "0.8"
+          ],
+          "answer": "$0{,}8$",
+          "hints": [
+            "Əsas eynilikdən istifadə et."
+          ],
+          "steps": [
+            {
+              "text": "$\\cos^2\\alpha = 1 - 0{,}36 = 0{,}64$",
+              "rule": "$\\sin^2\\alpha + \\cos^2\\alpha = 1$"
+            },
+            {
+              "text": "İti bucaqda kosinus müsbətdir: $\\cos\\alpha = 0{,}8$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-02-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "$\\sin 75°\\cos 15° + \\cos 75°\\sin 15°$ ifadəsinin qiyməti neçədir?",
+          "options": [
+            "$0$",
+            "$\\frac{\\sqrt{2}}{2}$",
+            "$\\frac{\\sqrt{3}}{2}$",
+            "$1$",
+            "$\\frac{1}{2}$"
+          ],
+          "correctOption": 3,
+          "answer": "$1$",
+          "hints": [
+            "Bu, cəmin sinusudur."
+          ],
+          "steps": [
+            {
+              "text": "$\\sin(75° + 15°) = \\sin 90° = 1$",
+              "rule": "$\\sin(\\alpha + \\beta)$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-02-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "$\\sin\\alpha + \\cos\\alpha = 1{,}2$ olarsa, $\\sin 2\\alpha$-nı tap.",
+          "answers": [
+            "0.44"
+          ],
+          "answer": "$0{,}44$",
+          "hints": [
+            "Hər iki tərəfi kvadrata yüksəlt."
+          ],
+          "steps": [
+            {
+              "text": "$\\sin^2\\alpha + 2\\sin\\alpha\\cos\\alpha + \\cos^2\\alpha = 1{,}44$"
+            },
+            {
+              "text": "$1 + \\sin 2\\alpha = 1{,}44$",
+              "rule": "$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$"
+            },
+            {
+              "text": "$\\sin 2\\alpha = 0{,}44$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-02-4",
+          "type": "written",
+          "difficulty": "medium",
+          "prompt": "Eyniliyi isbat et: $\\frac{\\sin 2\\alpha}{1 + \\cos 2\\alpha} = \\mathrm{tg}\\,\\alpha$",
+          "answer": "Eynilik isbat olundu",
+          "hints": [
+            "$\\cos 2\\alpha = 2\\cos^2\\alpha - 1$ şəklindən istifadə et."
+          ],
+          "steps": [
+            {
+              "text": "$1 + \\cos 2\\alpha = 2\\cos^2\\alpha$",
+              "rule": "$\\cos 2\\alpha = 2\\cos^2\\alpha - 1$"
+            },
+            {
+              "text": "$\\frac{2\\sin\\alpha\\cos\\alpha}{2\\cos^2\\alpha} = \\frac{\\sin\\alpha}{\\cos\\alpha} = \\mathrm{tg}\\,\\alpha$",
+              "rule": "$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g10-trig-equations",
+      "section": "trigonometry",
+      "title": {
+        "az": "Triqonometrik tənliklər",
+        "ru": "Тригонометрические уравнения"
+      },
+      "summary": {
+        "az": "Sadə tənliklərin ümumi həlli.",
+        "ru": "Общие решения простейших уравнений."
+      },
+      "subtopics": [
+        {
+          "id": "g10-trig-equations-1",
+          "title": {
+            "az": "Ümumi həllər",
+            "ru": "Общие решения"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\sin x = a: \\; x = (-1)^n \\arcsin a + \\pi n$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\cos x = a: \\; x = \\pm\\arccos a + 2\\pi n$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\mathrm{tg}\\,x = a: \\; x = \\mathrm{arctg}\\,a + \\pi n$$ $$n \\in \\mathbb{Z}$$"
+            },
+            {
+              "kind": "tip",
+              "text": "$|a| > 1$ olduqda $\\sin x = a$ və $\\cos x = a$ tənliklərinin həlli yoxdur."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "10-03-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "$2\\cos x = 1$ tənliyinin ümumi həlli hansıdır? ($n \\in \\mathbb{Z}$)",
+          "options": [
+            "$\\pm\\frac{\\pi}{3} + \\pi n$",
+            "$\\frac{\\pi}{3} + \\pi n$",
+            "$\\pm\\frac{\\pi}{3} + 2\\pi n$",
+            "$\\pm\\frac{2\\pi}{3} + 2\\pi n$",
+            "$\\pm\\frac{\\pi}{6} + 2\\pi n$"
+          ],
+          "correctOption": 2,
+          "answer": "$\\pm\\frac{\\pi}{3} + 2\\pi n$",
+          "hints": [
+            "$\\cos x$-i tap."
+          ],
+          "steps": [
+            {
+              "text": "$\\cos x = \\frac{1}{2}$, $\\arccos\\frac{1}{2} = \\frac{\\pi}{3}$"
+            },
+            {
+              "text": "$x = \\pm\\frac{\\pi}{3} + 2\\pi n$",
+              "rule": "$\\cos x = a$ tənliyinin ümumi həlli"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-03-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "$\\sin x = \\frac{1}{2}$ tənliyinin $[0°; 180°]$ parçasındakı köklərini dərəcə ilə yaz. Kökləri \";\" ilə ayır.",
+          "answers": [
+            "30; 150"
+          ],
+          "answer": "30° və 150°",
+          "hints": [
+            "$\\sin(180° - x) = \\sin x$."
+          ],
+          "steps": [
+            {
+              "text": "$\\sin 30° = \\frac{1}{2}$"
+            },
+            {
+              "text": "$\\sin 150° = \\sin(180° - 30°) = \\frac{1}{2}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-03-3",
+          "type": "written",
+          "difficulty": "hard",
+          "prompt": "Tənliyi həll et: $2\\sin^2 x - 3\\sin x + 1 = 0$. Tam həllini yaz.",
+          "answer": "$x = \\frac{\\pi}{2} + 2\\pi n$ və $x = (-1)^n\\frac{\\pi}{6} + \\pi n$, $n \\in \\mathbb{Z}$",
+          "hints": [
+            "$t = \\sin x$ əvəzləməsi apar."
+          ],
+          "steps": [
+            {
+              "text": "$t = \\sin x$, $|t| \\leq 1$: $2t^2 - 3t + 1 = 0$."
+            },
+            {
+              "text": "$D = 9 - 8 = 1$, $t_1 = 1$, $t_2 = \\frac{1}{2}$",
+              "rule": "$t = \\frac{-b \\pm \\sqrt{D}}{2a}$"
+            },
+            {
+              "text": "$\\sin x = 1$: $x = \\frac{\\pi}{2} + 2\\pi n$."
+            },
+            {
+              "text": "$\\sin x = \\frac{1}{2}$: $x = (-1)^n\\frac{\\pi}{6} + \\pi n$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g10-exp-log",
+      "section": "functions",
+      "title": {
+        "az": "Üstlü və loqarifmik funksiyalar",
+        "ru": "Показательная и логарифмическая функции"
+      },
+      "summary": {
+        "az": "Loqarifmin xassələri, tənlik və bərabərsizliklər.",
+        "ru": "Свойства логарифмов, уравнения и неравенства."
+      },
+      "subtopics": [
+        {
+          "id": "g10-exp-log-1",
+          "title": {
+            "az": "Rasional üstlü qüvvət",
+            "ru": "Степень с рациональным показателем"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$$ $$a^{-n} = \\frac{1}{a^n}$$"
+            }
+          ]
+        },
+        {
+          "id": "g10-exp-log-2",
+          "title": {
+            "az": "Loqarifm",
+            "ru": "Логарифм"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "$\\log_a b = c$ yazılışı $a^c = b$ deməkdir ($a > 0$, $a \\neq 1$, $b > 0$)."
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\log_a(xy) = \\log_a x + \\log_a y$$ $$\\log_a\\frac{x}{y} = \\log_a x - \\log_a y$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\log_a x^p = p\\log_a x$$ $$\\log_a b = \\frac{\\log_c b}{\\log_c a}$$"
+            },
+            {
+              "kind": "tip",
+              "text": "Loqarifmik tənlikdə tapılan kökü mütləq təyin oblastında yoxla."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "10-04-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $\\log_2 32$",
+          "answers": [
+            "5"
+          ],
+          "answer": "5",
+          "hints": [
+            "2-nin hansı qüvvəti 32-dir?"
+          ],
+          "steps": [
+            {
+              "text": "$2^5 = 32$, deməli $\\log_2 32 = 5$",
+              "rule": "Loqarifmin tərifi"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-04-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Tənliyi həll et: $3^{2x-1} = 27$",
+          "answers": [
+            "2"
+          ],
+          "answer": "$x = 2$",
+          "hints": [
+            "27-ni 3-ün qüvvəti kimi yaz."
+          ],
+          "steps": [
+            {
+              "text": "$3^{2x-1} = 3^3$",
+              "rule": "Əsaslar bərabərdirsə, üstlər də bərabərdir."
+            },
+            {
+              "text": "$2x - 1 = 3$, $x = 2$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-04-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $\\log_6 4 + \\log_6 9$",
+          "options": [
+            "$36$",
+            "$2$",
+            "$6$",
+            "$1$",
+            "$\\log_6 13$"
+          ],
+          "correctOption": 1,
+          "answer": "$2$",
+          "hints": [
+            "Cəmi hasilin loqarifmi kimi yaz."
+          ],
+          "steps": [
+            {
+              "text": "$\\log_6(4 \\cdot 9) = \\log_6 36 = 2$",
+              "rule": "$\\log_a x + \\log_a y = \\log_a(xy)$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-04-4",
+          "type": "choice",
+          "difficulty": "hard",
+          "prompt": "$\\log_{0{,}5}(x - 1) > -2$ bərabərsizliyini həll et.",
+          "options": [
+            "$[1; 5]$",
+            "$(1; 5)$",
+            "$(-\\infty; 5)$",
+            "$(1; 3)$",
+            "$(5; +\\infty)$"
+          ],
+          "correctOption": 1,
+          "answer": "$(1; 5)$",
+          "hints": [
+            "Əsas 1-dən kiçikdirsə, işarə dəyişir."
+          ],
+          "steps": [
+            {
+              "text": "Təyin oblastı: $x - 1 > 0$, $x > 1$."
+            },
+            {
+              "text": "$x - 1 < 0{,}5^{-2} = 4$",
+              "rule": "$0 < a < 1$ olduqda loqarifmik funksiya azalır."
+            },
+            {
+              "text": "$1 < x < 5$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-04-5",
+          "type": "written",
+          "difficulty": "hard",
+          "prompt": "Tənliyi həll et: $\\log_2 x + \\log_2(x - 2) = 3$. Tam həllini yaz.",
+          "answer": "$x = 4$",
+          "hints": [
+            "Əvvəlcə təyin oblastını tap."
+          ],
+          "steps": [
+            {
+              "text": "Təyin oblastı: $x > 2$."
+            },
+            {
+              "text": "$\\log_2(x(x - 2)) = 3 \\Rightarrow x^2 - 2x = 8$",
+              "rule": "$\\log_a x + \\log_a y = \\log_a(xy)$"
+            },
+            {
+              "text": "$x^2 - 2x - 8 = 0$, $x_1 = 4$, $x_2 = -2$."
+            },
+            {
+              "text": "$-2$ təyin oblastına daxil deyil. Cavab: $x = 4$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g10-polyhedra",
+      "section": "geometry",
+      "title": {
+        "az": "Prizma və piramida",
+        "ru": "Призма и пирамида"
+      },
+      "summary": {
+        "az": "Səth və həcm düsturları.",
+        "ru": "Формулы площади поверхности и объёма."
+      },
+      "subtopics": [
+        {
+          "id": "g10-polyhedra-1",
+          "title": {
+            "az": "Prizma",
+            "ru": "Призма"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$V = S_{\\text{ot}} \\cdot h$$ $$S_{\\text{yan}} = P_{\\text{ot}} \\cdot h \\text{ (düz prizma)}$$"
+            }
+          ]
+        },
+        {
+          "id": "g10-polyhedra-2",
+          "title": {
+            "az": "Piramida",
+            "ru": "Пирамида"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$V = \\frac{1}{3}S_{\\text{ot}} \\cdot h$$ $$S_{\\text{yan}} = \\frac{1}{2}P_{\\text{ot}} \\cdot m \\text{ (düzgün piramida)}$$"
+            },
+            {
+              "kind": "text",
+              "text": "Burada $m$ apofem, yəni yan üzün hündürlüyüdür."
+            },
+            {
+              "kind": "tip",
+              "text": "Oxşar cisimlərin həcmlərinin nisbəti $k^3$-dur."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "10-05-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Düz prizmanın oturacağının sahəsi 15 sm², hündürlüyü 8 sm-dir. Həcmini tap (sm³).",
+          "answers": [
+            "120"
+          ],
+          "answer": "120 sm³",
+          "hints": [
+            "Oturacağın sahəsini hündürlüyə vur."
+          ],
+          "steps": [
+            {
+              "text": "$V = 15 \\cdot 8 = 120$ sm³",
+              "rule": "$V = S_{\\text{ot}} h$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-05-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Düzgün dördbucaqlı piramidanın oturacağının tərəfi 6 sm, hündürlüyü 4 sm-dir. Həcmini tap (sm³).",
+          "answers": [
+            "48"
+          ],
+          "answer": "48 sm³",
+          "hints": [
+            "Oturacaq kvadratdır."
+          ],
+          "steps": [
+            {
+              "text": "$S_{\\text{ot}} = 6^2 = 36$ sm²"
+            },
+            {
+              "text": "$V = \\frac{1}{3} \\cdot 36 \\cdot 4 = 48$ sm³",
+              "rule": "$V = \\frac{1}{3}S_{\\text{ot}} h$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-05-3",
+          "type": "choice",
+          "difficulty": "hard",
+          "prompt": "Düzgün dördbucaqlı piramidanın oturacağının tərəfi 6 sm, hündürlüyü 4 sm-dir. Yan səthinin sahəsi neçədir?",
+          "options": [
+            "120 sm²",
+            "48 sm²",
+            "30 sm²",
+            "60 sm²",
+            "96 sm²"
+          ],
+          "correctOption": 3,
+          "answer": "60 sm²",
+          "hints": [
+            "Əvvəlcə apofemi tap."
+          ],
+          "steps": [
+            {
+              "text": "$m = \\sqrt{4^2 + 3^2} = 5$ sm",
+              "rule": "Pifaqor teoremi"
+            },
+            {
+              "text": "$S_{\\text{yan}} = \\frac{1}{2} \\cdot 24 \\cdot 5 = 60$ sm²",
+              "rule": "$S = \\frac{1}{2}Pm$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "10-05-4",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Kubun diaqonalı $5\\sqrt{3}$ sm-dir. Həcmi neçədir?",
+          "options": [
+            "150 sm³",
+            "125 sm³",
+            "$125\\sqrt{3}$ sm³",
+            "75 sm³",
+            "25 sm³"
+          ],
+          "correctOption": 1,
+          "answer": "125 sm³",
+          "hints": [
+            "Kubun diaqonalı $a\\sqrt{3}$-ə bərabərdir."
+          ],
+          "steps": [
+            {
+              "text": "$a\\sqrt{3} = 5\\sqrt{3}$, $a = 5$ sm",
+              "rule": "$d = a\\sqrt{3}$"
+            },
+            {
+              "text": "$V = 5^3 = 125$ sm³"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

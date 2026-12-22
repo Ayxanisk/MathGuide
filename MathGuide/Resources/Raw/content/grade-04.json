@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "grade": 4,
+  "topics": [
+    {
+      "id": "g04-numbers-million",
+      "section": "arithmetic",
+      "title": {
+        "az": "Milyona qədər ədədlər",
+        "ru": "Числа до миллиона"
+      },
+      "summary": {
+        "az": "Siniflər, yuvarlaqlaşdırma və müqayisə.",
+        "ru": "Классы, округление и сравнение."
+      },
+      "subtopics": [
+        {
+          "id": "g04-numbers-million-1",
+          "title": {
+            "az": "Siniflər və mərtəbələr",
+            "ru": "Классы и разряды"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Ədədi sağdan sola üç-üç rəqəm qruplaşdırırıq: təkliklər sinfi, minliklər sinfi."
+            },
+            {
+              "kind": "example",
+              "text": "$475\\,206$: 475 minlik və 206 təklik."
+            }
+          ]
+        },
+        {
+          "id": "g04-numbers-million-2",
+          "title": {
+            "az": "Yuvarlaqlaşdırma",
+            "ru": "Округление"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Yuvarlaqlaşdırılan mərtəbədən sağdakı rəqəm 5 və ya böyükdürsə, mərtəbə 1 vahid artır, kiçikdirsə dəyişmir."
+            },
+            {
+              "kind": "example",
+              "text": "$3\\,672 \\approx 3\\,700$ (yüzlüklərə qədər)."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "4-01-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "48 653 ədədini minliklərə qədər yuvarlaqlaşdır.",
+          "options": [
+            "48 650",
+            "50 000",
+            "48 700",
+            "49 000",
+            "48 000"
+          ],
+          "correctOption": 3,
+          "answer": "49 000",
+          "hints": [
+            "Yüzlüklər rəqəminə bax."
+          ],
+          "steps": [
+            {
+              "text": "Yüzlüklər rəqəmi 6-dır, $6 \\geq 5$."
+            },
+            {
+              "text": "Minlik 1 vahid artır: 49 000."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "4-01-2",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $25\\,300 + 4\\,750$",
+          "answers": [
+            "30050"
+          ],
+          "answer": "30 050",
+          "hints": [
+            "Minlikləri və yüzlükləri ayrı topla."
+          ],
+          "steps": [
+            {
+              "text": "$25\\,300 + 4\\,700 = 30\\,000$"
+            },
+            {
+              "text": "$30\\,000 + 50 = 30\\,050$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "4-01-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Ən böyük beşrəqəmli ədəddən ən kiçik beşrəqəmli ədədi çıx.",
+          "answers": [
+            "89999"
+          ],
+          "answer": "89 999",
+          "hints": [
+            "Bu ədədlər 99 999 və 10 000-dir."
+          ],
+          "steps": [
+            {
+              "text": "$99\\,999 - 10\\,000 = 89\\,999$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g04-multi-digit",
+      "section": "arithmetic",
+      "title": {
+        "az": "Çoxrəqəmli ədədlərin vurulması və bölünməsi",
+        "ru": "Умножение и деление многозначных чисел"
+      },
+      "summary": {
+        "az": "Yazılı alqoritmlər və əməllər ardıcıllığı.",
+        "ru": "Письменные алгоритмы и порядок действий."
+      },
+      "subtopics": [
+        {
+          "id": "g04-multi-digit-1",
+          "title": {
+            "az": "Paylama xassəsi",
+            "ru": "Распределительное свойство"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$a \\cdot (b + c) = a \\cdot b + a \\cdot c$$"
+            },
+            {
+              "kind": "example",
+              "text": "$34 \\cdot 12 = 34 \\cdot 10 + 34 \\cdot 2 = 340 + 68 = 408$"
+            }
+          ]
+        },
+        {
+          "id": "g04-multi-digit-2",
+          "title": {
+            "az": "Əməllər ardıcıllığı",
+            "ru": "Порядок действий"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Əvvəl mötərizə, sonra soldan sağa vurma və bölmə, axırda toplama və çıxma yerinə yetirilir."
+            },
+            {
+              "kind": "example",
+              "text": "$20 - 12 : 4 = 20 - 3 = 17$"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "4-02-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $46 \\cdot 15$",
+          "answers": [
+            "690"
+          ],
+          "answer": "690",
+          "hints": [
+            "15-i $10 + 5$ kimi yaz."
+          ],
+          "steps": [
+            {
+              "text": "$46 \\cdot 10 = 460$, $46 \\cdot 5 = 230$"
+            },
+            {
+              "text": "$460 + 230 = 690$",
+              "rule": "$a(b + c) = ab + ac$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "4-02-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $120 - 84 : (3 + 4)$",
+          "answers": [
+            "108"
+          ],
+          "answer": "108",
+          "hints": [
+            "Mötərizədən başla."
+          ],
+          "steps": [
+            {
+              "text": "$3 + 4 = 7$"
+            },
+            {
+              "text": "$84 : 7 = 12$"
+            },
+            {
+              "text": "$120 - 12 = 108$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "4-02-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Mağazaya hərəsində 24 şüşə olan 35 yeşik gətirdilər. 340 şüşə satıldı. Neçə şüşə qaldı?",
+          "options": [
+            "480",
+            "1180",
+            "600",
+            "500",
+            "840"
+          ],
+          "correctOption": 3,
+          "answer": "500",
+          "hints": [
+            "Əvvəlcə bütün şüşələrin sayını tap."
+          ],
+          "steps": [
+            {
+              "text": "$24 \\cdot 35 = 840$ şüşə."
+            },
+            {
+              "text": "$840 - 340 = 500$ şüşə qaldı."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g04-motion",
+      "section": "measurement",
+      "title": {
+        "az": "Sürət, zaman, məsafə",
+        "ru": "Скорость, время, расстояние"
+      },
+      "summary": {
+        "az": "Hərəkət məsələləri.",
+        "ru": "Задачи на движение."
+      },
+      "subtopics": [
+        {
+          "id": "g04-motion-1",
+          "title": {
+            "az": "Əsas düsturlar",
+            "ru": "Основные формулы"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "$s$ məsafə, $v$ sürət, $t$ zamandır."
+            },
+            {
+              "kind": "formula",
+              "text": "$$s = v \\cdot t, \\quad v = s : t, \\quad t = s : v$$"
+            },
+            {
+              "kind": "example",
+              "text": "60 km/saat sürətlə 3 saatda: $60 \\cdot 3 = 180$ km."
+            }
+          ]
+        },
+        {
+          "id": "g04-motion-2",
+          "title": {
+            "az": "Qarşılıqlı hərəkət",
+            "ru": "Встречное движение"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Bir-birinə doğru hərəkət edənlərin yaxınlaşma sürəti sürətlərin cəminə bərabərdir."
+            },
+            {
+              "kind": "tip",
+              "text": "Əvvəlcə ölçü vahidlərinin uyğun olduğunu yoxla."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "4-03-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Avtobus 4 saatda 280 km getdi. Sürəti neçə km/saatdır?",
+          "answers": [
+            "70"
+          ],
+          "answer": "70 km/saat",
+          "hints": [
+            "Məsafəni zamana böl."
+          ],
+          "steps": [
+            {
+              "text": "$280 : 4 = 70$ km/saat",
+              "rule": "$v = s : t$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "4-03-2",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Velosipedçi 12 km/saat sürətlə 36 km yolu neçə saata gedər?",
+          "options": [
+            "48",
+            "2",
+            "4",
+            "3",
+            "24"
+          ],
+          "correctOption": 3,
+          "answer": "3",
+          "hints": [
+            "Məsafəni sürətə böl."
+          ],
+          "steps": [
+            {
+              "text": "$36 : 12 = 3$ saat",
+              "rule": "$t = s : v$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "4-03-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "Arası 300 km olan iki şəhərdən iki maşın eyni anda bir-birinə doğru çıxdı. Sürətləri 80 və 70 km/saatdır. Neçə saatdan sonra görüşərlər?",
+          "answers": [
+            "2"
+          ],
+          "answer": "2 saat",
+          "hints": [
+            "Yaxınlaşma sürətini tap."
+          ],
+          "steps": [
+            {
+              "text": "$80 + 70 = 150$ km/saat",
+              "rule": "Yaxınlaşma sürəti sürətlərin cəmidir."
+            },
+            {
+              "text": "$300 : 150 = 2$ saat"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g04-data",
+      "section": "statistics",
+      "title": {
+        "az": "Cədvəl və diaqramlar",
+        "ru": "Таблицы и диаграммы"
+      },
+      "summary": {
+        "az": "Məlumatın oxunması və ədədi orta.",
+        "ru": "Чтение данных и среднее арифметическое."
+      },
+      "subtopics": [
+        {
+          "id": "g04-data-1",
+          "title": {
+            "az": "Ədədi orta",
+            "ru": "Среднее арифметическое"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Ədədlərin cəmini onların sayına böləndə ədədi orta alınır."
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\text{orta} = \\frac{\\text{cəm}}{\\text{say}}$$"
+            },
+            {
+              "kind": "example",
+              "text": "4, 5 və 9 üçün: $(4 + 5 + 9) : 3 = 6$."
+            }
+          ]
+        },
+        {
+          "id": "g04-data-2",
+          "title": {
+            "az": "Sütunlu diaqram",
+            "ru": "Столбчатая диаграмма"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Sütunun hündürlüyü kəmiyyətin qiymətini göstərir. Əvvəlcə şkalanın bir bölgüsünün neçə vahid olduğuna bax."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "4-04-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "8, 10 və 12 ədədlərinin ədədi ortasını tap.",
+          "answers": [
+            "10"
+          ],
+          "answer": "10",
+          "hints": [
+            "Əvvəlcə topla."
+          ],
+          "steps": [
+            {
+              "text": "$8 + 10 + 12 = 30$"
+            },
+            {
+              "text": "$30 : 3 = 10$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "4-04-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Diaqramda bir bölgü 5 kitabı göstərir. 7 bölgülük sütun neçə kitab deməkdir?",
+          "options": [
+            "30",
+            "7",
+            "35",
+            "12",
+            "57"
+          ],
+          "correctOption": 2,
+          "answer": "35",
+          "hints": [
+            "Bölgülərin sayını bir bölgünün qiymətinə vur."
+          ],
+          "steps": [
+            {
+              "text": "$7 \\cdot 5 = 35$ kitab."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "4-04-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "Üç ədədin ədədi ortası 20-dir. İkisi 15 və 22-dir. Üçüncü ədədi tap.",
+          "answers": [
+            "23"
+          ],
+          "answer": "23",
+          "hints": [
+            "Üç ədədin cəmi neçədir?"
+          ],
+          "steps": [
+            {
+              "text": "Cəm: $20 \\cdot 3 = 60$."
+            },
+            {
+              "text": "$60 - 15 - 22 = 23$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "grade": 9,
+  "topics": [
+    {
+      "id": "g09-quadratic-function",
+      "section": "functions",
+      "title": {
+        "az": "Kvadratik funksiya və bərabərsizliklər",
+        "ru": "Квадратичная функция и неравенства"
+      },
+      "summary": {
+        "az": "Parabola, təpə nöqtəsi, intervallar üsulu.",
+        "ru": "Парабола, вершина, метод интервалов."
+      },
+      "subtopics": [
+        {
+          "id": "g09-quadratic-function-1",
+          "title": {
+            "az": "Parabola",
+            "ru": "Парабола"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$y = ax^2 + bx + c$$ $$x_0 = -\\frac{b}{2a}$$ $$y_0 = y(x_0)$$"
+            },
+            {
+              "kind": "text",
+              "text": "$a > 0$ olduqda qollar yuxarı, $a < 0$ olduqda aşağı yönəlir."
+            },
+            {
+              "kind": "example",
+              "text": "$y = x^2 - 4x + 1$: $x_0 = 2$, $y_0 = 4 - 8 + 1 = -3$."
+            }
+          ]
+        },
+        {
+          "id": "g09-quadratic-function-2",
+          "title": {
+            "az": "Kvadrat bərabərsizlik",
+            "ru": "Квадратное неравенство"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Kökləri tapıb ədəd oxunda qeyd et, sonra hər aralıqda işarəni müəyyən et."
+            },
+            {
+              "kind": "example",
+              "text": "$x^2 - 5x + 6 < 0$, köklər 2 və 3-dür, həll $(2; 3)$ aralığıdır."
+            },
+            {
+              "kind": "tip",
+              "text": "$a > 0$ olduqda üçhədli köklər arasında mənfi, kənarda müsbətdir."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "9-01-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "$y = x^2 - 6x + 11$ parabolasının təpə nöqtəsinin absisini tap.",
+          "answers": [
+            "3"
+          ],
+          "answer": "$x_0 = 3$",
+          "hints": [
+            "$x_0 = -\\frac{b}{2a}$."
+          ],
+          "steps": [
+            {
+              "text": "$x_0 = \\frac{6}{2} = 3$",
+              "rule": "$x_0 = -\\frac{b}{2a}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-01-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Bərabərsizliyi həll et: $x^2 - x - 12 \\leq 0$",
+          "options": [
+            "$[-3; 4]$",
+            "$(-\\infty; -3] \\cup [4; +\\infty)$",
+            "$[3; 4]$",
+            "$[-4; 3]$",
+            "$(-3; 4)$"
+          ],
+          "correctOption": 0,
+          "answer": "$[-3; 4]$",
+          "hints": [
+            "Əvvəlcə $x^2 - x - 12 = 0$ tənliyini həll et."
+          ],
+          "steps": [
+            {
+              "text": "Köklər: $x_1 = -3$, $x_2 = 4$.",
+              "rule": "Viyet teoremi"
+            },
+            {
+              "text": "$a = 1 > 0$, üçhədli köklər arasında mənfidir, uclar daxildir: $[-3; 4]$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-01-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "$y = -x^2 + 8x - 7$ funksiyasının ən böyük qiymətini tap.",
+          "answers": [
+            "9"
+          ],
+          "answer": "9",
+          "hints": [
+            "Ən böyük qiymət təpə nöqtəsindədir."
+          ],
+          "steps": [
+            {
+              "text": "$x_0 = \\frac{-8}{-2} = 4$",
+              "rule": "$x_0 = -\\frac{b}{2a}$"
+            },
+            {
+              "text": "$y_0 = -16 + 32 - 7 = 9$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-01-4",
+          "type": "written",
+          "difficulty": "hard",
+          "prompt": "$x^2 - 2(m + 1)x + 4m = 0$ tənliyinin $m$-in istənilən qiymətində həqiqi kökləri olduğunu isbat et.",
+          "answer": "$D = 4(m - 1)^2 \\geq 0$, isbat olundu",
+          "hints": [
+            "Diskriminantı hesabla və tam kvadrata gətir."
+          ],
+          "steps": [
+            {
+              "text": "$D = 4(m + 1)^2 - 16m$",
+              "rule": "$D = b^2 - 4ac$"
+            },
+            {
+              "text": "$D = 4(m^2 + 2m + 1 - 4m) = 4(m^2 - 2m + 1) = 4(m - 1)^2$"
+            },
+            {
+              "text": "Kvadrat mənfi olmur, $D \\geq 0$, deməli, həqiqi köklər həmişə var."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g09-progressions",
+      "section": "algebra",
+      "title": {
+        "az": "Ədədi və həndəsi silsilə",
+        "ru": "Арифметическая и геометрическая прогрессии"
+      },
+      "summary": {
+        "az": "n-ci hədd və cəm düsturları.",
+        "ru": "Формулы n-го члена и суммы."
+      },
+      "subtopics": [
+        {
+          "id": "g09-progressions-1",
+          "title": {
+            "az": "Ədədi silsilə",
+            "ru": "Арифметическая прогрессия"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$a_n = a_1 + (n - 1)d$$ $$S_n = \\frac{a_1 + a_n}{2} \\cdot n$$"
+            },
+            {
+              "kind": "example",
+              "text": "3, 7, 11, …: $d = 4$, $a_{10} = 3 + 9 \\cdot 4 = 39$."
+            }
+          ]
+        },
+        {
+          "id": "g09-progressions-2",
+          "title": {
+            "az": "Həndəsi silsilə",
+            "ru": "Геометрическая прогрессия"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$b_n = b_1 q^{n-1}$$ $$S_n = \\frac{b_1(q^n - 1)}{q - 1}$$ $$q \\neq 1$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$|q| < 1: \\quad S = \\frac{b_1}{1 - q}$$"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "9-02-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Ədədi silsilədə $a_1 = 5$, $d = 3$. $a_{12}$-ni tap.",
+          "answers": [
+            "38"
+          ],
+          "answer": "38",
+          "hints": [
+            "$a_n = a_1 + (n - 1)d$."
+          ],
+          "steps": [
+            {
+              "text": "$a_{12} = 5 + 11 \\cdot 3 = 38$",
+              "rule": "$a_n = a_1 + (n - 1)d$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-02-2",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Həndəsi silsilədə $b_1 = 3$, $q = 2$. $b_5$ neçədir?",
+          "options": [
+            "$24$",
+            "$30$",
+            "$96$",
+            "$11$",
+            "$48$"
+          ],
+          "correctOption": 4,
+          "answer": "$48$",
+          "hints": [
+            "$q$ neçə dəfə vurulmalıdır?"
+          ],
+          "steps": [
+            {
+              "text": "$b_5 = 3 \\cdot 2^4 = 48$",
+              "rule": "$b_n = b_1 q^{n-1}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-02-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "İlk 50 natural ədədin cəmini tap.",
+          "answers": [
+            "1275"
+          ],
+          "answer": "1275",
+          "hints": [
+            "Birinci və sonuncu həddi topla."
+          ],
+          "steps": [
+            {
+              "text": "$S_{50} = \\frac{1 + 50}{2} \\cdot 50 = 1275$",
+              "rule": "$S_n = \\frac{a_1 + a_n}{2}n$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-02-4",
+          "type": "choice",
+          "difficulty": "hard",
+          "prompt": "Sonsuz azalan həndəsi silsilənin cəmi 12, birinci həddi 8-dir. $q$ neçədir?",
+          "options": [
+            "$-\\frac{1}{3}$",
+            "$\\frac{3}{2}$",
+            "$\\frac{1}{3}$",
+            "$\\frac{1}{2}$",
+            "$\\frac{2}{3}$"
+          ],
+          "correctOption": 2,
+          "answer": "$\\frac{1}{3}$",
+          "hints": [
+            "$S = \\frac{b_1}{1 - q}$ düsturunu yaz."
+          ],
+          "steps": [
+            {
+              "text": "$12 = \\frac{8}{1 - q}$",
+              "rule": "$S = \\frac{b_1}{1 - q}$"
+            },
+            {
+              "text": "$1 - q = \\frac{2}{3}$, $q = \\frac{1}{3}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g09-sine-cosine-law",
+      "section": "trigonometry",
+      "title": {
+        "az": "Sinuslar və kosinuslar teoremi",
+        "ru": "Теоремы синусов и косинусов"
+      },
+      "summary": {
+        "az": "İxtiyari üçbucağın həlli.",
+        "ru": "Решение произвольного треугольника."
+      },
+      "subtopics": [
+        {
+          "id": "g09-sine-cosine-law-1",
+          "title": {
+            "az": "Teoremlər",
+            "ru": "Теоремы"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$c^2 = a^2 + b^2 - 2ab\\cos C$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$S = \\frac{1}{2}ab\\sin C$$"
+            },
+            {
+              "kind": "tip",
+              "text": "İki tərəf və aralarındakı bucaq məlumdursa, kosinuslar teoremindən başla."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "9-03-1",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Üçbucaqda $a = 5$, $b = 8$, aralarındakı bucaq 60°-dir. Üçüncü tərəfi tap.",
+          "answers": [
+            "7"
+          ],
+          "answer": "7",
+          "hints": [
+            "Kosinuslar teoremini yaz."
+          ],
+          "steps": [
+            {
+              "text": "$c^2 = 25 + 64 - 2 \\cdot 5 \\cdot 8 \\cdot \\frac{1}{2} = 49$",
+              "rule": "$c^2 = a^2 + b^2 - 2ab\\cos C$"
+            },
+            {
+              "text": "$c = 7$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-03-2",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Üçbucağın iki tərəfi 6 sm və 10 sm, aralarındakı bucaq 30°-dir. Sahəsini tap (sm²).",
+          "answers": [
+            "15"
+          ],
+          "answer": "15 sm²",
+          "hints": [
+            "$S = \\frac{1}{2}ab\\sin C$."
+          ],
+          "steps": [
+            {
+              "text": "$S = \\frac{1}{2} \\cdot 6 \\cdot 10 \\cdot \\frac{1}{2} = 15$ sm²",
+              "rule": "$S = \\frac{1}{2}ab\\sin C$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-03-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Üçbucağın 30°-lik bucağının qarşısındakı tərəf 9 sm-dir. Xaricinə çəkilmiş çevrənin radiusu neçədir?",
+          "options": [
+            "9 sm",
+            "18 sm",
+            "6 sm",
+            "$9\\sqrt{3}$ sm",
+            "4,5 sm"
+          ],
+          "correctOption": 0,
+          "answer": "9 sm",
+          "hints": [
+            "Sinuslar teoremində $2R$ nəyə bərabərdir?"
+          ],
+          "steps": [
+            {
+              "text": "$2R = \\frac{9}{\\sin 30°} = 18$",
+              "rule": "$\\frac{a}{\\sin A} = 2R$"
+            },
+            {
+              "text": "$R = 9$ sm"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g09-coordinates-vectors",
+      "section": "geometry",
+      "title": {
+        "az": "Koordinatlar və vektorlar",
+        "ru": "Координаты и векторы"
+      },
+      "summary": {
+        "az": "Məsafə, çevrənin tənliyi, skalyar hasil.",
+        "ru": "Расстояние, уравнение окружности, скалярное произведение."
+      },
+      "subtopics": [
+        {
+          "id": "g09-coordinates-vectors-1",
+          "title": {
+            "az": "Koordinat üsulu",
+            "ru": "Метод координат"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$"
+            },
+            {
+              "kind": "text",
+              "text": "Mərkəzi $(a; b)$, radiusu $r$ olan çevrə:"
+            },
+            {
+              "kind": "formula",
+              "text": "$$(x - a)^2 + (y - b)^2 = r^2$$"
+            }
+          ]
+        },
+        {
+          "id": "g09-coordinates-vectors-2",
+          "title": {
+            "az": "Vektorlar",
+            "ru": "Векторы"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\vec{a} \\cdot \\vec{b} = x_1x_2 + y_1y_2 = |\\vec{a}| \\cdot |\\vec{b}| \\cos\\varphi$$"
+            },
+            {
+              "kind": "tip",
+              "text": "Sıfırdan fərqli vektorlar perpendikulyardırsa, skalyar hasil sıfırdır."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "9-04-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "$A(1; 2)$ və $B(4; 6)$ nöqtələri arasındakı məsafəni tap.",
+          "answers": [
+            "5"
+          ],
+          "answer": "5",
+          "hints": [
+            "Koordinatların fərqlərini tap."
+          ],
+          "steps": [
+            {
+              "text": "$AB = \\sqrt{3^2 + 4^2} = 5$",
+              "rule": "$\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-04-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "$(x - 2)^2 + (y + 3)^2 = 16$ çevrəsinin mərkəzi və radiusu hansıdır?",
+          "options": [
+            "$(2; -3)$, $r = 16$",
+            "$(-2; 3)$, $r = 4$",
+            "$(2; -3)$, $r = 4$",
+            "$(2; 3)$, $r = 4$",
+            "$(-2; 3)$, $r = 16$"
+          ],
+          "correctOption": 2,
+          "answer": "$(2; -3)$, $r = 4$",
+          "hints": [
+            "$y + 3 = y - (-3)$."
+          ],
+          "steps": [
+            {
+              "text": "$a = 2$, $b = -3$, $r = \\sqrt{16} = 4$",
+              "rule": "$(x - a)^2 + (y - b)^2 = r^2$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-04-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "$\\vec{a}(3; k)$ və $\\vec{b}(4; -6)$ vektorları perpendikulyardır. $k$-nı tap.",
+          "answers": [
+            "2"
+          ],
+          "answer": "$k = 2$",
+          "hints": [
+            "Skalyar hasili sıfıra bərabər et."
+          ],
+          "steps": [
+            {
+              "text": "$3 \\cdot 4 + k \\cdot (-6) = 0$",
+              "rule": "Perpendikulyar vektorların skalyar hasili 0-dır."
+            },
+            {
+              "text": "$6k = 12$, $k = 2$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g09-combinatorics",
+      "section": "statistics",
+      "title": {
+        "az": "Birləşmələr və ehtimal",
+        "ru": "Комбинаторика и вероятность"
+      },
+      "summary": {
+        "az": "Yerdəyişmə, aranjiman, kombinezon.",
+        "ru": "Перестановки, размещения, сочетания."
+      },
+      "subtopics": [
+        {
+          "id": "g09-combinatorics-1",
+          "title": {
+            "az": "Düsturlar",
+            "ru": "Формулы"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$P_n = n!$$ $$A_n^k = \\frac{n!}{(n - k)!}$$ $$C_n^k = \\frac{n!}{k!(n - k)!}$$"
+            },
+            {
+              "kind": "example",
+              "text": "5 nəfərdən 2 nümayəndə: $C_5^2 = \\frac{5 \\cdot 4}{2} = 10$."
+            },
+            {
+              "kind": "tip",
+              "text": "Sıra vacibdirsə aranjiman, vacib deyilsə kombinezon götür."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "9-05-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "4 kitabı rəfə neçə üsulla düzmək olar?",
+          "answers": [
+            "24"
+          ],
+          "answer": "24",
+          "hints": [
+            "Bu, 4 elementin yerdəyişməsidir."
+          ],
+          "steps": [
+            {
+              "text": "$P_4 = 4! = 24$",
+              "rule": "$P_n = n!$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-05-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "10 şagirddən 3 nəfərlik komanda neçə üsulla seçilə bilər?",
+          "options": [
+            "$1000$",
+            "$60$",
+            "$120$",
+            "$30$",
+            "$720$"
+          ],
+          "correctOption": 2,
+          "answer": "$120$",
+          "hints": [
+            "Komandada sıra vacib deyil."
+          ],
+          "steps": [
+            {
+              "text": "$C_{10}^3 = \\frac{10 \\cdot 9 \\cdot 8}{6} = 120$",
+              "rule": "$C_n^k = \\frac{n!}{k!(n-k)!}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "9-05-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "Qutuda 4 ağ və 6 qara kürə var. Təsadüfən 2 kürə götürülür. Hər ikisinin ağ olması ehtimalını kəsrlə yaz.",
+          "answers": [
+            "2/15"
+          ],
+          "answer": "$\\frac{2}{15}$",
+          "hints": [
+            "Halları kombinezonla say."
+          ],
+          "steps": [
+            {
+              "text": "$n = C_{10}^2 = 45$, $m = C_4^2 = 6$"
+            },
+            {
+              "text": "$P = \\frac{6}{45} = \\frac{2}{15}$",
+              "rule": "$P = \\frac{m}{n}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

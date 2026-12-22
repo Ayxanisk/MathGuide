@@ -1,0 +1,722 @@
+{
+  "schemaVersion": 1,
+  "grade": 8,
+  "topics": [
+    {
+      "id": "g08-square-roots",
+      "section": "algebra",
+      "title": {
+        "az": "Kvadrat kök",
+        "ru": "Квадратный корень"
+      },
+      "summary": {
+        "az": "Hesabi kvadrat kök və xassələri.",
+        "ru": "Арифметический квадратный корень и его свойства."
+      },
+      "subtopics": [
+        {
+          "id": "g08-square-roots-1",
+          "title": {
+            "az": "Tərif və xassələr",
+            "ru": "Определение и свойства"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "$\\sqrt{a}$ kvadratı $a$-ya bərabər olan mənfi olmayan ədəddir ($a \\geq 0$)."
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\sqrt{ab} = \\sqrt{a} \\cdot \\sqrt{b}$$ $$\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$$ $$\\sqrt{a^2} = |a|$$"
+            },
+            {
+              "kind": "example",
+              "text": "$\\sqrt{50} = \\sqrt{25 \\cdot 2} = 5\\sqrt{2}$"
+            },
+            {
+              "kind": "tip",
+              "text": "$\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}$."
+            }
+          ]
+        },
+        {
+          "id": "g08-square-roots-2",
+          "title": {
+            "az": "Məxrəci irrasionallıqdan azad etmə",
+            "ru": "Избавление от иррациональности"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\frac{1}{\\sqrt{a}} = \\frac{\\sqrt{a}}{a}$$ $$\\frac{1}{\\sqrt{a} - \\sqrt{b}} = \\frac{\\sqrt{a} + \\sqrt{b}}{a - b}$$"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "8-01-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Sadələşdir: $\\sqrt{72}$",
+          "options": [
+            "$6\\sqrt{2}$",
+            "$8\\sqrt{3}$",
+            "$2\\sqrt{6}$",
+            "$36\\sqrt{2}$",
+            "$12\\sqrt{6}$"
+          ],
+          "correctOption": 0,
+          "answer": "$6\\sqrt{2}$",
+          "hints": [
+            "72-nin tam kvadrat vuruğunu tap."
+          ],
+          "steps": [
+            {
+              "text": "$\\sqrt{36 \\cdot 2} = 6\\sqrt{2}$",
+              "rule": "$\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-01-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $\\sqrt{12} \\cdot \\sqrt{27}$",
+          "answers": [
+            "18"
+          ],
+          "answer": "18",
+          "hints": [
+            "Köklərin altını vur."
+          ],
+          "steps": [
+            {
+              "text": "$\\sqrt{12 \\cdot 27} = \\sqrt{324}$",
+              "rule": "$\\sqrt{a}\\sqrt{b} = \\sqrt{ab}$"
+            },
+            {
+              "text": "$\\sqrt{324} = 18$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-01-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "Hesabla: $\\frac{4}{\\sqrt{5} - 1} - \\sqrt{5}$",
+          "answers": [
+            "1"
+          ],
+          "answer": "1",
+          "hints": [
+            "Kəsrin surət və məxrəcini $\\sqrt{5} + 1$-ə vur."
+          ],
+          "steps": [
+            {
+              "text": "$\\frac{4(\\sqrt{5} + 1)}{5 - 1} = \\sqrt{5} + 1$",
+              "rule": "$(a - b)(a + b) = a^2 - b^2$"
+            },
+            {
+              "text": "$\\sqrt{5} + 1 - \\sqrt{5} = 1$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g08-quadratic-equations",
+      "section": "algebra",
+      "title": {
+        "az": "Kvadrat tənliklər",
+        "ru": "Квадратные уравнения"
+      },
+      "summary": {
+        "az": "Diskriminant, köklər və Viyet teoremi.",
+        "ru": "Дискриминант, корни и теорема Виета."
+      },
+      "subtopics": [
+        {
+          "id": "g08-quadratic-equations-1",
+          "title": {
+            "az": "Diskriminant",
+            "ru": "Дискриминант"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$ax^2 + bx + c = 0, \\quad a \\neq 0$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$D = b^2 - 4ac$$ $$x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}$$"
+            },
+            {
+              "kind": "text",
+              "text": "$D > 0$: iki müxtəlif kök; $D = 0$: bir kök; $D < 0$: həqiqi kök yoxdur."
+            },
+            {
+              "kind": "example",
+              "text": "$x^2 - 5x + 6 = 0$: $D = 25 - 24 = 1$, $x_1 = 2$, $x_2 = 3$."
+            }
+          ]
+        },
+        {
+          "id": "g08-quadratic-equations-2",
+          "title": {
+            "az": "Viyet teoremi",
+            "ru": "Теорема Виета"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 x_2 = \\frac{c}{a}$$"
+            },
+            {
+              "kind": "tip",
+              "text": "Çevrilmiş tənlikdə ($a = 1$) kökləri çox vaxt Viyet teoremi ilə seçmək olar."
+            }
+          ]
+        }
+      ],
+      "documents": [
+        "quadratic-equations-ru"
+      ],
+      "problems": [
+        {
+          "id": "8-02-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Tənliyin köklərini tap: $x^2 - 7x + 12 = 0$. Kökləri \";\" ilə ayır.",
+          "answers": [
+            "3; 4"
+          ],
+          "answer": "$x_1 = 3$, $x_2 = 4$",
+          "hints": [
+            "Cəmi 7, hasili 12 olan iki ədəd axtar."
+          ],
+          "steps": [
+            {
+              "text": "$x_1 + x_2 = 7$, $x_1 x_2 = 12$",
+              "rule": "Viyet teoremi"
+            },
+            {
+              "text": "$x_1 = 3$, $x_2 = 4$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-02-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "$2x^2 + 3x - 5 = 0$ tənliyinin diskriminantı neçədir?",
+          "options": [
+            "$49$",
+            "$19$",
+            "$7$",
+            "$-31$",
+            "$31$"
+          ],
+          "correctOption": 0,
+          "answer": "$49$",
+          "hints": [
+            "$c = -5$ olduğunu unutma."
+          ],
+          "steps": [
+            {
+              "text": "$D = 3^2 - 4 \\cdot 2 \\cdot (-5) = 9 + 40 = 49$",
+              "rule": "$D = b^2 - 4ac$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-02-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "$k$-nın hansı qiymətində $x^2 - 6x + k = 0$ tənliyinin yalnız bir kökü var?",
+          "options": [
+            "$6$",
+            "$36$",
+            "$9$",
+            "$3$",
+            "$-9$"
+          ],
+          "correctOption": 2,
+          "answer": "$9$",
+          "hints": [
+            "Bir kök üçün $D$ neçə olmalıdır?"
+          ],
+          "steps": [
+            {
+              "text": "$D = 36 - 4k = 0$",
+              "rule": "$D = 0$ olduqda bir kök var."
+            },
+            {
+              "text": "$k = 9$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-02-4",
+          "type": "written",
+          "difficulty": "hard",
+          "prompt": "Düzbucaqlının bir tərəfi o birindən 3 sm uzun, sahəsi 40 sm²-dir. Tərəflərini tap. Tənlik qur və həll et.",
+          "answer": "5 sm və 8 sm",
+          "hints": [
+            "Kiçik tərəfi $x$ ilə işarə et."
+          ],
+          "steps": [
+            {
+              "text": "Tərəflər $x$ və $x + 3$: $x(x + 3) = 40$."
+            },
+            {
+              "text": "$x^2 + 3x - 40 = 0$"
+            },
+            {
+              "text": "$D = 9 + 160 = 169$, $x_1 = 5$, $x_2 = -8$",
+              "rule": "$x = \\frac{-b \\pm \\sqrt{D}}{2a}$"
+            },
+            {
+              "text": "Uzunluq mənfi ola bilməz, tərəflər 5 sm və 8 sm-dir."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g08-pythagoras",
+      "section": "geometry",
+      "title": {
+        "az": "Pifaqor teoremi",
+        "ru": "Теорема Пифагора"
+      },
+      "summary": {
+        "az": "Düzbucaqlı üçbucağın tərəfləri.",
+        "ru": "Стороны прямоугольного треугольника."
+      },
+      "subtopics": [
+        {
+          "id": "g08-pythagoras-1",
+          "title": {
+            "az": "Teorem",
+            "ru": "Теорема"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Düzbucaqlı üçbucaqda hipotenuzun kvadratı katetlərin kvadratları cəminə bərabərdir."
+            },
+            {
+              "kind": "formula",
+              "text": "$$c^2 = a^2 + b^2$$"
+            },
+            {
+              "kind": "example",
+              "text": "$a = 3$, $b = 4$: $c = \\sqrt{9 + 16} = 5$"
+            },
+            {
+              "kind": "tip",
+              "text": "Tez-tez rast gəlinən üçlüklər: 3, 4, 5; 5, 12, 13; 8, 15, 17."
+            }
+          ]
+        }
+      ],
+      "documents": [
+        "pythagoras-ru"
+      ],
+      "problems": [
+        {
+          "id": "8-03-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Düzbucaqlı üçbucağın katetləri 6 sm və 8 sm-dir. Hipotenuzu tap (sm).",
+          "answers": [
+            "10"
+          ],
+          "answer": "10 sm",
+          "hints": [
+            "Katetlərin kvadratlarını topla."
+          ],
+          "steps": [
+            {
+              "text": "$c^2 = 36 + 64 = 100$",
+              "rule": "$c^2 = a^2 + b^2$"
+            },
+            {
+              "text": "$c = 10$ sm"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-03-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hipotenuz 13 sm, bir katet 5 sm-dir. O biri kateti tap (sm).",
+          "answers": [
+            "12"
+          ],
+          "answer": "12 sm",
+          "hints": [
+            "$b^2 = c^2 - a^2$."
+          ],
+          "steps": [
+            {
+              "text": "$b^2 = 169 - 25 = 144$",
+              "rule": "$c^2 = a^2 + b^2$"
+            },
+            {
+              "text": "$b = 12$ sm"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-03-3",
+          "type": "choice",
+          "difficulty": "hard",
+          "prompt": "Rombun diaqonalları 10 sm və 24 sm-dir. Perimetri neçədir?",
+          "options": [
+            "120 sm",
+            "34 sm",
+            "26 sm",
+            "52 sm",
+            "68 sm"
+          ],
+          "correctOption": 3,
+          "answer": "52 sm",
+          "hints": [
+            "Rombun diaqonalları perpendikulyardır və kəsişmə nöqtəsində yarıya bölünür."
+          ],
+          "steps": [
+            {
+              "text": "Yarımdiaqonallar 5 sm və 12 sm-dir."
+            },
+            {
+              "text": "Tərəf: $\\sqrt{5^2 + 12^2} = 13$ sm",
+              "rule": "Pifaqor teoremi"
+            },
+            {
+              "text": "$P = 4 \\cdot 13 = 52$ sm"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g08-areas-similarity",
+      "section": "geometry",
+      "title": {
+        "az": "Çoxbucaqlıların sahəsi və oxşarlıq",
+        "ru": "Площади многоугольников и подобие"
+      },
+      "summary": {
+        "az": "Üçbucaq, paraleloqram, trapesiya, oxşar üçbucaqlar.",
+        "ru": "Треугольник, параллелограмм, трапеция, подобные треугольники."
+      },
+      "subtopics": [
+        {
+          "id": "g08-areas-similarity-1",
+          "title": {
+            "az": "Sahə düsturları",
+            "ru": "Формулы площадей"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$S_{\\triangle} = \\frac{1}{2}ah$$ $$S_{\\text{paraleloqram}} = ah$$ $$S_{\\text{trapesiya}} = \\frac{a + b}{2} \\cdot h$$"
+            },
+            {
+              "kind": "example",
+              "text": "Oturacaqları 6 və 10, hündürlüyü 4 olan trapesiya: $S = \\frac{16}{2} \\cdot 4 = 32$."
+            }
+          ]
+        },
+        {
+          "id": "g08-areas-similarity-2",
+          "title": {
+            "az": "Oxşar üçbucaqlar",
+            "ru": "Подобные треугольники"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Oxşar üçbucaqların uyğun tərəfləri mütənasibdir. Oxşarlıq əmsalı $k$ olarsa, perimetrlərin nisbəti $k$, sahələrin nisbəti $k^2$-dır."
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\frac{P_1}{P_2} = k, \\quad \\frac{S_1}{S_2} = k^2$$"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "8-04-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Üçbucağın oturacağı 12 sm, hündürlüyü 5 sm-dir. Sahəsini tap (sm²).",
+          "answers": [
+            "30"
+          ],
+          "answer": "30 sm²",
+          "hints": [
+            "Hasilin yarısını götür."
+          ],
+          "steps": [
+            {
+              "text": "$S = \\frac{1}{2} \\cdot 12 \\cdot 5 = 30$ sm²",
+              "rule": "$S = \\frac{1}{2}ah$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-04-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Oxşar üçbucaqların uyğun tərəfləri 2 və 3 nisbətindədir. Kiçiyin sahəsi 20 sm²-dir. Böyüyün sahəsi neçədir?",
+          "options": [
+            "90 sm²",
+            "45 sm²",
+            "40 sm²",
+            "60 sm²",
+            "30 sm²"
+          ],
+          "correctOption": 1,
+          "answer": "45 sm²",
+          "hints": [
+            "Sahələrin nisbəti $k^2$-dır."
+          ],
+          "steps": [
+            {
+              "text": "$\\frac{S_2}{S_1} = \\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}$",
+              "rule": "Sahələrin nisbəti $k^2$"
+            },
+            {
+              "text": "$S_2 = 20 \\cdot \\frac{9}{4} = 45$ sm²"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-04-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Trapesiyanın sahəsi 54 sm², hündürlüyü 6 sm, bir oturacağı 7 sm-dir. O biri oturacağı tap (sm).",
+          "answers": [
+            "11"
+          ],
+          "answer": "11 sm",
+          "hints": [
+            "Oturacaqların yarımcəmi neçədir?"
+          ],
+          "steps": [
+            {
+              "text": "$\\frac{a + b}{2} = 54 : 6 = 9$",
+              "rule": "$S = \\frac{a + b}{2}h$"
+            },
+            {
+              "text": "$a + b = 18$, $b = 18 - 7 = 11$ sm"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g08-right-triangle-trig",
+      "section": "trigonometry",
+      "title": {
+        "az": "İti bucağın triqonometrik nisbətləri",
+        "ru": "Тригонометрия острого угла"
+      },
+      "summary": {
+        "az": "Sinus, kosinus, tangens və kotangens.",
+        "ru": "Синус, косинус, тангенс и котангенс."
+      },
+      "subtopics": [
+        {
+          "id": "g08-right-triangle-trig-1",
+          "title": {
+            "az": "Təriflər",
+            "ru": "Определения"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\sin\\alpha = \\frac{\\text{qarşı katet}}{\\text{hipotenuz}}$$ $$\\cos\\alpha = \\frac{\\text{bitişik katet}}{\\text{hipotenuz}}$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\mathrm{tg}\\,\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}$$ $$\\mathrm{ctg}\\,\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}$$"
+            }
+          ]
+        },
+        {
+          "id": "g08-right-triangle-trig-2",
+          "title": {
+            "az": "Əsas bucaqlar",
+            "ru": "Основные углы"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\sin 30° = \\frac{1}{2}$$ $$\\sin 45° = \\frac{\\sqrt{2}}{2}$$ $$\\sin 60° = \\frac{\\sqrt{3}}{2}$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\cos 30° = \\frac{\\sqrt{3}}{2}$$ $$\\cos 45° = \\frac{\\sqrt{2}}{2}$$ $$\\cos 60° = \\frac{1}{2}$$"
+            },
+            {
+              "kind": "tip",
+              "text": "$\\sin\\alpha = \\cos(90° - \\alpha)$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "8-05-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Hipotenuzu 10, $\\alpha$ bucağının qarşısındakı kateti 6 olan düzbucaqlı üçbucaqda $\\cos\\alpha$ neçədir?",
+          "options": [
+            "$0{,}8$",
+            "$0{,}6$",
+            "$0{,}75$",
+            "$1{,}25$",
+            "$0{,}4$"
+          ],
+          "correctOption": 0,
+          "answer": "$0{,}8$",
+          "hints": [
+            "Əvvəlcə bitişik kateti tap."
+          ],
+          "steps": [
+            {
+              "text": "$\\sqrt{100 - 36} = 8$",
+              "rule": "Pifaqor teoremi"
+            },
+            {
+              "text": "$\\cos\\alpha = \\frac{8}{10} = 0{,}8$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-05-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Düzbucaqlı üçbucaqda hipotenuz 14 sm, bir iti bucaq 30°-dir. Bu bucağın qarşısındakı kateti tap (sm).",
+          "answers": [
+            "7"
+          ],
+          "answer": "7 sm",
+          "hints": [
+            "$\\sin 30°$ neçədir?"
+          ],
+          "steps": [
+            {
+              "text": "$14 \\cdot \\sin 30° = 14 \\cdot \\frac{1}{2} = 7$ sm",
+              "rule": "30°-lik bucağın qarşısındakı katet hipotenuzun yarısıdır."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "8-05-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $2\\sin 60° \\cdot \\cos 30° + \\mathrm{tg}\\,45°$",
+          "answers": [
+            "2.5"
+          ],
+          "answer": "$2{,}5$",
+          "hints": [
+            "Cədvəl qiymətlərini yerinə yaz."
+          ],
+          "steps": [
+            {
+              "text": "$2 \\cdot \\frac{\\sqrt{3}}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{3}{2}$"
+            },
+            {
+              "text": "$\\mathrm{tg}\\,45° = 1$"
+            },
+            {
+              "text": "$1{,}5 + 1 = 2{,}5$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

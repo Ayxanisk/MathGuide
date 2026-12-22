@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "grade": 5,
+  "topics": [
+    {
+      "id": "g05-divisibility",
+      "section": "arithmetic",
+      "title": {
+        "az": "Bölünmə əlamətləri, sadə ədədlər",
+        "ru": "Признаки делимости, простые числа"
+      },
+      "summary": {
+        "az": "2, 3, 5, 9 və 10-a bölünmə, ƏBOB və ƏKOB.",
+        "ru": "Делимость на 2, 3, 5, 9 и 10, НОД и НОК."
+      },
+      "subtopics": [
+        {
+          "id": "g05-divisibility-1",
+          "title": {
+            "az": "Bölünmə əlamətləri",
+            "ru": "Признаки делимости"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "2-yə: son rəqəm cütdür. 5-ə: son rəqəm 0 və ya 5-dir. 10-a: son rəqəm 0-dır."
+            },
+            {
+              "kind": "text",
+              "text": "3-ə (9-a): rəqəmlərin cəmi 3-ə (9-a) bölünür."
+            },
+            {
+              "kind": "example",
+              "text": "$471$: $4 + 7 + 1 = 12$, 12 ədədi 3-ə bölünür, 9-a bölünmür. Deməli, 471 yalnız 3-ə bölünür."
+            }
+          ]
+        },
+        {
+          "id": "g05-divisibility-2",
+          "title": {
+            "az": "ƏBOB və ƏKOB",
+            "ru": "НОД и НОК"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Ədədləri sadə vuruqlara ayır. ƏBOB üçün ortaq vuruqları ən kiçik qüvvətlə, ƏKOB üçün bütün vuruqları ən böyük qüvvətlə götür."
+            },
+            {
+              "kind": "example",
+              "text": "$12 = 2^2 \\cdot 3$, $18 = 2 \\cdot 3^2$. ƏBOB $= 2 \\cdot 3 = 6$, ƏKOB $= 2^2 \\cdot 3^2 = 36$."
+            },
+            {
+              "kind": "tip",
+              "text": "$\\text{ƏBOB}(a; b) \\cdot \\text{ƏKOB}(a; b) = a \\cdot b$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "5-01-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Hansı ədəd 3-ə bölünür?",
+          "options": [
+            "$1000$",
+            "$714$",
+            "$401$",
+            "$625$",
+            "$922$"
+          ],
+          "correctOption": 1,
+          "answer": "$714$",
+          "hints": [
+            "Rəqəmlərin cəmini tap."
+          ],
+          "steps": [
+            {
+              "text": "$7 + 1 + 4 = 12$, 12 isə 3-ə bölünür.",
+              "rule": "3-ə bölünmə əlaməti"
+            },
+            {
+              "text": "Qalan ədədlərin rəqəmləri cəmi 13, 5, 1 və 13-dür, 3-ə bölünmür."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-01-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "24 və 36 ədədlərinin ƏBOB-unu tap.",
+          "answers": [
+            "12"
+          ],
+          "answer": "12",
+          "hints": [
+            "Sadə vuruqlara ayır."
+          ],
+          "steps": [
+            {
+              "text": "$24 = 2^3 \\cdot 3$, $36 = 2^2 \\cdot 3^2$."
+            },
+            {
+              "text": "$2^2 \\cdot 3 = 12$",
+              "rule": "Ortaq vuruqlar ən kiçik qüvvətlə götürülür."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-01-3",
+          "type": "written",
+          "difficulty": "hard",
+          "prompt": "İki avtobus dayanacaqdan eyni anda çıxır. Biri hər 12, o biri hər 18 dəqiqədən bir qayıdır. Neçə dəqiqədən sonra yenidən birlikdə olacaqlar? Həllini yaz.",
+          "answer": "36 dəqiqə",
+          "hints": [
+            "Axtarılan ədəd həm 12-yə, həm 18-ə bölünməlidir."
+          ],
+          "steps": [
+            {
+              "text": "Axtarılan vaxt 12 və 18-in ən kiçik ortaq bölünənidir."
+            },
+            {
+              "text": "$12 = 2^2 \\cdot 3$, $18 = 2 \\cdot 3^2$, ƏKOB $= 2^2 \\cdot 3^2 = 36$.",
+              "rule": "Bütün vuruqlar ən böyük qüvvətlə götürülür."
+            },
+            {
+              "text": "Cavab: 36 dəqiqədən sonra."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g05-fractions",
+      "section": "arithmetic",
+      "title": {
+        "az": "Adi kəsrlər",
+        "ru": "Обыкновенные дроби"
+      },
+      "summary": {
+        "az": "İxtisar, toplama, çıxma, vurma və bölmə.",
+        "ru": "Сокращение, сложение, вычитание, умножение и деление."
+      },
+      "subtopics": [
+        {
+          "id": "g05-fractions-1",
+          "title": {
+            "az": "Əsas xassə",
+            "ru": "Основное свойство"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Surət və məxrəci eyni ədədə vursaq və ya bölsək, kəsrin qiyməti dəyişməz."
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\frac{a}{b} = \\frac{a \\cdot n}{b \\cdot n}$$"
+            }
+          ]
+        },
+        {
+          "id": "g05-fractions-2",
+          "title": {
+            "az": "Kəsrlər üzərində əməllər",
+            "ru": "Действия с дробями"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\frac{a}{b} \\pm \\frac{c}{d} = \\frac{ad \\pm bc}{bd}$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\frac{a}{b} \\cdot \\frac{c}{d} = \\frac{ac}{bd}$$ $$\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\cdot \\frac{d}{c}$$"
+            },
+            {
+              "kind": "example",
+              "text": "$\\frac{1}{2} + \\frac{1}{3} = \\frac{3 + 2}{6} = \\frac{5}{6}$"
+            },
+            {
+              "kind": "tip",
+              "text": "Toplamada məxrəclər toplanmır!"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "5-02-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $\\frac{3}{4} + \\frac{1}{6}$",
+          "answers": [
+            "11/12"
+          ],
+          "answer": "$\\frac{11}{12}$",
+          "hints": [
+            "4 və 6 üçün ortaq məxrəc 12-dir."
+          ],
+          "steps": [
+            {
+              "text": "$\\frac{3}{4} = \\frac{9}{12}$, $\\frac{1}{6} = \\frac{2}{12}$"
+            },
+            {
+              "text": "$\\frac{9 + 2}{12} = \\frac{11}{12}$",
+              "rule": "Eyni məxrəcli kəsrlərin surətləri toplanır."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-02-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $\\frac{5}{8} : \\frac{15}{16}$",
+          "options": [
+            "$\\frac{2}{3}$",
+            "$\\frac{3}{2}$",
+            "$\\frac{75}{128}$",
+            "$\\frac{1}{3}$",
+            "$\\frac{5}{6}$"
+          ],
+          "correctOption": 0,
+          "answer": "$\\frac{2}{3}$",
+          "hints": [
+            "Bölməni tərs kəsrə vurma ilə əvəz et."
+          ],
+          "steps": [
+            {
+              "text": "$\\frac{5}{8} \\cdot \\frac{16}{15}$",
+              "rule": "Bölmək tərs ədədə vurmaqdır."
+            },
+            {
+              "text": "$\\frac{5 \\cdot 16}{8 \\cdot 15} = \\frac{80}{120} = \\frac{2}{3}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-02-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "Turist birinci gün yolun $\\frac{2}{5}$, ikinci gün $\\frac{1}{3}$ hissəsini getdi, 16 km qaldı. Bütün yol neçə kilometrdir?",
+          "answers": [
+            "60"
+          ],
+          "answer": "60 km",
+          "hints": [
+            "Qalan yolun hansı hissə olduğunu tap."
+          ],
+          "steps": [
+            {
+              "text": "$\\frac{2}{5} + \\frac{1}{3} = \\frac{11}{15}$"
+            },
+            {
+              "text": "Qalan hissə: $1 - \\frac{11}{15} = \\frac{4}{15}$, bu da 16 km-dir."
+            },
+            {
+              "text": "$16 : \\frac{4}{15} = 16 \\cdot \\frac{15}{4} = 60$ km."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g05-decimals",
+      "section": "arithmetic",
+      "title": {
+        "az": "Onluq kəsrlər",
+        "ru": "Десятичные дроби"
+      },
+      "summary": {
+        "az": "Yazılış, müqayisə və əməllər.",
+        "ru": "Запись, сравнение и действия."
+      },
+      "subtopics": [
+        {
+          "id": "g05-decimals-1",
+          "title": {
+            "az": "Onluq kəsrin yazılışı",
+            "ru": "Запись десятичной дроби"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Vergüldən sonrakı birinci rəqəm ondabirləri, ikinci rəqəm yüzdəbirləri göstərir."
+            },
+            {
+              "kind": "example",
+              "text": "$2{,}35 = 2 + \\frac{3}{10} + \\frac{5}{100}$"
+            }
+          ]
+        },
+        {
+          "id": "g05-decimals-2",
+          "title": {
+            "az": "Əməllər",
+            "ru": "Действия"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Toplama və çıxmada vergüllər alt-alta yazılır. Vurmada vergülə baxmadan vurub, sonra hər iki vuruqda vergüldən sonra neçə rəqəm varsa, o qədərini ayırırıq."
+            },
+            {
+              "kind": "example",
+              "text": "$0{,}3 \\cdot 0{,}2 = 0{,}06$"
+            },
+            {
+              "kind": "tip",
+              "text": "10-a vuranda vergül 1 mərtəbə sağa, böləndə 1 mərtəbə sola keçir."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "5-03-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $3{,}7 + 1{,}45$",
+          "answers": [
+            "5.15"
+          ],
+          "answer": "$5{,}15$",
+          "hints": [
+            "$3{,}7 = 3{,}70$ kimi yaz."
+          ],
+          "steps": [
+            {
+              "text": "$3{,}70 + 1{,}45 = 5{,}15$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-03-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $0{,}6 \\cdot 0{,}15$",
+          "options": [
+            "$0{,}009$",
+            "$0{,}75$",
+            "$0{,}09$",
+            "$9$",
+            "$0{,}9$"
+          ],
+          "correctOption": 2,
+          "answer": "$0{,}09$",
+          "hints": [
+            "Əvvəlcə $6 \\cdot 15$ hasilini tap."
+          ],
+          "steps": [
+            {
+              "text": "$6 \\cdot 15 = 90$"
+            },
+            {
+              "text": "Vuruqlarda vergüldən sonra cəmi 3 rəqəm var: $0{,}090 = 0{,}09$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-03-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $7{,}2 : 0{,}9$",
+          "answers": [
+            "8"
+          ],
+          "answer": "8",
+          "hints": [
+            "Hər iki ədədi 10-a vur."
+          ],
+          "steps": [
+            {
+              "text": "$7{,}2 : 0{,}9 = 72 : 9$",
+              "rule": "Bölünən və bölən eyni ədədə vurulanda qismət dəyişmir."
+            },
+            {
+              "text": "$72 : 9 = 8$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g05-percent-intro",
+      "section": "arithmetic",
+      "title": {
+        "az": "Faiz",
+        "ru": "Проценты"
+      },
+      "summary": {
+        "az": "Ədədin faizinin tapılması.",
+        "ru": "Нахождение процента от числа."
+      },
+      "subtopics": [
+        {
+          "id": "g05-percent-intro-1",
+          "title": {
+            "az": "Faiz anlayışı",
+            "ru": "Понятие процента"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Bir faiz yüzdə bir hissədir."
+            },
+            {
+              "kind": "formula",
+              "text": "$$1\\% = \\frac{1}{100} = 0{,}01$$"
+            },
+            {
+              "kind": "example",
+              "text": "$25\\% = \\frac{1}{4}$, $50\\% = \\frac{1}{2}$, $10\\% = \\frac{1}{10}$."
+            }
+          ]
+        },
+        {
+          "id": "g05-percent-intro-2",
+          "title": {
+            "az": "Ədədin faizi",
+            "ru": "Процент от числа"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$a \\text{ ədədinin } p\\% \\text{-i} = \\frac{a \\cdot p}{100}$$"
+            },
+            {
+              "kind": "example",
+              "text": "200-ün 15%-i: $200 \\cdot 15 : 100 = 30$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "5-04-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "80 ədədinin 25%-ni tap.",
+          "answers": [
+            "20"
+          ],
+          "answer": "20",
+          "hints": [
+            "25% dörddə bir hissədir."
+          ],
+          "steps": [
+            {
+              "text": "$80 \\cdot 25 : 100 = 20$",
+              "rule": "$a \\cdot p : 100$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-04-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Köynək 40 manat idi. Qiyməti 15% endirildi. Yeni qiymət neçə manatdır?",
+          "answers": [
+            "34"
+          ],
+          "answer": "34 manat",
+          "hints": [
+            "Əvvəlcə endirimin məbləğini tap."
+          ],
+          "steps": [
+            {
+              "text": "$40 \\cdot 15 : 100 = 6$ manat endirim."
+            },
+            {
+              "text": "$40 - 6 = 34$ manat."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-04-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "30 şagirddən 12-si qızdır. Qızlar sinfin neçə faizidir?",
+          "options": [
+            "60%",
+            "12%",
+            "40%",
+            "30%",
+            "36%"
+          ],
+          "correctOption": 2,
+          "answer": "40%",
+          "hints": [
+            "Hissəni tama böl."
+          ],
+          "steps": [
+            {
+              "text": "$\\frac{12}{30} = \\frac{2}{5} = 0{,}4$"
+            },
+            {
+              "text": "$0{,}4 \\cdot 100\\% = 40\\%$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g05-angles-volume",
+      "section": "geometry",
+      "title": {
+        "az": "Bucaqlar və həcm",
+        "ru": "Углы и объём"
+      },
+      "summary": {
+        "az": "Bucağın növləri, düzbucaqlı paralelepiped.",
+        "ru": "Виды углов, прямоугольный параллелепипед."
+      },
+      "subtopics": [
+        {
+          "id": "g05-angles-volume-1",
+          "title": {
+            "az": "Bucaqlar",
+            "ru": "Углы"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "İti bucaq 90°-dən kiçik, düz bucaq 90°, kor bucaq 90° ilə 180° arasında, açıq bucaq 180°-dir."
+            },
+            {
+              "kind": "text",
+              "text": "Qonşu bucaqların cəmi 180°-dir. Qarşılıqlı bucaqlar bərabərdir."
+            },
+            {
+              "kind": "tip",
+              "text": "Üçbucağın daxili bucaqlarının cəmi 180°-dir."
+            }
+          ]
+        },
+        {
+          "id": "g05-angles-volume-2",
+          "title": {
+            "az": "Düzbucaqlı paralelepiped",
+            "ru": "Прямоугольный параллелепипед"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$V = a \\cdot b \\cdot c$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$S = 2(ab + bc + ac)$$"
+            },
+            {
+              "kind": "example",
+              "text": "Kubun tili 3 sm: $V = 3^3 = 27$ sm³, $S = 6 \\cdot 9 = 54$ sm²."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "5-05-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Qonşu bucaqlardan biri 65°-dir. O birini tap (dərəcə ilə).",
+          "answers": [
+            "115"
+          ],
+          "answer": "115°",
+          "hints": [
+            "Qonşu bucaqların cəmi neçədir?"
+          ],
+          "steps": [
+            {
+              "text": "$180° - 65° = 115°$",
+              "rule": "Qonşu bucaqların cəmi 180°-dir."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-05-2",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Ölçüləri 5 sm, 4 sm və 3 sm olan qutunun həcmi neçədir?",
+          "options": [
+            "20 sm³",
+            "60 sm³",
+            "94 sm³",
+            "47 sm³",
+            "12 sm³"
+          ],
+          "correctOption": 1,
+          "answer": "60 sm³",
+          "hints": [
+            "Üç ölçünü vur."
+          ],
+          "steps": [
+            {
+              "text": "$5 \\cdot 4 \\cdot 3 = 60$ sm³",
+              "rule": "$V = abc$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "5-05-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "Kubun səthinin sahəsi 96 sm²-dir. Həcmini tap (sm³).",
+          "answers": [
+            "64"
+          ],
+          "answer": "64 sm³",
+          "hints": [
+            "Kubun 6 bərabər üzü var."
+          ],
+          "steps": [
+            {
+              "text": "Bir üzün sahəsi: $96 : 6 = 16$ sm²."
+            },
+            {
+              "text": "Til: $a = 4$ sm, çünki $4 \\cdot 4 = 16$."
+            },
+            {
+              "text": "$4^3 = 64$ sm³",
+              "rule": "$V = a^3$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
