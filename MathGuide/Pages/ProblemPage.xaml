@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:MathGuide.Controls"
+             xmlns:loc="clr-namespace:MathGuide.Localization"
+             xmlns:m="clr-namespace:MathGuide.Models"
+             xmlns:vm="clr-namespace:MathGuide.ViewModels"
+             x:Class="MathGuide.Pages.ProblemPage"
+             x:Name="PageRoot"
+             x:DataType="vm:ProblemViewModel"
+             Title="{Binding Title}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="{Binding BookmarkText}" Command="{Binding ToggleBookmarkCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*,Auto">
+        <c:MathView Html="{Binding Html}" />
+        <VerticalStackLayout Grid.Row="1" Padding="20,8,20,16" Spacing="10" MaximumWidthRequest="720">
+            <Label Text="{Binding Feedback}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource Wrong}"
+                   HorizontalTextAlignment="Center">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsCorrect}" Value="True">
+                        <Setter Property="TextColor" Value="{StaticResource Right}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Feedback}" Value="{x:Null}">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+            <c:AnswerInputView x:Name="AnswerInput" IsVisible="{Binding CanCheck}" />
+            <FlexLayout Wrap="Wrap" JustifyContent="Center">
+                <Button Text="{loc:Tr Problem_Check}" Command="{Binding CheckCommand}" IsVisible="{Binding CanCheck}"
+                        Style="{StaticResource PrimaryAction}" Margin="4" />
+                <Button Text="{Binding HintText}" Command="{Binding ShowHintCommand}" IsVisible="{Binding CanHint}"
+                        Style="{StaticResource SecondaryAction}" Margin="4" />
+                <Button Text="{loc:Tr Problem_ShowSolution}" Command="{Binding ShowSolutionCommand}" Style="{StaticResource SecondaryAction}" Margin="4">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SolutionShown}" Value="True">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </FlexLayout>
+        </VerticalStackLayout>
+        <c:StateView />
+    </Grid>
+</ContentPage>

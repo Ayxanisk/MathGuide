@@ -1,3 +1,5 @@
+using MathGuide.Localization;
+using MathGuide.Progress;
 using MathGuide.Services;
 
 namespace MathGuide.Pages;
@@ -18,32 +20,35 @@ public partial class RegisterPage : ContentPage
 
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(contact) || string.IsNullOrWhiteSpace(password))
         {
-            await DisplayAlert("Проверь поля", "Заполни имя, email и пароль.", "Ок");
+            await DisplayAlert(L.T("Account_CheckFields"), L.T("Account_FillAll"), L.T("Common_Ok"));
             return;
         }
 
         if (password != confirm)
         {
-            await DisplayAlert("Пароли не совпадают", "Проверь оба поля с паролем.", "Ок");
+            await DisplayAlert(L.T("Account_CheckFields"), L.T("Account_Mismatch"), L.T("Common_Ok"));
             return;
         }
 
         try
         {
             await UserSession.RegisterAsync(name, contact, password);
+            // What the student did before signing up belongs to the new account.
+            await IPlatformApplication.Current!.Services.GetRequiredService<ProgressStore>()
+                .ClaimGuestProgressAsync(UserSession.UserId);
         }
         catch (Exception exception)
         {
-            await DisplayAlert("Не удалось зарегистрироваться", exception.Message, "Ок");
+            await DisplayAlert(L.T("Register_Failed"), exception.Message, L.T("Common_Ok"));
             return;
         }
 
-        await DisplayAlert("Готово", $"Демо-регистрация: {name}", "Отлично");
-
         // Закрываем и регистрацию, и страницу входа под ней — возвращаемся в приложение.
-        await Navigation.PopModalAsync();
-        await Navigation.PopModalAsync();
-        await Navigation.PushModalAsync(new ProfilePage());
+        // Навигация берётся у Shell: у уже закрытой страницы она больше не работает.
+        var navigation = Shell.Current.Navigation;
+        await navigation.PopModalAsync();
+        await navigation.PopModalAsync();
+        await navigation.PushModalAsync(new ProfilePage());
     }
 
     private async void OnBackToLoginTapped(object sender, TappedEventArgs e)

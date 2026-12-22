@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "grade": 2,
+  "topics": [
+    {
+      "id": "g02-numbers-100",
+      "section": "arithmetic",
+      "title": {
+        "az": "100 dairəsində toplama və çıxma",
+        "ru": "Сложение и вычитание до 100"
+      },
+      "summary": {
+        "az": "Onluqlar və təkliklərlə hesablama.",
+        "ru": "Вычисления с десятками и единицами."
+      },
+      "subtopics": [
+        {
+          "id": "g02-numbers-100-1",
+          "title": {
+            "az": "Mərtəbələr üzrə toplama",
+            "ru": "Сложение по разрядам"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Onluqları onluqlarla, təklikləri təkliklərlə topla."
+            },
+            {
+              "kind": "example",
+              "text": "$34 + 25 = (30 + 20) + (4 + 5) = 50 + 9 = 59$"
+            }
+          ]
+        },
+        {
+          "id": "g02-numbers-100-2",
+          "title": {
+            "az": "Onluqdan borc alma",
+            "ru": "Заём десятка"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Təkliklər çatmayanda bir onluğu 10 təkliyə çevir."
+            },
+            {
+              "kind": "example",
+              "text": "$52 - 27$: $12 - 7 = 5$ təklik, $40 - 20 = 20$, cavab 25."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "2-01-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $46 + 32$",
+          "answers": [
+            "78"
+          ],
+          "answer": "78",
+          "hints": [
+            "Onluqları və təklikləri ayrı topla."
+          ],
+          "steps": [
+            {
+              "text": "$40 + 30 = 70$"
+            },
+            {
+              "text": "$6 + 2 = 8$"
+            },
+            {
+              "text": "$70 + 8 = 78$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "2-01-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $63 - 28$",
+          "answers": [
+            "35"
+          ],
+          "answer": "35",
+          "hints": [
+            "3-dən 8 çıxmaq olmur, bir onluq götür."
+          ],
+          "steps": [
+            {
+              "text": "$13 - 8 = 5$ təklik."
+            },
+            {
+              "text": "$50 - 20 = 30$."
+            },
+            {
+              "text": "$30 + 5 = 35$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "2-01-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Sinifdə 27 şagird var. 13-ü qızdır. Oğlanlar neçə nəfərdir?",
+          "options": [
+            "24",
+            "40",
+            "14",
+            "13",
+            "16"
+          ],
+          "correctOption": 2,
+          "answer": "14",
+          "hints": [
+            "Hamısından qızları çıx."
+          ],
+          "steps": [
+            {
+              "text": "$27 - 13 = 14$ oğlan."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g02-multiplication-intro",
+      "section": "arithmetic",
+      "title": {
+        "az": "Vurma və bölmənin mənası",
+        "ru": "Смысл умножения и деления"
+      },
+      "summary": {
+        "az": "Bərabər qruplar, 2, 3, 4 və 5-ə vurma.",
+        "ru": "Равные группы, умножение на 2, 3, 4 и 5."
+      },
+      "subtopics": [
+        {
+          "id": "g02-multiplication-intro-1",
+          "title": {
+            "az": "Vurma",
+            "ru": "Умножение"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Vurma eyni ədədlərin toplanmasıdır."
+            },
+            {
+              "kind": "formula",
+              "text": "$$4 \\cdot 3 = 4 + 4 + 4 = 12$$"
+            },
+            {
+              "kind": "tip",
+              "text": "Vuruqların yerini dəyişəndə hasil dəyişmir: $4 \\cdot 3 = 3 \\cdot 4$."
+            }
+          ]
+        },
+        {
+          "id": "g02-multiplication-intro-2",
+          "title": {
+            "az": "Bölmə",
+            "ru": "Деление"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Bölmə bərabər hissələrə ayırmaqdır və vurmanın əksidir."
+            },
+            {
+              "kind": "formula",
+              "text": "$$12 : 3 = 4, \\quad 4 \\cdot 3 = 12$$"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "2-02-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $5 \\cdot 4$",
+          "answers": [
+            "20"
+          ],
+          "answer": "20",
+          "hints": [
+            "Bu, dörd dənə 5-in cəmidir."
+          ],
+          "steps": [
+            {
+              "text": "$5 + 5 + 5 + 5 = 20$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "2-02-2",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "18 konfeti 3 uşağa bərabər payladılar. Hər uşağa neçə konfet düşdü?",
+          "options": [
+            "6",
+            "21",
+            "5",
+            "9",
+            "15"
+          ],
+          "correctOption": 0,
+          "answer": "6",
+          "hints": [
+            "3-ü neçəyə vursaq 18 alınar?"
+          ],
+          "steps": [
+            {
+              "text": "$18 : 3 = 6$"
+            },
+            {
+              "text": "Yoxlama: $6 \\cdot 3 = 18$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "2-02-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "4 qutunun hərəsində 5 qələm var. 6 qələm götürdülər. Neçə qələm qaldı?",
+          "answers": [
+            "14"
+          ],
+          "answer": "14",
+          "hints": [
+            "Əvvəlcə bütün qələmləri say."
+          ],
+          "steps": [
+            {
+              "text": "$4 \\cdot 5 = 20$ qələm var idi."
+            },
+            {
+              "text": "$20 - 6 = 14$ qələm qaldı."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g02-time-money",
+      "section": "measurement",
+      "title": {
+        "az": "Saat və manat",
+        "ru": "Время и деньги"
+      },
+      "summary": {
+        "az": "Saat, dəqiqə, manat və qəpik.",
+        "ru": "Часы, минуты, манаты и гяпики."
+      },
+      "subtopics": [
+        {
+          "id": "g02-time-money-1",
+          "title": {
+            "az": "Vaxt",
+            "ru": "Время"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$1 \\text{ saat} = 60 \\text{ dəqiqə}$$"
+            },
+            {
+              "kind": "text",
+              "text": "Dəqiqə əqrəbi tam dövr edəndə 1 saat keçir. Yarım saat 30 dəqiqədir."
+            }
+          ]
+        },
+        {
+          "id": "g02-time-money-2",
+          "title": {
+            "az": "Pul",
+            "ru": "Деньги"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$1 \\text{ manat} = 100 \\text{ qəpik}$$"
+            },
+            {
+              "kind": "example",
+              "text": "1 manat 20 qəpik $= 120$ qəpik."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "2-03-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Yarım saat neçə dəqiqədir?",
+          "options": [
+            "50",
+            "30",
+            "100",
+            "60",
+            "15"
+          ],
+          "correctOption": 1,
+          "answer": "30",
+          "hints": [
+            "Bir saatda 60 dəqiqə var."
+          ],
+          "steps": [
+            {
+              "text": "$60 : 2 = 30$ dəqiqə."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "2-03-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Dərs saat 9:00-da başladı və 45 dəqiqə çəkdi. Dərsdən 15 dəqiqə sonra 9-dan neçə dəqiqə keçmiş olar?",
+          "answers": [
+            "60"
+          ],
+          "answer": "60 dəqiqə, yəni saat 10:00",
+          "hints": [
+            "45 və 15 dəqiqəni topla."
+          ],
+          "steps": [
+            {
+              "text": "$45 + 15 = 60$ dəqiqə, bu da 1 saatdır, yəni saat 10:00 olar."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "2-03-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Dəftər 60 qəpikdir. 1 manat versən, neçə qəpik qaytararlar?",
+          "answers": [
+            "40"
+          ],
+          "answer": "40 qəpik",
+          "hints": [
+            "1 manatı qəpiyə çevir."
+          ],
+          "steps": [
+            {
+              "text": "1 manat $= 100$ qəpik."
+            },
+            {
+              "text": "$100 - 60 = 40$ qəpik."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g02-perimeter-intro",
+      "section": "geometry",
+      "title": {
+        "az": "Fiqurun perimetri",
+        "ru": "Периметр фигуры"
+      },
+      "summary": {
+        "az": "Tərəflərin uzunluqları cəmi.",
+        "ru": "Сумма длин сторон."
+      },
+      "subtopics": [
+        {
+          "id": "g02-perimeter-intro-1",
+          "title": {
+            "az": "Perimetr",
+            "ru": "Периметр"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Fiqurun bütün tərəflərinin uzunluqları cəminə perimetr deyilir."
+            },
+            {
+              "kind": "example",
+              "text": "Tərəfləri 3 sm, 4 sm və 5 sm olan üçbucağın perimetri: $3 + 4 + 5 = 12$ sm."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "2-04-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Üçbucağın tərəfləri 6 sm, 7 sm və 8 sm-dir. Perimetrini tap.",
+          "answers": [
+            "21"
+          ],
+          "answer": "21 sm",
+          "hints": [
+            "Üç tərəfi topla."
+          ],
+          "steps": [
+            {
+              "text": "$6 + 7 + 8 = 21$ sm."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "2-04-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Kvadratın tərəfi 5 sm-dir. Perimetrini tap.",
+          "answers": [
+            "20"
+          ],
+          "answer": "20 sm",
+          "hints": [
+            "Kvadratın 4 bərabər tərəfi var."
+          ],
+          "steps": [
+            {
+              "text": "$5 + 5 + 5 + 5 = 5 \\cdot 4 = 20$ sm."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "2-04-3",
+          "type": "choice",
+          "difficulty": "hard",
+          "prompt": "Üçbucağın perimetri 20 sm, iki tərəfi 7 sm və 8 sm-dir. Üçüncü tərəf neçə santimetrdir?",
+          "options": [
+            "5 sm",
+            "13 sm",
+            "15 sm",
+            "35 sm",
+            "6 sm"
+          ],
+          "correctOption": 0,
+          "answer": "5 sm",
+          "hints": [
+            "Perimetrdən məlum tərəfləri çıx."
+          ],
+          "steps": [
+            {
+              "text": "$7 + 8 = 15$ sm."
+            },
+            {
+              "text": "$20 - 15 = 5$ sm."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

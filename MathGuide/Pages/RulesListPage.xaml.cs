@@ -4,9 +4,17 @@ namespace MathGuide.Pages;
 
 public partial class RulesListPage : ContentPage
 {
-    public RulesListPage(string subject)
+    private readonly RulesListViewModel _viewModel;
+
+    public RulesListPage(RulesListViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new RulesListViewModel(subject);
+        BindingContext = _viewModel = viewModel;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _viewModel.LoadAsync();
     }
 }

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Home" xml:space="preserve"><value>Ana səhifə</value></data>
+  <data name="Tab_Lessons" xml:space="preserve"><value>Dərslər</value></data>
+  <data name="Tab_Tests" xml:space="preserve"><value>Testlər</value></data>
+  <data name="Tab_Calculator" xml:space="preserve"><value>Kalkulyator</value></data>
+  <data name="Tab_Progress" xml:space="preserve"><value>İnkişaf</value></data>
+  <data name="Common_Grade" xml:space="preserve"><value>{0}-{1} sinif</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>Oldu</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Ləğv et</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Bağla</value></data>
+  <data name="Common_Done" xml:space="preserve"><value>Hazırdır</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>Yenidən cəhd et</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Yüklənir</value></data>
+  <data name="Common_LoadError" xml:space="preserve"><value>Səhifəni yükləmək alınmadı.</value></data>
+  <data name="Common_Failed" xml:space="preserve"><value>Alınmadı. Yenidən cəhd et.</value></data>
+  <data name="Difficulty_Easy" xml:space="preserve"><value>Asan</value></data>
+  <data name="Difficulty_Medium" xml:space="preserve"><value>Orta</value></data>
+  <data name="Difficulty_Hard" xml:space="preserve"><value>Çətin</value></data>
+  <data name="Type_Choice" xml:space="preserve"><value>Qapalı</value></data>
+  <data name="Type_Coded" xml:space="preserve"><value>Açıq, kodlaşdırılan</value></data>
+  <data name="Type_Written" xml:space="preserve"><value>Açıq, yazılı</value></data>
+  <data name="Status_Draft" xml:space="preserve"><value>Qaralama: müəllim tərəfindən yoxlanılmayıb</value></data>
+  <data name="Status_Reviewed" xml:space="preserve"><value>Yoxlayıb: {0}, {1}</value></data>
+  <data name="Status_Official" xml:space="preserve"><value>Rəsmi mənbə: {0}</value></data>
+  <data name="Home_Hello" xml:space="preserve"><value>Salam!</value></data>
+  <data name="Home_HelloName" xml:space="preserve"><value>Salam, {0}!</value></data>
+  <data name="Home_Streak" xml:space="preserve"><value>Ardıcıl məşq günləri: {0}</value></data>
+  <data name="Home_NoStreak" xml:space="preserve"><value>Bu gün bir məsələ həll et və seriyaya başla.</value></data>
+  <data name="Home_Points" xml:space="preserve"><value>bu həftənin xalları</value></data>
+  <data name="Home_Practise" xml:space="preserve"><value>Məşq et</value></data>
+  <data name="Home_Goal" xml:space="preserve"><value>Həftəlik hədəf {1} xaldır. Qalıb: {0}.</value></data>
+  <data name="Home_GoalDone" xml:space="preserve"><value>Həftəlik hədəfə çatdın!</value></data>
+  <data name="Home_ChooseGrade" xml:space="preserve"><value>Sinfini seç</value></data>
+  <data name="Home_Continue" xml:space="preserve"><value>Davam et</value></data>
+  <data name="Home_Start" xml:space="preserve"><value>Buradan başla</value></data>
+  <data name="Rules_Counts" xml:space="preserve"><value>{0} mövzu · {1} məsələ</value></data>
+  <data name="Rules_Empty" xml:space="preserve"><value>Bu bölmədə hələ mövzu yoxdur.</value></data>
+  <data name="Topic_Solved" xml:space="preserve"><value>Həll olunub: {0}/{1}</value></data>
+  <data name="Topic_OpenHint" xml:space="preserve"><value>Mövzunu açmaq üçün toxun</value></data>
+  <data name="Topic_Practise" xml:space="preserve"><value>Test həll et</value></data>
+  <data name="Topic_Problems" xml:space="preserve"><value>Məsələlər</value></data>
+  <data name="Topic_Pdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="Theory_Example" xml:space="preserve"><value>Nümunə</value></data>
+  <data name="Theory_Tip" xml:space="preserve"><value>Yadda saxla</value></data>
+  <data name="Pdf_Failed" xml:space="preserve"><value>PDF açılmadı</value></data>
+  <data name="Pdf_NoApp" xml:space="preserve"><value>Cihazda PDF oxuyan tətbiq olduğunu yoxla.</value></data>
+  <data name="Problems_Empty" xml:space="preserve"><value>Bu çətinlikdə məsələ yoxdur.</value></data>
+  <data name="Problem_HintN" xml:space="preserve"><value>İpucu {0}</value></data>
+  <data name="Problem_ShowHint" xml:space="preserve"><value>İpucu göstər ({0}/{1})</value></data>
+  <data name="Problem_ShowSolution" xml:space="preserve"><value>Həlli göstər</value></data>
+  <data name="Problem_Solution" xml:space="preserve"><value>Addım-addım həll</value></data>
+  <data name="Problem_Rule" xml:space="preserve"><value>Qayda</value></data>
+  <data name="Problem_Answer" xml:space="preserve"><value>Cavab</value></data>
+  <data name="Problem_Check" xml:space="preserve"><value>Yoxla</value></data>
+  <data name="Problem_Correct" xml:space="preserve"><value>Düzgündür!</value></data>
+  <data name="Problem_Partly" xml:space="preserve"><value>Qismən düzgündür</value></data>
+  <data name="Problem_Wrong" xml:space="preserve"><value>Düzgün deyil. İpucuya və ya həllə bax.</value></data>
+  <data name="Problem_Empty" xml:space="preserve"><value>Əvvəlcə cavabını ver.</value></data>
+  <data name="Problem_BadFormat" xml:space="preserve"><value>Cavabı ədədlə yaz, məsələn 5, 0,5 və ya 1/2. Bir neçə cavabı ";" ilə ayır.</value></data>
+  <data name="Answer_Placeholder" xml:space="preserve"><value>Cavab, məsələn 3/4</value></data>
+  <data name="Answer_Written" xml:space="preserve"><value>Dəftərdə həll etdim</value></data>
+  <data name="Answer_WrittenDone" xml:space="preserve"><value>Dəftərdə həll olunub ✓</value></data>
+  <data name="Quiz_Practice" xml:space="preserve"><value>Məşq</value></data>
+  <data name="Quiz_Exams" xml:space="preserve"><value>İmtahan formatında</value></data>
+  <data name="Quiz_Grade" xml:space="preserve"><value>Sinif</value></data>
+  <data name="Quiz_Topic" xml:space="preserve"><value>Mövzu</value></data>
+  <data name="Quiz_Difficulty" xml:space="preserve"><value>Çətinlik</value></data>
+  <data name="Quiz_Count" xml:space="preserve"><value>Sualların sayı</value></data>
+  <data name="Quiz_AllGrades" xml:space="preserve"><value>Bütün siniflər</value></data>
+  <data name="Quiz_AllTopics" xml:space="preserve"><value>Bütün mövzular</value></data>
+  <data name="Quiz_AnyDifficulty" xml:space="preserve"><value>İstənilən çətinlik</value></data>
+  <data name="Quiz_Available" xml:space="preserve"><value>Uyğun məsələ: {0}</value></data>
+  <data name="Quiz_NoneAvailable" xml:space="preserve"><value>Bu seçimə uyğun məsələ yoxdur.</value></data>
+  <data name="Quiz_VerifiedOnly" xml:space="preserve"><value>Yalnız müəllimin yoxladığı məsələlər</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>Başla</value></data>
+  <data name="Quiz_ExamFormat" xml:space="preserve"><value>{0} qapalı, {1} kodlaşdırılan, {2} yazılı tapşırıq. Tövsiyə olunan vaxt: {3} dəqiqə.</value></data>
+  <data name="Quiz_ExamPenalty" xml:space="preserve"><value>4 səhv qapalı cavab 1 düzgün cavabı aparır.</value></data>
+  <data name="Quiz_Missing" xml:space="preserve"><value>Bankda məsələ çatmır: {0} tapşırıq əskikdir.</value></data>
+  <data name="Quiz_Drafts" xml:space="preserve"><value>Müəllim tərəfindən yoxlanılmayan məsələlər: {0}/{1}.</value></data>
+  <data name="Quiz_NotOfficial" xml:space="preserve"><value>Bu, DİM-in rəsmi imtahanı deyil, məşq üçündür.</value></data>
+  <data name="Quiz_Position" xml:space="preserve"><value>Sual {0}/{1}</value></data>
+  <data name="Quiz_Next" xml:space="preserve"><value>Növbəti</value></data>
+  <data name="Quiz_Skip" xml:space="preserve"><value>Keç</value></data>
+  <data name="Quiz_Back" xml:space="preserve"><value>Geri</value></data>
+  <data name="Quiz_Finish" xml:space="preserve"><value>Bitir</value></data>
+  <data name="Quiz_Skipped" xml:space="preserve"><value>Cavabsız sual: {0}. Testi bitirək?</value></data>
+  <data name="Quiz_TimeUp" xml:space="preserve"><value>Vaxt bitdi</value></data>
+  <data name="Quiz_TimeUpText" xml:space="preserve"><value>Verdiyin cavablar qiymətləndiriləcək.</value></data>
+  <data name="Quiz_MarkYourself" xml:space="preserve"><value>Həllini nümunə ilə müqayisə et və özünü qiymətləndir:</value></data>
+  <data name="Quiz_Leave" xml:space="preserve"><value>Testdən çıx</value></data>
+  <data name="Quiz_LeaveText" xml:space="preserve"><value>Cavabların saxlanılmayacaq.</value></data>
+  <data name="Quiz_SaveFailed" xml:space="preserve"><value>Nəticəni yaddaşa yazmaq alınmadı.</value></data>
+  <data name="Result_Title" xml:space="preserve"><value>Nəticə</value></data>
+  <data name="Result_Summary" xml:space="preserve"><value>Düzgün: {0} · Səhv: {1} · Buraxılıb: {2} · Cəmi: {3}</value></data>
+  <data name="Result_ExamNote" xml:space="preserve"><value>Təxmini bal. Rəsmi nəticəni yalnız DİM elan edir.</value></data>
+  <data name="Result_Correct" xml:space="preserve"><value>Düzgün</value></data>
+  <data name="Result_Partly" xml:space="preserve"><value>Qismən düzgün</value></data>
+  <data name="Result_Wrong" xml:space="preserve"><value>Səhv</value></data>
+  <data name="Result_Skipped" xml:space="preserve"><value>Buraxılıb</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Axtarış</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Mövzu, düstur və ya məsələ kodu</value></data>
+  <data name="Search_Prompt" xml:space="preserve"><value>Mövzu adı yaz, məsələn "kvadrat tənlik", və ya məsələ kodu, məsələn 8-02-1.</value></data>
+  <data name="Search_Nothing" xml:space="preserve"><value>Heç nə tapılmadı. Başqa söz yoxla.</value></data>
+  <data name="Bookmarks_Title" xml:space="preserve"><value>Seçilmişlər</value></data>
+  <data name="Bookmarks_Empty" xml:space="preserve"><value>Seçilmiş mövzu və məsələlər burada görünəcək.</value></data>
+  <data name="Bookmark_Add" xml:space="preserve"><value>Seçilmişlərə əlavə et</value></data>
+  <data name="Bookmark_Remove" xml:space="preserve"><value>Seçilmişlərdən sil</value></data>
+  <data name="Progress_Answers" xml:space="preserve"><value>cavab</value></data>
+  <data name="Progress_Accuracy" xml:space="preserve"><value>dəqiqlik</value></data>
+  <data name="Progress_Streak" xml:space="preserve"><value>ardıcıl gün</value></data>
+  <data name="Progress_BestStreak" xml:space="preserve"><value>ən uzun seriya</value></data>
+  <data name="Progress_Empty" xml:space="preserve"><value>Hələ cavab yoxdur. Bir test həll et, nəticələr burada görünəcək.</value></data>
+  <data name="Progress_Weak" xml:space="preserve"><value>Təkrar etməli mövzular</value></data>
+  <data name="Progress_Topics" xml:space="preserve"><value>Mövzular üzrə dəqiqlik</value></data>
+  <data name="Progress_TopicMeta" xml:space="preserve"><value>{0} düzgün · cavab: {1}</value></data>
+  <data name="Progress_History" xml:space="preserve"><value>Testlərin tarixçəsi</value></data>
+  <data name="Progress_Attempt" xml:space="preserve"><value>{0} · {1} bal · {2}/{3} düzgün</value></data>
+  <data name="Progress_Settings" xml:space="preserve"><value>Parametrlər</value></data>
+  <data name="Progress_Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="Progress_BackupText" xml:space="preserve"><value>Nəticələr yalnız bu cihazda saxlanılır. Telefonu dəyişəndə nüsxə yarat.</value></data>
+  <data name="Progress_Export" xml:space="preserve"><value>Nüsxəni paylaş</value></data>
+  <data name="Progress_Import" xml:space="preserve"><value>Nüsxəni bərpa et</value></data>
+  <data name="Progress_Imported" xml:space="preserve"><value>Nəticələr bərpa olundu.</value></data>
+  <data name="Progress_BadArchive" xml:space="preserve"><value>Bu fayl MathGuide nüsxəsi deyil.</value></data>
+  <data name="Progress_Clear" xml:space="preserve"><value>Nəticələri sil</value></data>
+  <data name="Progress_ClearConfirm" xml:space="preserve"><value>Bütün cavablar, testlər və seçilmişlər silinəcək. Geri qaytarmaq olmur.</value></data>
+  <data name="Calc_Intro" xml:space="preserve"><value>Misal, tənlik və ya məsələ kodu yaz. Kalkulyator cavabı və addımları göstərəcək.</value></data>
+  <data name="Calc_Placeholder" xml:space="preserve"><value>Məsələn: 5x − 8 = 2x + 4</value></data>
+  <data name="Calc_Solve" xml:space="preserve"><value>Həll et</value></data>
+  <data name="Calc_TakePhoto" xml:space="preserve"><value>Məsələnin şəklini çək</value></data>
+  <data name="Calc_Gallery" xml:space="preserve"><value>Qalereyadan</value></data>
+  <data name="Calc_Photo" xml:space="preserve"><value>Məsələnin şəkli</value></data>
+  <data name="Calc_CheckText" xml:space="preserve"><value>Şəkildən oxunan mətni yoxla, düzəlt və "Həll et" düyməsinə bas.</value></data>
+  <data name="Calc_NothingRecognized" xml:space="preserve"><value>Şəkildə yazı tapılmadı. Daha işıqlı yerdə yenidən çək.</value></data>
+  <data name="Calc_NoCamera" xml:space="preserve"><value>Bu cihazda kamera yoxdur.</value></data>
+  <data name="Calc_NoPermission" xml:space="preserve"><value>Kameraya icazə verilməyib. İcazəni cihazın parametrlərində aç.</value></data>
+  <data name="Calc_Question" xml:space="preserve"><value>Şərt: {0}</value></data>
+  <data name="Calc_Faq" xml:space="preserve"><value>Tez-tez verilən suallar</value></data>
+  <data name="Faq_Quadratic" xml:space="preserve"><value>Kvadrat tənlik diskriminantla necə həll olunur?</value></data>
+  <data name="Faq_Sum" xml:space="preserve"><value>İlk 50 natural ədədin cəmi neçədir?</value></data>
+  <data name="Faq_Trapezoid" xml:space="preserve"><value>Trapesiyanın sahəsini necə tapmaq olar?</value></data>
+  <data name="Faq_Trig" xml:space="preserve"><value>Triqonometrik düsturlar hansılardır?</value></data>
+  <data name="Origin_Computed" xml:space="preserve"><value>Tətbiq tərəfindən hesablanıb</value></data>
+  <data name="Origin_AiUnverified" xml:space="preserve"><value>Süni intellektin cavabı: yoxlanılmayıb, səhv ola bilər</value></data>
+  <data name="Solver_Empty" xml:space="preserve"><value>Misal və ya tənlik yaz.</value></data>
+  <data name="Solver_Syntax" xml:space="preserve"><value>Yazılışı yoxla: misal natamamdır.</value></data>
+  <data name="Solver_Brackets" xml:space="preserve"><value>Mötərizələri yoxla.</value></data>
+  <data name="Solver_UnknownSymbol" xml:space="preserve"><value>"{0}" simvolu dəstəklənmir. Ədədlər, x, + − · : ^ və mötərizə yazmaq olar.</value></data>
+  <data name="Solver_TooComplex" xml:space="preserve"><value>Bu misal kalkulyator üçün çox böyükdür.</value></data>
+  <data name="Solver_DivideByZero" xml:space="preserve"><value>Sıfıra bölmək olmaz.</value></data>
+  <data name="Solver_DivideByX" xml:space="preserve"><value>x-ə bölmə hələ dəstəklənmir.</value></data>
+  <data name="Solver_ZeroPowerZero" xml:space="preserve"><value>0⁰ ifadəsinin qiyməti təyin olunmayıb.</value></data>
+  <data name="Solver_Degree" xml:space="preserve"><value>Yalnız birinci və ikinci dərəcəli tənliklər dəstəklənir.</value></data>
+  <data name="Solver_Simplify" xml:space="preserve"><value>Oxşar hədləri islah edirik.</value></data>
+  <data name="Solver_Order" xml:space="preserve"><value>Əməllər ardıcıllığı: mötərizə, qüvvət, vurma və bölmə, sonra toplama və çıxma.</value></data>
+  <data name="Solver_MoveLeft" xml:space="preserve"><value>Hər şeyi sol tərəfə keçiririk: {0}</value></data>
+  <data name="Solver_DivideBoth" xml:space="preserve"><value>Hər iki tərəfi {0}-ə bölürük: x = {1}</value></data>
+  <data name="Solver_Identity" xml:space="preserve"><value>0 = 0 bərabərliyi x-in istənilən qiymətində doğrudur.</value></data>
+  <data name="Solver_Infinite" xml:space="preserve"><value>Sonsuz sayda həll var</value></data>
+  <data name="Solver_Contradiction" xml:space="preserve"><value>{0} = 0 bərabərliyi doğru deyil.</value></data>
+  <data name="Solver_NoSolution" xml:space="preserve"><value>Həlli yoxdur</value></data>
+  <data name="Solver_NegativeD" xml:space="preserve"><value>D &lt; 0 olduğu üçün həqiqi kök yoxdur.</value></data>
+  <data name="Solver_NoRealRoots" xml:space="preserve"><value>Həqiqi kök yoxdur</value></data>
+  <data name="Account_Email" xml:space="preserve"><value>Email və ya telefon</value></data>
+  <data name="Account_Password" xml:space="preserve"><value>Parol</value></data>
+  <data name="Account_Repeat" xml:space="preserve"><value>Parolu təkrarla</value></data>
+  <data name="Account_Name" xml:space="preserve"><value>Adın</value></data>
+  <data name="Account_CheckFields" xml:space="preserve"><value>Xanaları yoxla</value></data>
+  <data name="Account_FillLogin" xml:space="preserve"><value>Email və ya telefonu və parolu yaz.</value></data>
+  <data name="Account_FillName" xml:space="preserve"><value>Ad və email xanalarını doldur.</value></data>
+  <data name="Account_FillAll" xml:space="preserve"><value>Ad, email və parolu doldur.</value></data>
+  <data name="Account_ShortPassword" xml:space="preserve"><value>Parolda ən azı 6 simvol olmalıdır.</value></data>
+  <data name="Account_Mismatch" xml:space="preserve"><value>Parollar eyni deyil.</value></data>
+  <data name="Account_Exists" xml:space="preserve"><value>Bu email artıq istifadə olunur.</value></data>
+  <data name="Account_WrongLogin" xml:space="preserve"><value>Email və ya parol səhvdir.</value></data>
+  <data name="Account_NotSignedIn" xml:space="preserve"><value>Hesaba daxil olmamısan.</value></data>
+  <data name="Login_Welcome" xml:space="preserve"><value>Xoş gördük!</value></data>
+  <data name="Login_Why" xml:space="preserve"><value>Daxil ol, nəticələrin sənin hesabında saxlanılsın</value></data>
+  <data name="Login_SignIn" xml:space="preserve"><value>Daxil ol</value></data>
+  <data name="Login_Guest" xml:space="preserve"><value>Qonaq kimi davam et</value></data>
+  <data name="Login_NoAccount" xml:space="preserve"><value>Hesabın yoxdur?</value></data>
+  <data name="Login_Failed" xml:space="preserve"><value>Daxil olmaq alınmadı</value></data>
+  <data name="Login_Forgot" xml:space="preserve"><value>Parolu unutmusan?</value></data>
+  <data name="Login_ForgotText" xml:space="preserve"><value>Hesab yalnız bu cihazda saxlanılır, ona görə parolu bərpa etmək mümkün deyil. Yeni hesab yarada bilərsən.</value></data>
+  <data name="Register_Title" xml:space="preserve"><value>Hesab yarat</value></data>
+  <data name="Register_Why" xml:space="preserve"><value>Bir dəqiqədən az vaxt aparır</value></data>
+  <data name="Register_Button" xml:space="preserve"><value>Qeydiyyatdan keç</value></data>
+  <data name="Register_HaveAccount" xml:space="preserve"><value>Artıq hesabın var?</value></data>
+  <data name="Register_Failed" xml:space="preserve"><value>Qeydiyyat alınmadı</value></data>
+  <data name="Profile_Title" xml:space="preserve"><value>Profil</value></data>
+  <data name="Profile_Guest" xml:space="preserve"><value>Qonaq</value></data>
+  <data name="Profile_ChangePhoto" xml:space="preserve"><value>Şəkli dəyiş</value></data>
+  <data name="Profile_PhotoFailed" xml:space="preserve"><value>Şəkli dəyişmək alınmadı.</value></data>
+  <data name="Profile_Personal" xml:space="preserve"><value>Şəxsi məlumat</value></data>
+  <data name="Profile_Save" xml:space="preserve"><value>Yadda saxla</value></data>
+  <data name="Profile_Saved" xml:space="preserve"><value>Yadda saxlanıldı</value></data>
+  <data name="Profile_SavedText" xml:space="preserve"><value>Profil yeniləndi.</value></data>
+  <data name="Profile_Security" xml:space="preserve"><value>Təhlükəsizlik</value></data>
+  <data name="Profile_NewPassword" xml:space="preserve"><value>Yeni parol</value></data>
+  <data name="Profile_ChangePassword" xml:space="preserve"><value>Parolu dəyiş</value></data>
+  <data name="Profile_PasswordChanged" xml:space="preserve"><value>Parol dəyişdirildi.</value></data>
+  <data name="Profile_SignOut" xml:space="preserve"><value>Hesabdan çıx</value></data>
+</root>

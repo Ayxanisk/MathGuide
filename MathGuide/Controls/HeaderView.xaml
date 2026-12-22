@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:loc="clr-namespace:MathGuide.Localization"
+             x:Class="MathGuide.Controls.HeaderView">
+
+    <!-- Общая шапка вкладок: заголовок, поиск, избранное, профиль -->
+    <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10" Padding="20,14,20,10">
+        <Label x:Name="TitleLabel" Style="{StaticResource H1}" VerticalOptions="Center"
+               LineBreakMode="TailTruncation" SemanticProperties.HeadingLevel="Level1" />
+
+        <Border Grid.Column="1" Style="{StaticResource HeaderIconChip}">
+            <ImageButton Source="search.png" Padding="12" BackgroundColor="Transparent" Clicked="OnSearch"
+                         SemanticProperties.Description="{loc:Tr Search_Title}" />
+        </Border>
+        <Border Grid.Column="2" Style="{StaticResource HeaderIconChip}">
+            <ImageButton Source="bookmark.png" Padding="12" BackgroundColor="Transparent" Clicked="OnBookmarks"
+                         SemanticProperties.Description="{loc:Tr Bookmarks_Title}" />
+        </Border>
+        <Border Grid.Column="3" Style="{StaticResource HeaderIconChip}">
+            <ImageButton x:Name="Avatar" Source="avatar.png" Aspect="AspectFill" BackgroundColor="Transparent"
+                         Clicked="OnAccount" SemanticProperties.Description="{loc:Tr Profile_Title}" />
+        </Border>
+    </Grid>
+</ContentView>

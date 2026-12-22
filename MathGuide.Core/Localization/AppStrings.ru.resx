@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Home" xml:space="preserve"><value>Главная</value></data>
+  <data name="Tab_Lessons" xml:space="preserve"><value>Уроки</value></data>
+  <data name="Tab_Tests" xml:space="preserve"><value>Тесты</value></data>
+  <data name="Tab_Calculator" xml:space="preserve"><value>Калькулятор</value></data>
+  <data name="Tab_Progress" xml:space="preserve"><value>Прогресс</value></data>
+  <data name="Common_Grade" xml:space="preserve"><value>{0} класс</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>Ок</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="Common_Done" xml:space="preserve"><value>Готово</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>Попробовать снова</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Загрузка</value></data>
+  <data name="Common_LoadError" xml:space="preserve"><value>Не удалось загрузить страницу.</value></data>
+  <data name="Common_Failed" xml:space="preserve"><value>Не получилось. Попробуй ещё раз.</value></data>
+  <data name="Difficulty_Easy" xml:space="preserve"><value>Лёгкая</value></data>
+  <data name="Difficulty_Medium" xml:space="preserve"><value>Средняя</value></data>
+  <data name="Difficulty_Hard" xml:space="preserve"><value>Сложная</value></data>
+  <data name="Type_Choice" xml:space="preserve"><value>Закрытое</value></data>
+  <data name="Type_Coded" xml:space="preserve"><value>Открытое, с кодом ответа</value></data>
+  <data name="Type_Written" xml:space="preserve"><value>Открытое, письменное</value></data>
+  <data name="Status_Draft" xml:space="preserve"><value>Черновик: учитель ещё не проверил</value></data>
+  <data name="Status_Reviewed" xml:space="preserve"><value>Проверил(а): {0}, {1}</value></data>
+  <data name="Status_Official" xml:space="preserve"><value>Официальный источник: {0}</value></data>
+  <data name="Home_Hello" xml:space="preserve"><value>Привет!</value></data>
+  <data name="Home_HelloName" xml:space="preserve"><value>Привет, {0}!</value></data>
+  <data name="Home_Streak" xml:space="preserve"><value>Дней подряд: {0}</value></data>
+  <data name="Home_NoStreak" xml:space="preserve"><value>Реши сегодня одну задачу и начни серию.</value></data>
+  <data name="Home_Points" xml:space="preserve"><value>баллов за неделю</value></data>
+  <data name="Home_Practise" xml:space="preserve"><value>Решать</value></data>
+  <data name="Home_Goal" xml:space="preserve"><value>Цель на неделю: {1}. Осталось: {0}.</value></data>
+  <data name="Home_GoalDone" xml:space="preserve"><value>Цель на неделю достигнута!</value></data>
+  <data name="Home_ChooseGrade" xml:space="preserve"><value>Выбери класс</value></data>
+  <data name="Home_Continue" xml:space="preserve"><value>Продолжить изучение</value></data>
+  <data name="Home_Start" xml:space="preserve"><value>Начни отсюда</value></data>
+  <data name="Rules_Counts" xml:space="preserve"><value>Тем: {0} · Задач: {1}</value></data>
+  <data name="Rules_Empty" xml:space="preserve"><value>В этом разделе пока нет тем.</value></data>
+  <data name="Topic_Solved" xml:space="preserve"><value>Решено: {0} из {1}</value></data>
+  <data name="Topic_OpenHint" xml:space="preserve"><value>Нажми, чтобы открыть тему</value></data>
+  <data name="Topic_Practise" xml:space="preserve"><value>Пройти тест</value></data>
+  <data name="Topic_Problems" xml:space="preserve"><value>Задачи</value></data>
+  <data name="Topic_Pdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="Theory_Example" xml:space="preserve"><value>Пример</value></data>
+  <data name="Theory_Tip" xml:space="preserve"><value>Запомни</value></data>
+  <data name="Pdf_Failed" xml:space="preserve"><value>Не удалось открыть PDF</value></data>
+  <data name="Pdf_NoApp" xml:space="preserve"><value>Проверь, есть ли на устройстве приложение для чтения PDF.</value></data>
+  <data name="Problems_Empty" xml:space="preserve"><value>Нет задач такой сложности.</value></data>
+  <data name="Problem_HintN" xml:space="preserve"><value>Подсказка {0}</value></data>
+  <data name="Problem_ShowHint" xml:space="preserve"><value>Подсказка ({0}/{1})</value></data>
+  <data name="Problem_ShowSolution" xml:space="preserve"><value>Показать решение</value></data>
+  <data name="Problem_Solution" xml:space="preserve"><value>Решение по шагам</value></data>
+  <data name="Problem_Rule" xml:space="preserve"><value>Правило</value></data>
+  <data name="Problem_Answer" xml:space="preserve"><value>Ответ</value></data>
+  <data name="Problem_Check" xml:space="preserve"><value>Проверить</value></data>
+  <data name="Problem_Correct" xml:space="preserve"><value>Верно!</value></data>
+  <data name="Problem_Partly" xml:space="preserve"><value>Частично верно</value></data>
+  <data name="Problem_Wrong" xml:space="preserve"><value>Неверно. Посмотри подсказку или решение.</value></data>
+  <data name="Problem_Empty" xml:space="preserve"><value>Сначала дай ответ.</value></data>
+  <data name="Problem_BadFormat" xml:space="preserve"><value>Запиши ответ числом, например 5, 0,5 или 1/2. Несколько ответов раздели знаком ";".</value></data>
+  <data name="Answer_Placeholder" xml:space="preserve"><value>Ответ, например 3/4</value></data>
+  <data name="Answer_Written" xml:space="preserve"><value>Решил(а) в тетради</value></data>
+  <data name="Answer_WrittenDone" xml:space="preserve"><value>Решено в тетради ✓</value></data>
+  <data name="Quiz_Practice" xml:space="preserve"><value>Тренировка</value></data>
+  <data name="Quiz_Exams" xml:space="preserve"><value>В формате экзамена</value></data>
+  <data name="Quiz_Grade" xml:space="preserve"><value>Класс</value></data>
+  <data name="Quiz_Topic" xml:space="preserve"><value>Тема</value></data>
+  <data name="Quiz_Difficulty" xml:space="preserve"><value>Сложность</value></data>
+  <data name="Quiz_Count" xml:space="preserve"><value>Количество вопросов</value></data>
+  <data name="Quiz_AllGrades" xml:space="preserve"><value>Все классы</value></data>
+  <data name="Quiz_AllTopics" xml:space="preserve"><value>Все темы</value></data>
+  <data name="Quiz_AnyDifficulty" xml:space="preserve"><value>Любая сложность</value></data>
+  <data name="Quiz_Available" xml:space="preserve"><value>Подходящих задач: {0}</value></data>
+  <data name="Quiz_NoneAvailable" xml:space="preserve"><value>Нет задач для такого выбора.</value></data>
+  <data name="Quiz_VerifiedOnly" xml:space="preserve"><value>Только задачи, проверенные учителем</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>Начать</value></data>
+  <data name="Quiz_ExamFormat" xml:space="preserve"><value>Закрытых: {0}, с кодом ответа: {1}, письменных: {2}. Рекомендуемое время: {3} минут.</value></data>
+  <data name="Quiz_ExamPenalty" xml:space="preserve"><value>4 неверных закрытых ответа отнимают 1 верный.</value></data>
+  <data name="Quiz_Missing" xml:space="preserve"><value>В банке не хватает задач: {0}.</value></data>
+  <data name="Quiz_Drafts" xml:space="preserve"><value>Не проверено учителем: {0} из {1}.</value></data>
+  <data name="Quiz_NotOfficial" xml:space="preserve"><value>Это тренировка, а не официальный экзамен DİM.</value></data>
+  <data name="Quiz_Position" xml:space="preserve"><value>Вопрос {0} из {1}</value></data>
+  <data name="Quiz_Next" xml:space="preserve"><value>Дальше</value></data>
+  <data name="Quiz_Skip" xml:space="preserve"><value>Пропустить</value></data>
+  <data name="Quiz_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Quiz_Finish" xml:space="preserve"><value>Завершить</value></data>
+  <data name="Quiz_Skipped" xml:space="preserve"><value>Вопросов без ответа: {0}. Завершить тест?</value></data>
+  <data name="Quiz_TimeUp" xml:space="preserve"><value>Время вышло</value></data>
+  <data name="Quiz_TimeUpText" xml:space="preserve"><value>Мы оценим ответы, которые ты дал(а).</value></data>
+  <data name="Quiz_MarkYourself" xml:space="preserve"><value>Сравни своё решение с образцом и поставь оценку:</value></data>
+  <data name="Quiz_Leave" xml:space="preserve"><value>Выйти из теста</value></data>
+  <data name="Quiz_LeaveText" xml:space="preserve"><value>Ответы не сохранятся.</value></data>
+  <data name="Quiz_SaveFailed" xml:space="preserve"><value>Не удалось сохранить результат.</value></data>
+  <data name="Result_Title" xml:space="preserve"><value>Результат</value></data>
+  <data name="Result_Summary" xml:space="preserve"><value>Верно: {0} · Неверно: {1} · Пропущено: {2} · Всего: {3}</value></data>
+  <data name="Result_ExamNote" xml:space="preserve"><value>Примерный балл. Официальный результат объявляет только DİM.</value></data>
+  <data name="Result_Correct" xml:space="preserve"><value>Верно</value></data>
+  <data name="Result_Partly" xml:space="preserve"><value>Частично верно</value></data>
+  <data name="Result_Wrong" xml:space="preserve"><value>Неверно</value></data>
+  <data name="Result_Skipped" xml:space="preserve"><value>Пропущено</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Поиск</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Тема, формула или код задачи</value></data>
+  <data name="Search_Prompt" xml:space="preserve"><value>Введи тему, например «квадратные уравнения», или код задачи, например 8-02-1.</value></data>
+  <data name="Search_Nothing" xml:space="preserve"><value>Ничего не найдено. Попробуй другое слово.</value></data>
+  <data name="Bookmarks_Title" xml:space="preserve"><value>Избранное</value></data>
+  <data name="Bookmarks_Empty" xml:space="preserve"><value>Здесь появятся избранные темы и задачи.</value></data>
+  <data name="Bookmark_Add" xml:space="preserve"><value>В избранное</value></data>
+  <data name="Bookmark_Remove" xml:space="preserve"><value>Убрать из избранного</value></data>
+  <data name="Progress_Answers" xml:space="preserve"><value>ответов</value></data>
+  <data name="Progress_Accuracy" xml:space="preserve"><value>точность</value></data>
+  <data name="Progress_Streak" xml:space="preserve"><value>дней подряд</value></data>
+  <data name="Progress_BestStreak" xml:space="preserve"><value>лучшая серия</value></data>
+  <data name="Progress_Empty" xml:space="preserve"><value>Ответов пока нет. Пройди тест, и здесь появятся результаты.</value></data>
+  <data name="Progress_Weak" xml:space="preserve"><value>Темы для повторения</value></data>
+  <data name="Progress_Topics" xml:space="preserve"><value>Точность по темам</value></data>
+  <data name="Progress_TopicMeta" xml:space="preserve"><value>Верно {0} · ответов: {1}</value></data>
+  <data name="Progress_History" xml:space="preserve"><value>История тестов</value></data>
+  <data name="Progress_Attempt" xml:space="preserve"><value>{0} · Балл: {1} · Верно {2} из {3}</value></data>
+  <data name="Progress_Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Progress_Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="Progress_BackupText" xml:space="preserve"><value>Результаты хранятся только на этом устройстве. Перед сменой телефона сохрани копию.</value></data>
+  <data name="Progress_Export" xml:space="preserve"><value>Поделиться копией</value></data>
+  <data name="Progress_Import" xml:space="preserve"><value>Восстановить из копии</value></data>
+  <data name="Progress_Imported" xml:space="preserve"><value>Результаты восстановлены.</value></data>
+  <data name="Progress_BadArchive" xml:space="preserve"><value>Этот файл не является копией MathGuide.</value></data>
+  <data name="Progress_Clear" xml:space="preserve"><value>Удалить результаты</value></data>
+  <data name="Progress_ClearConfirm" xml:space="preserve"><value>Все ответы, тесты и избранное будут удалены. Вернуть их нельзя.</value></data>
+  <data name="Calc_Intro" xml:space="preserve"><value>Напиши пример, уравнение или код задачи. Калькулятор покажет ответ и шаги.</value></data>
+  <data name="Calc_Placeholder" xml:space="preserve"><value>Например: 5x − 8 = 2x + 4</value></data>
+  <data name="Calc_Solve" xml:space="preserve"><value>Решить</value></data>
+  <data name="Calc_TakePhoto" xml:space="preserve"><value>Сфотографировать задачу</value></data>
+  <data name="Calc_Gallery" xml:space="preserve"><value>Из галереи</value></data>
+  <data name="Calc_Photo" xml:space="preserve"><value>Фото задачи</value></data>
+  <data name="Calc_CheckText" xml:space="preserve"><value>Проверь распознанный текст, исправь его и нажми «Решить».</value></data>
+  <data name="Calc_NothingRecognized" xml:space="preserve"><value>На фото не найден текст. Сфотографируй ещё раз при хорошем свете.</value></data>
+  <data name="Calc_NoCamera" xml:space="preserve"><value>На этом устройстве нет камеры.</value></data>
+  <data name="Calc_NoPermission" xml:space="preserve"><value>Нет доступа к камере. Разреши его в настройках устройства.</value></data>
+  <data name="Calc_Question" xml:space="preserve"><value>Условие: {0}</value></data>
+  <data name="Calc_Faq" xml:space="preserve"><value>Частые вопросы</value></data>
+  <data name="Faq_Quadratic" xml:space="preserve"><value>Как решить квадратное уравнение через дискриминант?</value></data>
+  <data name="Faq_Sum" xml:space="preserve"><value>Чему равна сумма первых 50 натуральных чисел?</value></data>
+  <data name="Faq_Trapezoid" xml:space="preserve"><value>Как найти площадь трапеции?</value></data>
+  <data name="Faq_Trig" xml:space="preserve"><value>Какие есть тригонометрические формулы?</value></data>
+  <data name="Origin_Computed" xml:space="preserve"><value>Вычислено приложением</value></data>
+  <data name="Origin_AiUnverified" xml:space="preserve"><value>Ответ ИИ: не проверен, возможны ошибки</value></data>
+  <data name="Solver_Empty" xml:space="preserve"><value>Напиши пример или уравнение.</value></data>
+  <data name="Solver_Syntax" xml:space="preserve"><value>Проверь запись: пример неполный.</value></data>
+  <data name="Solver_Brackets" xml:space="preserve"><value>Проверь скобки.</value></data>
+  <data name="Solver_UnknownSymbol" xml:space="preserve"><value>Символ «{0}» не поддерживается. Можно писать числа, x, + − · : ^ и скобки.</value></data>
+  <data name="Solver_TooComplex" xml:space="preserve"><value>Этот пример слишком большой для калькулятора.</value></data>
+  <data name="Solver_DivideByZero" xml:space="preserve"><value>На ноль делить нельзя.</value></data>
+  <data name="Solver_DivideByX" xml:space="preserve"><value>Деление на x пока не поддерживается.</value></data>
+  <data name="Solver_ZeroPowerZero" xml:space="preserve"><value>Выражение 0⁰ не определено.</value></data>
+  <data name="Solver_Degree" xml:space="preserve"><value>Поддерживаются только уравнения первой и второй степени.</value></data>
+  <data name="Solver_Simplify" xml:space="preserve"><value>Приводим подобные слагаемые.</value></data>
+  <data name="Solver_Order" xml:space="preserve"><value>Порядок действий: скобки, степень, умножение и деление, затем сложение и вычитание.</value></data>
+  <data name="Solver_MoveLeft" xml:space="preserve"><value>Переносим всё в левую часть: {0}</value></data>
+  <data name="Solver_DivideBoth" xml:space="preserve"><value>Делим обе части на {0}: x = {1}</value></data>
+  <data name="Solver_Identity" xml:space="preserve"><value>Равенство 0 = 0 верно при любом x.</value></data>
+  <data name="Solver_Infinite" xml:space="preserve"><value>Бесконечно много решений</value></data>
+  <data name="Solver_Contradiction" xml:space="preserve"><value>Равенство {0} = 0 неверно.</value></data>
+  <data name="Solver_NoSolution" xml:space="preserve"><value>Решений нет</value></data>
+  <data name="Solver_NegativeD" xml:space="preserve"><value>D &lt; 0, поэтому действительных корней нет.</value></data>
+  <data name="Solver_NoRealRoots" xml:space="preserve"><value>Действительных корней нет</value></data>
+  <data name="Account_Email" xml:space="preserve"><value>Email или телефон</value></data>
+  <data name="Account_Password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Account_Repeat" xml:space="preserve"><value>Повтори пароль</value></data>
+  <data name="Account_Name" xml:space="preserve"><value>Твоё имя</value></data>
+  <data name="Account_CheckFields" xml:space="preserve"><value>Проверь поля</value></data>
+  <data name="Account_FillLogin" xml:space="preserve"><value>Заполни email или телефон и пароль.</value></data>
+  <data name="Account_FillName" xml:space="preserve"><value>Заполни имя и email.</value></data>
+  <data name="Account_FillAll" xml:space="preserve"><value>Заполни имя, email и пароль.</value></data>
+  <data name="Account_ShortPassword" xml:space="preserve"><value>В пароле должно быть минимум 6 символов.</value></data>
+  <data name="Account_Mismatch" xml:space="preserve"><value>Пароли не совпадают.</value></data>
+  <data name="Account_Exists" xml:space="preserve"><value>Этот email уже используется.</value></data>
+  <data name="Account_WrongLogin" xml:space="preserve"><value>Неверный email или пароль.</value></data>
+  <data name="Account_NotSignedIn" xml:space="preserve"><value>Ты не вошёл в аккаунт.</value></data>
+  <data name="Login_Welcome" xml:space="preserve"><value>С возвращением!</value></data>
+  <data name="Login_Why" xml:space="preserve"><value>Войди, чтобы сохранять прогресс в своём аккаунте</value></data>
+  <data name="Login_SignIn" xml:space="preserve"><value>Войти</value></data>
+  <data name="Login_Guest" xml:space="preserve"><value>Продолжить как гость</value></data>
+  <data name="Login_NoAccount" xml:space="preserve"><value>Нет аккаунта?</value></data>
+  <data name="Login_Failed" xml:space="preserve"><value>Не удалось войти</value></data>
+  <data name="Login_Forgot" xml:space="preserve"><value>Забыл пароль?</value></data>
+  <data name="Login_ForgotText" xml:space="preserve"><value>Аккаунт хранится только на этом устройстве, поэтому восстановить пароль нельзя. Можно создать новый аккаунт.</value></data>
+  <data name="Register_Title" xml:space="preserve"><value>Создать аккаунт</value></data>
+  <data name="Register_Why" xml:space="preserve"><value>Это займёт меньше минуты</value></data>
+  <data name="Register_Button" xml:space="preserve"><value>Зарегистрироваться</value></data>
+  <data name="Register_HaveAccount" xml:space="preserve"><value>Уже есть аккаунт?</value></data>
+  <data name="Register_Failed" xml:space="preserve"><value>Не удалось зарегистрироваться</value></data>
+  <data name="Profile_Title" xml:space="preserve"><value>Профиль</value></data>
+  <data name="Profile_Guest" xml:space="preserve"><value>Гость</value></data>
+  <data name="Profile_ChangePhoto" xml:space="preserve"><value>Изменить изображение</value></data>
+  <data name="Profile_PhotoFailed" xml:space="preserve"><value>Не удалось изменить изображение.</value></data>
+  <data name="Profile_Personal" xml:space="preserve"><value>Личные данные</value></data>
+  <data name="Profile_Save" xml:space="preserve"><value>Сохранить данные</value></data>
+  <data name="Profile_Saved" xml:space="preserve"><value>Сохранено</value></data>
+  <data name="Profile_SavedText" xml:space="preserve"><value>Данные профиля обновлены.</value></data>
+  <data name="Profile_Security" xml:space="preserve"><value>Безопасность</value></data>
+  <data name="Profile_NewPassword" xml:space="preserve"><value>Новый пароль</value></data>
+  <data name="Profile_ChangePassword" xml:space="preserve"><value>Изменить пароль</value></data>
+  <data name="Profile_PasswordChanged" xml:space="preserve"><value>Пароль изменён.</value></data>
+  <data name="Profile_SignOut" xml:space="preserve"><value>Выйти из аккаунта</value></data>
+</root>

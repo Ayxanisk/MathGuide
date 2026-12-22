@@ -1,3 +1,4 @@
+using MathGuide.Localization;
 using MathGuide.Services;
 
 namespace MathGuide.Pages;
@@ -16,7 +17,7 @@ public partial class LoginPage : ContentPage
 
         if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
         {
-            await DisplayAlert("Проверь поля", "Заполни email или телефон и пароль.", "Ок");
+            await DisplayAlert(L.T("Account_CheckFields"), L.T("Account_FillLogin"), L.T("Common_Ok"));
             return;
         }
 
@@ -26,20 +27,21 @@ public partial class LoginPage : ContentPage
         }
         catch (Exception exception)
         {
-            await DisplayAlert("Не удалось войти", exception.Message, "Ок");
+            await DisplayAlert(L.T("Login_Failed"), exception.Message, L.T("Common_Ok"));
             return;
         }
 
-        await DisplayAlert("Вход выполнен", $"Привет, {UserSession.Name}!", "Отлично");
-        await Navigation.PopModalAsync();
-        await Navigation.PushModalAsync(new ProfilePage());
+        // Навигация берётся у Shell: у уже закрытой страницы она больше не работает.
+        var navigation = Shell.Current.Navigation;
+        await navigation.PopModalAsync();
+        await navigation.PushModalAsync(new ProfilePage());
     }
 
     private async void OnGuestTapped(object sender, TappedEventArgs e)
         => await Navigation.PopModalAsync();
 
     private async void OnForgotPasswordTapped(object sender, TappedEventArgs e)
-        => await DisplayAlert("Восстановление пароля", "Этот экран пока не реализован.", "Ок");
+        => await DisplayAlert(L.T("Login_Forgot"), L.T("Login_ForgotText"), L.T("Common_Ok"));
 
     private async void OnGoToRegisterTapped(object sender, TappedEventArgs e)
         => await Navigation.PushModalAsync(new RegisterPage());

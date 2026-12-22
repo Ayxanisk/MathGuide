@@ -1,5 +1,3 @@
-﻿using MathGuide.Services;
-
 namespace MathGuide
 {
     public partial class App : Application
@@ -7,12 +5,11 @@ namespace MathGuide
         public App()
         {
             InitializeComponent();
-            _ = UserSession.InitializeAsync();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            return new Window(new AppShell()) { Title = "MathGuide", MinimumWidth = 360, MinimumHeight = 560 };
         }
     }
-}   
+}

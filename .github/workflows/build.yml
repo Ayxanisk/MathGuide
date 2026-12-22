@@ -1,0 +1,74 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - run: dotnet test MathGuide.Tests
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      # The runner also has newer SDKs, which refuse to build net9.0 apps.
+      - run: dotnet new globaljson --sdk-version 9.0.100 --roll-forward latestFeature
+      - run: dotnet workload install maui-android
+      # The project also lists iOS, which cannot be restored on Linux.
+      - run: dotnet build MathGuide/MathGuide.csproj -f net9.0-android -p:AppTarget=net9.0-android -p:EmbedAssembliesIntoApk=true
+
+      # Start the app on an emulator, open the main screens and keep the screenshots.
+      - name: Start an emulator
+        env:
+          # avdmanager and the emulator otherwise look for the device in different folders.
+          ANDROID_AVD_HOME: ${{ github.workspace }}/../avd
+        run: |
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          # Without Google services: when they restart, Android closes the apps that use them.
+          image="system-images;android-34;default;x86_64"
+          yes | "$tools/sdkmanager" --install emulator platform-tools "$image" > /dev/null
+          echo no | "$tools/avdmanager" create avd --name phone --package "$image" --device pixel_6
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
+          emulator=$!
+          for _ in $(seq 150); do
+            [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2> /dev/null)" = "1" ] && exit 0
+            kill -0 "$emulator" 2> /dev/null || break
+            sleep 2
+          done
+          echo "The emulator did not start:"
+          cat emulator.log
+          exit 1
+      - name: Open the main screens
+        run: python3 .github/smoke_test.py "$(find MathGuide/bin -name '*-Signed.apk' | head -1)" screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-screenshots
+          path: screenshots
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      # The runner also has newer SDKs, which refuse to build net9.0 apps.
+      - run: dotnet new globaljson --sdk-version 9.0.100 --roll-forward latestFeature
+      - run: dotnet workload install maui-windows
+      - run: dotnet build MathGuide/MathGuide.csproj -f net9.0-windows10.0.19041.0 -p:AppTarget=net9.0-windows10.0.19041.0

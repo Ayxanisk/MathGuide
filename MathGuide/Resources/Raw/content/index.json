@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "id": "arithmetic",
+      "title": {
+        "az": "Ədədlər və hesab",
+        "ru": "Арифметика"
+      },
+      "gradient": "GradIndigo"
+    },
+    {
+      "id": "algebra",
+      "title": {
+        "az": "Cəbr",
+        "ru": "Алгебра"
+      },
+      "gradient": "GradFire"
+    },
+    {
+      "id": "geometry",
+      "title": {
+        "az": "Həndəsə",
+        "ru": "Геометрия"
+      },
+      "gradient": "GradMagenta"
+    },
+    {
+      "id": "measurement",
+      "title": {
+        "az": "Ölçmə",
+        "ru": "Измерения"
+      },
+      "gradient": "GradTeal"
+    },
+    {
+      "id": "trigonometry",
+      "title": {
+        "az": "Triqonometriya",
+        "ru": "Тригонометрия"
+      },
+      "gradient": "GradGold"
+    },
+    {
+      "id": "functions",
+      "title": {
+        "az": "Funksiyalar və qrafiklər",
+        "ru": "Функции и графики"
+      },
+      "gradient": "GradTeal"
+    },
+    {
+      "id": "analysis",
+      "title": {
+        "az": "Analizin başlanğıcı",
+        "ru": "Начала анализа"
+      },
+      "gradient": "GradNight"
+    },
+    {
+      "id": "statistics",
+      "title": {
+        "az": "Statistika və ehtimal",
+        "ru": "Статистика и вероятность"
+      },
+      "gradient": "GradIndigo"
+    }
+  ],
+  "gradeFiles": [
+    "content/grade-01.json",
+    "content/grade-02.json",
+    "content/grade-03.json",
+    "content/grade-04.json",
+    "content/grade-05.json",
+    "content/grade-06.json",
+    "content/grade-07.json",
+    "content/grade-08.json",
+    "content/grade-09.json",
+    "content/grade-10.json",
+    "content/grade-11.json"
+  ],
+  "documents": [
+    {
+      "id": "fractions-ru",
+      "title": {
+        "az": "Adi, onluq və dövri kəsrlər",
+        "ru": "Обыкновенные, десятичные и периодические дроби"
+      },
+      "file": "pdf/grade-05/fractions-ru.pdf",
+      "language": "ru"
+    },
+    {
+      "id": "powers-ru",
+      "title": {
+        "az": "Qüvvətin xassələri",
+        "ru": "Свойства степеней"
+      },
+      "file": "pdf/grade-07/powers-ru.pdf",
+      "language": "ru"
+    },
+    {
+      "id": "short-multiplication-ru",
+      "title": {
+        "az": "Müxtəsər vurma düsturları",
+        "ru": "Формулы сокращённого умножения"
+      },
+      "file": "pdf/grade-07/short-multiplication-ru.pdf",
+      "language": "ru"
+    },
+    {
+      "id": "quadratic-equations-ru",
+      "title": {
+        "az": "Kvadrat tənliklərin həlli",
+        "ru": "Решение квадратных уравнений"
+      },
+      "file": "pdf/grade-08/quadratic-equations-ru.pdf",
+      "language": "ru"
+    },
+    {
+      "id": "pythagoras-ru",
+      "title": {
+        "az": "Pifaqor teoremi",
+        "ru": "Теорема Пифагора"
+      },
+      "file": "pdf/grade-08/pythagoras-ru.pdf",
+      "language": "ru"
+    }
+  ],
+  "exams": [
+    {
+      "id": "graduation-9",
+      "title": {
+        "az": "Buraxılış, 9-cu sinif",
+        "ru": "Выпускной экзамен, 9 класс"
+      },
+      "minGrade": 5,
+      "maxGrade": 9,
+      "choice": 15,
+      "coded": 6,
+      "written": 4,
+      "wrongChoicePenalty": 0,
+      "writtenWeight": 2,
+      "suggestedMinutes": 60,
+      "source": "https://qebulol.az/9-cu-sinif-buraxilis-imtahani/"
+    },
+    {
+      "id": "graduation-11",
+      "title": {
+        "az": "Buraxılış, 11-ci sinif",
+        "ru": "Выпускной экзамен, 11 класс"
+      },
+      "minGrade": 5,
+      "maxGrade": 11,
+      "choice": 13,
+      "coded": 5,
+      "written": 7,
+      "wrongChoicePenalty": 0,
+      "writtenWeight": 2,
+      "suggestedMinutes": 60,
+      "source": "https://www.dim.gov.az/storage/postFile/tam-orta-11-illik-tehsil-seviyyesi-uzre-buraxilis-imtahani-uzre-imtahan-fenleri-tapsiriqlarin-sayi-ve-ballarin-hesablanma-qaydasipdf_29-05-2024_17-06-17.pdf"
+    },
+    {
+      "id": "blok",
+      "title": {
+        "az": "Blok imtahanı (I və II qrup)",
+        "ru": "Блок-экзамен (I и II группы)"
+      },
+      "minGrade": 5,
+      "maxGrade": 11,
+      "choice": 22,
+      "coded": 5,
+      "written": 3,
+      "wrongChoicePenalty": 0.25,
+      "writtenWeight": 2,
+      "suggestedMinutes": 60,
+      "source": "https://dim.gov.az/storage/iblock/cce/cce55347a679b4d555fad28512c610c3.pdf"
+    }
+  ]
+}

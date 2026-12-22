@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:MathGuide.Controls"
+             xmlns:loc="clr-namespace:MathGuide.Localization"
+             xmlns:m="clr-namespace:MathGuide.Models"
+             xmlns:vm="clr-namespace:MathGuide.ViewModels"
+             xmlns:content="clr-namespace:MathGuide.Content;assembly=MathGuide.Core"
+             x:Class="MathGuide.Pages.SearchPage"
+             x:Name="PageRoot"
+             x:DataType="vm:SearchViewModel"
+             Title="{loc:Tr Search_Title}">
+    <Grid RowDefinitions="Auto,*">
+        <SearchBar Text="{Binding Query}" Placeholder="{loc:Tr Search_Placeholder}" Margin="12,8" MaximumWidthRequest="820"
+                   TextColor="{StaticResource TextPrimary}" PlaceholderColor="{StaticResource TextMuted}"
+                   SemanticProperties.Description="{loc:Tr Search_Placeholder}" />
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Hits}" SelectionMode="None" Margin="20,8" MaximumWidthRequest="820">
+            <CollectionView.EmptyView>
+                <Label Text="{Binding EmptyText}" Style="{StaticResource Caption}" FontSize="14" Padding="24"
+                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="content:SearchHit">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,10" SemanticProperties.Description="{Binding Title}">
+                        <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, x:DataType=vm:SearchViewModel}"
+                                                          CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Title}" TextColor="{StaticResource TextPrimary}" FontSize="15"
+                                       MaxLines="3" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Subtitle}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Image Grid.Column="1" Source="chevron.png" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <c:StateView Grid.Row="1" />
+    </Grid>
+</ContentPage>

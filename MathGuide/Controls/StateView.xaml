@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:loc="clr-namespace:MathGuide.Localization"
+             xmlns:vm="clr-namespace:MathGuide.ViewModels"
+             x:Class="MathGuide.Controls.StateView"
+             x:DataType="vm:PageViewModel"
+             HorizontalOptions="Center" VerticalOptions="Center"
+             IsVisible="{Binding HasState}">
+
+    <!-- Загрузка или ошибка поверх содержимого страницы -->
+    <VerticalStackLayout Spacing="14" Padding="24">
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" Color="{StaticResource Primary}"
+                           SemanticProperties.Description="{loc:Tr Common_Loading}" />
+        <Label Text="{Binding Error}" IsVisible="{Binding HasError}" HorizontalTextAlignment="Center"
+               TextColor="{StaticResource TextSecondary}" />
+        <Button Text="{loc:Tr Common_Retry}" IsVisible="{Binding HasError}" Command="{Binding LoadCommand}"
+                Style="{StaticResource SecondaryAction}" />
+    </VerticalStackLayout>
+</ContentView>

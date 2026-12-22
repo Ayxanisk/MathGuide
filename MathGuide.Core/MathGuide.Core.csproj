@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- UI-independent logic: content, search, quizzes, scoring, progress and the solver.
+	     Kept off MAUI so it can be unit-tested on any machine. -->
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<RootNamespace>MathGuide</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<NeutralLanguage>az</NeutralLanguage>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Localization\AppStrings.resx" LogicalName="MathGuide.Localization.AppStrings.resources" />
+		<EmbeddedResource Update="Localization\AppStrings.ru.resx" LogicalName="MathGuide.Localization.AppStrings.ru.resources" />
+	</ItemGroup>
+
+</Project>

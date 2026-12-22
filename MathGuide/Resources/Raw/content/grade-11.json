@@ -1,0 +1,984 @@
+{
+  "schemaVersion": 1,
+  "grade": 11,
+  "topics": [
+    {
+      "id": "g11-limits",
+      "section": "analysis",
+      "title": {
+        "az": "Limit və kəsilməzlik",
+        "ru": "Предел и непрерывность"
+      },
+      "summary": {
+        "az": "Limitin hesablanması, qeyri-müəyyənliklər.",
+        "ru": "Вычисление пределов, неопределённости."
+      },
+      "subtopics": [
+        {
+          "id": "g11-limits-1",
+          "title": {
+            "az": "Limitin hesablanması",
+            "ru": "Вычисление предела"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Funksiya nöqtədə kəsilməzdirsə, limit funksiyanın qiymətinə bərabərdir. $\\frac{0}{0}$ qeyri-müəyyənliyində kəsri ixtisar et."
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\lim_{x \\to 0}\\frac{\\sin x}{x} = 1$$ $$\\lim_{x \\to \\infty}\\left(1 + \\frac{1}{x}\\right)^x = e$$"
+            },
+            {
+              "kind": "example",
+              "text": "$\\lim\\limits_{x \\to 2}\\frac{x^2 - 4}{x - 2} = \\lim\\limits_{x \\to 2}(x + 2) = 4$"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "11-01-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $\\lim\\limits_{x \\to 3}(x^2 - 2x)$",
+          "answers": [
+            "3"
+          ],
+          "answer": "3",
+          "hints": [
+            "Funksiya kəsilməzdir."
+          ],
+          "steps": [
+            {
+              "text": "$3^2 - 2 \\cdot 3 = 3$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-01-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $\\lim\\limits_{x \\to 1}\\frac{x^2 + 3x - 4}{x - 1}$",
+          "answers": [
+            "5"
+          ],
+          "answer": "5",
+          "hints": [
+            "Surəti vuruqlara ayır."
+          ],
+          "steps": [
+            {
+              "text": "$x^2 + 3x - 4 = (x - 1)(x + 4)$"
+            },
+            {
+              "text": "$\\lim\\limits_{x \\to 1}(x + 4) = 5$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-01-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $\\lim\\limits_{x \\to \\infty}\\frac{6x^2 - x}{2x^2 + 5}$",
+          "options": [
+            "$3$",
+            "$\\frac{6}{5}$",
+            "$0$",
+            "$\\infty$",
+            "$-\\frac{1}{5}$"
+          ],
+          "correctOption": 0,
+          "answer": "$3$",
+          "hints": [
+            "Surət və məxrəci $x^2$-na böl."
+          ],
+          "steps": [
+            {
+              "text": "$\\frac{6 - \\frac{1}{x}}{2 + \\frac{5}{x^2}}$"
+            },
+            {
+              "text": "$x \\to \\infty$ olduqda $\\frac{1}{x} \\to 0$, limit $\\frac{6}{2} = 3$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g11-derivative",
+      "section": "analysis",
+      "title": {
+        "az": "Törəmə",
+        "ru": "Производная"
+      },
+      "summary": {
+        "az": "Törəmə cədvəli və hesablama qaydaları.",
+        "ru": "Таблица производных и правила вычисления."
+      },
+      "subtopics": [
+        {
+          "id": "g11-derivative-1",
+          "title": {
+            "az": "Törəmə cədvəli",
+            "ru": "Таблица производных"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$(x^n)' = nx^{n-1}$$ $$(e^x)' = e^x$$ $$(\\ln x)' = \\frac{1}{x}$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$(\\sin x)' = \\cos x, \\quad (\\cos x)' = -\\sin x$$"
+            }
+          ]
+        },
+        {
+          "id": "g11-derivative-2",
+          "title": {
+            "az": "Qaydalar",
+            "ru": "Правила"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$(uv)' = u'v + uv'$$ $$\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$$ $$(f(g(x)))' = f'(g(x)) \\cdot g'(x)$$"
+            },
+            {
+              "kind": "example",
+              "text": "$((3x + 1)^4)' = 4(3x + 1)^3 \\cdot 3 = 12(3x + 1)^3$"
+            },
+            {
+              "kind": "tip",
+              "text": "Törəmə nöqtədə toxunanın bucaq əmsalıdır: $k = f'(x_0)$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "11-02-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "$f(x) = 2x^3 - 5x + 4$ funksiyasının törəməsi hansıdır?",
+          "options": [
+            "$6x^3 - 5$",
+            "$2x^2 - 5$",
+            "$6x^2 + 4$",
+            "$6x^2 - 5$",
+            "$6x^2 - 5x$"
+          ],
+          "correctOption": 3,
+          "answer": "$6x^2 - 5$",
+          "hints": [
+            "Hər həddin törəməsini ayrı tap."
+          ],
+          "steps": [
+            {
+              "text": "$(2x^3)' = 6x^2$, $(-5x)' = -5$, $(4)' = 0$",
+              "rule": "$(x^n)' = nx^{n-1}$"
+            },
+            {
+              "text": "$f'(x) = 6x^2 - 5$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-02-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "$f(x) = x^2 \\cdot e^{x}$ olarsa, $f'(0) + f(0)$-ı tap.",
+          "answers": [
+            "0"
+          ],
+          "answer": "0",
+          "hints": [
+            "Hasilin törəməsi düsturunu yaz."
+          ],
+          "steps": [
+            {
+              "text": "$f'(x) = 2xe^x + x^2e^x$",
+              "rule": "$(uv)' = u'v + uv'$"
+            },
+            {
+              "text": "$f'(0) = 0$, $f(0) = 0$, cəm 0."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-02-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "$f(x) = x^3 - 4x$ əyrisinə $x_0 = 2$ nöqtəsində çəkilmiş toxunanın bucaq əmsalını tap.",
+          "answers": [
+            "8"
+          ],
+          "answer": "8",
+          "hints": [
+            "$k = f'(x_0)$."
+          ],
+          "steps": [
+            {
+              "text": "$f'(x) = 3x^2 - 4$"
+            },
+            {
+              "text": "$k = f'(2) = 12 - 4 = 8$",
+              "rule": "Törəmənin həndəsi mənası"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-02-4",
+          "type": "choice",
+          "difficulty": "hard",
+          "prompt": "$f(x) = \\ln(x^2 + 1)$ olarsa, $f'(1)$ neçədir?",
+          "options": [
+            "$2$",
+            "$\\frac{1}{2}$",
+            "$1$",
+            "$\\ln 2$",
+            "$0$"
+          ],
+          "correctOption": 2,
+          "answer": "$1$",
+          "hints": [
+            "Mürəkkəb funksiyanın törəməsi."
+          ],
+          "steps": [
+            {
+              "text": "$f'(x) = \\frac{2x}{x^2 + 1}$",
+              "rule": "$(\\ln u)' = \\frac{u'}{u}$"
+            },
+            {
+              "text": "$f'(1) = \\frac{2}{2} = 1$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g11-derivative-applications",
+      "section": "analysis",
+      "title": {
+        "az": "Törəmənin tətbiqi",
+        "ru": "Применение производной"
+      },
+      "summary": {
+        "az": "Monotonluq, ekstremum, ən böyük və ən kiçik qiymət.",
+        "ru": "Монотонность, экстремумы, наибольшее и наименьшее значения."
+      },
+      "subtopics": [
+        {
+          "id": "g11-derivative-applications-1",
+          "title": {
+            "az": "Monotonluq və ekstremum",
+            "ru": "Монотонность и экстремумы"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "$f'(x) > 0$ olan aralıqda funksiya artır, $f'(x) < 0$ olan aralıqda azalır. Böhran nöqtəsində törəmə işarəsini müsbətdən mənfiyə dəyişirsə maksimum, mənfidən müsbətə dəyişirsə minimum var."
+            }
+          ]
+        },
+        {
+          "id": "g11-derivative-applications-2",
+          "title": {
+            "az": "Parçada ən böyük və ən kiçik qiymət",
+            "ru": "Наибольшее и наименьшее на отрезке"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Funksiyanın qiymətini parçanın uclarında və daxildəki böhran nöqtələrində hesabla, sonra müqayisə et."
+            },
+            {
+              "kind": "tip",
+              "text": "Sürət yolun törəməsidir: $v(t) = s'(t)$, təcil $a(t) = v'(t)$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "11-03-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Cisim $s(t) = t^3 - 2t$ (m) qanunu ilə hərəkət edir. $t = 3$ saniyədə sürəti tap (m/san).",
+          "answers": [
+            "25"
+          ],
+          "answer": "25 m/san",
+          "hints": [
+            "Sürət yolun törəməsidir."
+          ],
+          "steps": [
+            {
+              "text": "$v(t) = 3t^2 - 2$",
+              "rule": "$v = s'$"
+            },
+            {
+              "text": "$v(3) = 27 - 2 = 25$ m/san"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-03-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "$f(x) = x^3 - 3x$ funksiyası hansı aralıqda azalır?",
+          "options": [
+            "$(-\\infty; -1]$",
+            "$[1; +\\infty)$",
+            "$[-3; 3]$",
+            "$[-1; 1]$",
+            "$[0; 3]$"
+          ],
+          "correctOption": 3,
+          "answer": "$[-1; 1]$",
+          "hints": [
+            "$f'(x) \\leq 0$ bərabərsizliyini həll et."
+          ],
+          "steps": [
+            {
+              "text": "$f'(x) = 3x^2 - 3$"
+            },
+            {
+              "text": "$3(x^2 - 1) \\leq 0$, $-1 \\leq x \\leq 1$",
+              "rule": "$f' < 0$ olduqda funksiya azalır."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-03-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "$f(x) = x^3 - 12x + 1$ funksiyasının $[0; 3]$ parçasında ən kiçik qiymətini tap.",
+          "answers": [
+            "-15"
+          ],
+          "answer": "$-15$",
+          "hints": [
+            "Böhran nöqtələrini tap."
+          ],
+          "steps": [
+            {
+              "text": "$f'(x) = 3x^2 - 12 = 0$, $x = \\pm 2$, parçaya $x = 2$ daxildir."
+            },
+            {
+              "text": "$f(0) = 1$, $f(2) = 8 - 24 + 1 = -15$, $f(3) = 27 - 36 + 1 = -8$"
+            },
+            {
+              "text": "Ən kiçik qiymət $-15$-dir."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-03-4",
+          "type": "written",
+          "difficulty": "hard",
+          "prompt": "Perimetri 40 m olan düzbucaqlılar arasında sahəsi ən böyük olanın tərəflərini tap. Əsaslandır.",
+          "answer": "Tərəfləri 10 m olan kvadrat, sahəsi 100 m²",
+          "hints": [
+            "Sahəni bir tərəfin funksiyası kimi yaz."
+          ],
+          "steps": [
+            {
+              "text": "Tərəflər $x$ və $20 - x$, $0 < x < 20$: $S(x) = 20x - x^2$."
+            },
+            {
+              "text": "$S'(x) = 20 - 2x = 0$, $x = 10$."
+            },
+            {
+              "text": "$x < 10$ olduqda $S' > 0$, $x > 10$ olduqda $S' < 0$, deməli, $x = 10$ maksimum nöqtəsidir.",
+              "rule": "Ekstremumun kafi şərti"
+            },
+            {
+              "text": "Tərəflər 10 m və 10 m, $S = 100$ m²."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g11-integral",
+      "section": "analysis",
+      "title": {
+        "az": "İbtidai funksiya və inteqral",
+        "ru": "Первообразная и интеграл"
+      },
+      "summary": {
+        "az": "Nyuton–Leybnis düsturu, əyrixətli trapesiyanın sahəsi.",
+        "ru": "Формула Ньютона–Лейбница, площадь криволинейной трапеции."
+      },
+      "subtopics": [
+        {
+          "id": "g11-integral-1",
+          "title": {
+            "az": "İbtidai funksiya",
+            "ru": "Первообразная"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\int x^n dx = \\frac{x^{n+1}}{n + 1} + C \\; (n \\neq -1)$$ $$\\int \\frac{dx}{x} = \\ln|x| + C$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$\\int \\cos x\\,dx = \\sin x + C$$ $$\\int \\sin x\\,dx = -\\cos x + C$$"
+            }
+          ]
+        },
+        {
+          "id": "g11-integral-2",
+          "title": {
+            "az": "Müəyyən inteqral",
+            "ru": "Определённый интеграл"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\int_a^b f(x)dx = F(b) - F(a)$$"
+            },
+            {
+              "kind": "example",
+              "text": "$\\int_0^2 3x^2 dx = x^3 \\Big|_0^2 = 8$"
+            },
+            {
+              "kind": "tip",
+              "text": "$f(x) \\geq 0$ olduqda inteqral əyrixətli trapesiyanın sahəsinə bərabərdir."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "11-04-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "$f(x) = 6x^2$ funksiyasının ibtidai funksiyası hansıdır?",
+          "options": [
+            "$6x^3 + C$",
+            "$2x^2 + C$",
+            "$12x + C$",
+            "$3x^3 + C$",
+            "$2x^3 + C$"
+          ],
+          "correctOption": 4,
+          "answer": "$2x^3 + C$",
+          "hints": [
+            "Üstü 1 vahid artır və yeni üstə böl."
+          ],
+          "steps": [
+            {
+              "text": "$\\frac{6x^3}{3} + C = 2x^3 + C$",
+              "rule": "$\\int x^n dx = \\frac{x^{n+1}}{n+1} + C$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-04-2",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $\\int_1^3 (2x + 1)dx$",
+          "answers": [
+            "10"
+          ],
+          "answer": "10",
+          "hints": [
+            "İbtidai funksiya $x^2 + x$-dir."
+          ],
+          "steps": [
+            {
+              "text": "$(x^2 + x)\\Big|_1^3 = 12 - 2 = 10$",
+              "rule": "Nyuton–Leybnis düsturu"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-04-3",
+          "type": "written",
+          "difficulty": "hard",
+          "prompt": "$y = 4 - x^2$ parabolası və $x$ oxu ilə hüdudlanmış fiqurun sahəsini tap. Tam həllini yaz.",
+          "answer": "$\\frac{32}{3}$ kv. vahid",
+          "hints": [
+            "Parabolanın $x$ oxu ilə kəsişmə nöqtələrini tap."
+          ],
+          "steps": [
+            {
+              "text": "$4 - x^2 = 0$, $x = \\pm 2$."
+            },
+            {
+              "text": "$S = \\int_{-2}^{2}(4 - x^2)dx = \\left(4x - \\frac{x^3}{3}\\right)\\Big|_{-2}^{2}$",
+              "rule": "Nyuton–Leybnis düsturu"
+            },
+            {
+              "text": "$\\left(8 - \\frac{8}{3}\\right) - \\left(-8 + \\frac{8}{3}\\right) = 16 - \\frac{16}{3} = \\frac{32}{3}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g11-round-bodies",
+      "section": "geometry",
+      "title": {
+        "az": "Silindr, konus, kürə",
+        "ru": "Цилиндр, конус, шар"
+      },
+      "summary": {
+        "az": "Fırlanma cisimlərinin səthi və həcmi.",
+        "ru": "Поверхность и объём тел вращения."
+      },
+      "subtopics": [
+        {
+          "id": "g11-round-bodies-1",
+          "title": {
+            "az": "Silindr və konus",
+            "ru": "Цилиндр и конус"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$V_{\\text{sil}} = \\pi r^2 h$$ $$S_{\\text{yan}} = 2\\pi rh$$"
+            },
+            {
+              "kind": "formula",
+              "text": "$$V_{\\text{kon}} = \\frac{1}{3}\\pi r^2 h$$ $$S_{\\text{yan}} = \\pi rl$$ $$l^2 = r^2 + h^2$$"
+            }
+          ]
+        },
+        {
+          "id": "g11-round-bodies-2",
+          "title": {
+            "az": "Kürə",
+            "ru": "Шар"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$V = \\frac{4}{3}\\pi R^3, \\quad S = 4\\pi R^2$$"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "11-05-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Radiusu 3 sm, hündürlüyü 5 sm olan silindrin həcmi neçədir?",
+          "options": [
+            "$15\\pi$ sm³",
+            "$90\\pi$ sm³",
+            "$75\\pi$ sm³",
+            "$30\\pi$ sm³",
+            "$45\\pi$ sm³"
+          ],
+          "correctOption": 4,
+          "answer": "$45\\pi$ sm³",
+          "hints": [
+            "$V = \\pi r^2 h$."
+          ],
+          "steps": [
+            {
+              "text": "$V = \\pi \\cdot 9 \\cdot 5 = 45\\pi$ sm³",
+              "rule": "$V = \\pi r^2 h$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-05-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Konusun radiusu 6 sm, hündürlüyü 8 sm-dir. Yan səthinin sahəsi neçədir?",
+          "options": [
+            "$96\\pi$ sm²",
+            "$36\\pi$ sm²",
+            "$80\\pi$ sm²",
+            "$60\\pi$ sm²",
+            "$48\\pi$ sm²"
+          ],
+          "correctOption": 3,
+          "answer": "$60\\pi$ sm²",
+          "hints": [
+            "Əvvəlcə doğuranı tap."
+          ],
+          "steps": [
+            {
+              "text": "$l = \\sqrt{36 + 64} = 10$ sm",
+              "rule": "Pifaqor teoremi"
+            },
+            {
+              "text": "$S = \\pi \\cdot 6 \\cdot 10 = 60\\pi$ sm²",
+              "rule": "$S_{\\text{yan}} = \\pi rl$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-05-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Kürənin səthinin sahəsi $36\\pi$ sm²-dir. Həcmi $V = n\\pi$ sm³ olarsa, $n$-i tap.",
+          "answers": [
+            "36"
+          ],
+          "answer": "$n = 36$",
+          "hints": [
+            "Əvvəlcə radiusu tap."
+          ],
+          "steps": [
+            {
+              "text": "$4\\pi R^2 = 36\\pi$, $R = 3$ sm",
+              "rule": "$S = 4\\pi R^2$"
+            },
+            {
+              "text": "$V = \\frac{4}{3}\\pi \\cdot 27 = 36\\pi$",
+              "rule": "$V = \\frac{4}{3}\\pi R^3$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g11-complex-numbers",
+      "section": "algebra",
+      "title": {
+        "az": "Kompleks ədədlər",
+        "ru": "Комплексные числа"
+      },
+      "summary": {
+        "az": "Cəbri şəkil, modul və əməllər.",
+        "ru": "Алгебраическая форма, модуль и действия."
+      },
+      "subtopics": [
+        {
+          "id": "g11-complex-numbers-1",
+          "title": {
+            "az": "Cəbri şəkil",
+            "ru": "Алгебраическая форма"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$z = a + bi$$ $$i^2 = -1$$ $$|z| = \\sqrt{a^2 + b^2}$$"
+            },
+            {
+              "kind": "text",
+              "text": "Qoşma ədəd $\\bar{z} = a - bi$, $z \\cdot \\bar{z} = a^2 + b^2$."
+            },
+            {
+              "kind": "example",
+              "text": "$(2 + i)(3 - i) = 6 - 2i + 3i - i^2 = 7 + i$"
+            },
+            {
+              "kind": "tip",
+              "text": "$i$-nin qüvvətləri 4-dən bir təkrarlanır: $i, -1, -i, 1$."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "11-06-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "$z = 5 - 12i$ ədədinin modulunu tap.",
+          "answers": [
+            "13"
+          ],
+          "answer": "13",
+          "hints": [
+            "$|z| = \\sqrt{a^2 + b^2}$."
+          ],
+          "steps": [
+            {
+              "text": "$\\sqrt{25 + 144} = 13$",
+              "rule": "$|z| = \\sqrt{a^2 + b^2}$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-06-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Hesabla: $(1 + 2i)^2$",
+          "options": [
+            "$-3$",
+            "$5 + 4i$",
+            "$1 - 4i$",
+            "$1 + 4i$",
+            "$-3 + 4i$"
+          ],
+          "correctOption": 4,
+          "answer": "$-3 + 4i$",
+          "hints": [
+            "$i^2 = -1$ olduğunu unutma."
+          ],
+          "steps": [
+            {
+              "text": "$1 + 4i + 4i^2$",
+              "rule": "$(a + b)^2 = a^2 + 2ab + b^2$"
+            },
+            {
+              "text": "$1 + 4i - 4 = -3 + 4i$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-06-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "$i^{2026}$ neçədir?",
+          "options": [
+            "$1$",
+            "$i$",
+            "$-i$",
+            "$-1$",
+            "$0$"
+          ],
+          "correctOption": 3,
+          "answer": "$-1$",
+          "hints": [
+            "2026-nı 4-ə böl və qalığa bax."
+          ],
+          "steps": [
+            {
+              "text": "$2026 = 4 \\cdot 506 + 2$"
+            },
+            {
+              "text": "$i^{2026} = i^2 = -1$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g11-variance",
+      "section": "statistics",
+      "title": {
+        "az": "Dispersiya və Bernulli sxemi",
+        "ru": "Дисперсия и схема Бернулли"
+      },
+      "summary": {
+        "az": "Yayılma göstəriciləri və təkrar sınaqlar.",
+        "ru": "Показатели разброса и повторные испытания."
+      },
+      "subtopics": [
+        {
+          "id": "g11-variance-1",
+          "title": {
+            "az": "Dispersiya",
+            "ru": "Дисперсия"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "formula",
+              "text": "$$\\sigma^2 = \\frac{(x_1 - \\bar{x})^2 + \\ldots + (x_n - \\bar{x})^2}{n}$$"
+            },
+            {
+              "kind": "text",
+              "text": "$\\sigma$ orta kvadratik meyldir."
+            },
+            {
+              "kind": "example",
+              "text": "2, 4, 6: $\\bar{x} = 4$, $\\sigma^2 = \\frac{4 + 0 + 4}{3} = \\frac{8}{3}$."
+            }
+          ]
+        },
+        {
+          "id": "g11-variance-2",
+          "title": {
+            "az": "Bernulli düsturu",
+            "ru": "Формула Бернулли"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "$n$ asılı olmayan sınaqda ehtimalı $p$ olan hadisənin düz $k$ dəfə baş verməsi:"
+            },
+            {
+              "kind": "formula",
+              "text": "$$P_n(k) = C_n^k p^k (1 - p)^{n-k}$$"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "11-07-1",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "1, 3, 5, 7 ədədlərinin dispersiyasını tap.",
+          "answers": [
+            "5"
+          ],
+          "answer": "5",
+          "hints": [
+            "Əvvəlcə ədədi ortanı tap."
+          ],
+          "steps": [
+            {
+              "text": "$\\bar{x} = 16 : 4 = 4$"
+            },
+            {
+              "text": "$\\sigma^2 = \\frac{9 + 1 + 1 + 9}{4} = 5$",
+              "rule": "Dispersiya düsturu"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-07-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Sikkə 4 dəfə atılır. Düz 2 dəfə gerb düşməsi ehtimalı neçədir?",
+          "options": [
+            "$\\frac{1}{16}$",
+            "$\\frac{3}{8}$",
+            "$\\frac{1}{4}$",
+            "$\\frac{1}{2}$",
+            "$\\frac{5}{16}$"
+          ],
+          "correctOption": 1,
+          "answer": "$\\frac{3}{8}$",
+          "hints": [
+            "$n = 4$, $k = 2$, $p = \\frac{1}{2}$."
+          ],
+          "steps": [
+            {
+              "text": "$P_4(2) = C_4^2 \\cdot \\frac{1}{4} \\cdot \\frac{1}{4} = \\frac{6}{16} = \\frac{3}{8}$",
+              "rule": "Bernulli düsturu"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "11-07-3",
+          "type": "coded",
+          "difficulty": "hard",
+          "prompt": "Atıcının hədəfi vurma ehtimalı $0{,}8$-dir. 3 atəşdən heç olmasa birinin hədəfə dəyməsi ehtimalını tap.",
+          "answers": [
+            "0.992"
+          ],
+          "answer": "$0{,}992$",
+          "hints": [
+            "Əks hadisənin ehtimalını tap."
+          ],
+          "steps": [
+            {
+              "text": "Heç birinin dəyməməsi: $0{,}2^3 = 0{,}008$."
+            },
+            {
+              "text": "$1 - 0{,}008 = 0{,}992$",
+              "rule": "$P(A) = 1 - P(\\bar{A})$"
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

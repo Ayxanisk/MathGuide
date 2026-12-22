@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:loc="clr-namespace:MathGuide.Localization"
              x:Class="MathGuide.Pages.LoginPage"
              BackgroundColor="{StaticResource PageBg}">
 
@@ -8,7 +9,8 @@
 
         <!-- Закрыть -->
         <Grid Grid.Row="0" Padding="20,16,20,0">
-            <Border Style="{StaticResource HeaderIconChip}" HorizontalOptions="Start">
+            <Border Style="{StaticResource HeaderIconChip}" HorizontalOptions="Start"
+                    SemanticProperties.Description="{loc:Tr Common_Close}">
                 <Label Text="✕" FontSize="16" FontAttributes="Bold"
                        TextColor="{StaticResource TextPrimary}"
                        HorizontalOptions="Center" VerticalOptions="Center" />
@@ -19,7 +21,7 @@
         </Grid>
 
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="24,8,24,32" Spacing="26">
+            <VerticalStackLayout Padding="24,8,24,32" Spacing="26" MaximumWidthRequest="560">
 
                 <!-- Баннер -->
                 <Border StrokeThickness="0" Background="{StaticResource GradIndigo}"
@@ -31,9 +33,9 @@
                         <Shadow Brush="#4F5BD5" Offset="0,10" Radius="20" Opacity="0.25" />
                     </Border.Shadow>
                     <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="С возвращением!" FontSize="22" FontAttributes="Bold"
+                        <Label Text="{loc:Tr Login_Welcome}" FontSize="22" FontAttributes="Bold"
                                TextColor="{StaticResource TextOnPrimary}" />
-                        <Label Text="Войди, чтобы сохранять прогресс и баллы"
+                        <Label Text="{loc:Tr Login_Why}"
                                FontSize="13" TextColor="{StaticResource TextOnPrimaryMuted}" />
                     </VerticalStackLayout>
                 </Border>
@@ -41,7 +43,7 @@
                 <!-- Форма -->
                 <VerticalStackLayout Spacing="14">
                     <VerticalStackLayout Spacing="6">
-                        <Label Text="Email или телефон" FontSize="12.5" FontAttributes="Bold"
+                        <Label Text="{loc:Tr Account_Email}" FontSize="12.5" FontAttributes="Bold"
                                TextColor="{StaticResource TextSecondary}" />
                         <Border Style="{StaticResource FormField}">
                             <Entry x:Name="LoginEntry" Placeholder="you@example.com"
@@ -50,7 +52,7 @@
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="6">
-                        <Label Text="Пароль" FontSize="12.5" FontAttributes="Bold"
+                        <Label Text="{loc:Tr Account_Password}" FontSize="12.5" FontAttributes="Bold"
                                TextColor="{StaticResource TextSecondary}" />
                         <Border Style="{StaticResource FormField}">
                             <Entry x:Name="PasswordEntry" Placeholder="••••••••"
@@ -58,7 +60,7 @@
                         </Border>
                     </VerticalStackLayout>
 
-                    <Label Text="Забыл пароль?" FontSize="12.5" FontAttributes="Bold"
+                    <Label Text="{loc:Tr Login_Forgot}" FontSize="12.5" FontAttributes="Bold"
                            TextColor="{StaticResource Primary}" HorizontalOptions="End">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnForgotPasswordTapped" />
@@ -69,7 +71,7 @@
                 <!-- Кнопки -->
                 <VerticalStackLayout Spacing="12">
                     <Border Style="{StaticResource PrimaryButton}">
-                        <Label Text="Войти" FontSize="15" FontAttributes="Bold"
+                        <Label Text="{loc:Tr Login_SignIn}" FontSize="15" FontAttributes="Bold"
                                TextColor="{StaticResource TextOnPrimary}"
                                HorizontalOptions="Center" VerticalOptions="Center" />
                         <Border.GestureRecognizers>
@@ -78,7 +80,7 @@
                     </Border>
 
                     <Border Style="{StaticResource SecondaryButton}">
-                        <Label Text="Продолжить как гость" FontSize="14" FontAttributes="Bold"
+                        <Label Text="{loc:Tr Login_Guest}" FontSize="14" FontAttributes="Bold"
                                TextColor="{StaticResource Primary}"
                                HorizontalOptions="Center" VerticalOptions="Center" />
                         <Border.GestureRecognizers>
@@ -89,8 +91,8 @@
 
                 <!-- Ссылка на регистрацию -->
                 <HorizontalStackLayout Spacing="4" HorizontalOptions="Center">
-                    <Label Text="Нет аккаунта?" FontSize="13" TextColor="{StaticResource TextSecondary}" />
-                    <Label Text="Зарегистрироваться" FontSize="13" FontAttributes="Bold"
+                    <Label Text="{loc:Tr Login_NoAccount}" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{loc:Tr Register_Button}" FontSize="13" FontAttributes="Bold"
                            TextColor="{StaticResource Primary}">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnGoToRegisterTapped" />

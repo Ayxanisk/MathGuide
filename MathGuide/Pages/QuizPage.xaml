@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:MathGuide.Controls"
+             xmlns:loc="clr-namespace:MathGuide.Localization"
+             xmlns:m="clr-namespace:MathGuide.Models"
+             xmlns:vm="clr-namespace:MathGuide.ViewModels"
+             x:Class="MathGuide.Pages.QuizPage"
+             x:Name="PageRoot"
+             x:DataType="vm:QuizViewModel"
+             Title="{Binding Position}">
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior x:Name="BackBehavior" />
+    </Shell.BackButtonBehavior>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="20,10,20,4">
+            <ProgressBar Progress="{Binding Completion}" ProgressColor="{StaticResource Primary}" VerticalOptions="Center"
+                         SemanticProperties.Description="{Binding Position}" />
+            <Label Grid.Column="1" Text="{Binding TimeLeft}" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+        </Grid>
+
+        <c:MathView Grid.Row="1" Html="{Binding Html}" />
+
+        <VerticalStackLayout Grid.Row="2" Padding="20,8,20,16" Spacing="10" MaximumWidthRequest="720">
+            <Label Text="{Binding Feedback}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource Wrong}"
+                   HorizontalTextAlignment="Center">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsCorrect}" Value="True">
+                        <Setter Property="TextColor" Value="{StaticResource Right}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Feedback}" Value="{x:Null}">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+            <c:AnswerInputView x:Name="AnswerInput" />
+
+            <!-- Самооценка письменного задания -->
+            <VerticalStackLayout IsVisible="{Binding IsMarking}" Spacing="8">
+                <Label Text="{loc:Tr Quiz_MarkYourself}" TextColor="{StaticResource TextPrimary}" HorizontalTextAlignment="Center" />
+                <FlexLayout Wrap="Wrap" JustifyContent="Center" BindableLayout.ItemsSource="{Binding Marks}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:MarkChoice">
+                            <Button Text="{Binding Title}" Style="{StaticResource SecondaryAction}" Margin="4" WidthRequest="60" Padding="0"
+                                    Command="{Binding MarkCommand, Source={RelativeSource AncestorType={x:Type vm:QuizViewModel}}, x:DataType=vm:QuizViewModel}" CommandParameter="{Binding Value}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Button Text="{loc:Tr Quiz_Back}" Command="{Binding BackCommand}" IsVisible="{Binding CanGoBack}"
+                        Style="{StaticResource SecondaryAction}" />
+                <Button Grid.Column="1" Text="{Binding NextText}" Command="{Binding NextCommand}" Style="{StaticResource PrimaryAction}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsMarking}" Value="True">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

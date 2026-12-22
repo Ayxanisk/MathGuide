@@ -5,9 +5,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Камера нужна, чтобы распознавать математические примеры.</string>
+	<string>Kamera məsələnin şəklini çəkib mətnini oxumaq üçün lazımdır.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Доступ к фото нужен, чтобы распознавать математические примеры.</string>
+	<string>Şəkillərə giriş məsələnin şəklindən mətni oxumaq üçün lazımdır.</string>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>

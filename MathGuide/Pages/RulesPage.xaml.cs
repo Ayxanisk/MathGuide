@@ -1,24 +1,20 @@
-﻿using MathGuide.Models;
 using MathGuide.ViewModels;
 
 namespace MathGuide.Pages;
 
 public partial class RulesPage : ContentPage
 {
-    public RulesPage()
+    private readonly RulesViewModel _viewModel;
+
+    public RulesPage(RulesViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new RulesViewModel();
+        BindingContext = _viewModel = viewModel;
     }
 
-    private async void OnSectionTapped(object sender, TappedEventArgs e)
+    protected override async void OnAppearing()
     {
-        if (sender is Border { BindingContext: MathSection section })
-        {
-            await Navigation.PushModalAsync(new RulesListPage(section.Title));
-        }
+        base.OnAppearing();
+        await _viewModel.LoadAsync();
     }
-
-    private async void OnProfileTapped(object sender, TappedEventArgs e)
-        => await Navigation.PushModalAsync(new LoginPage());
 }

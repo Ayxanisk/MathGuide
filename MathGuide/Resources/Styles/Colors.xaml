@@ -12,7 +12,7 @@
 
     <Color x:Key="TextPrimary">#16162B</Color>
     <Color x:Key="TextSecondary">#5A5A75</Color>
-    <Color x:Key="TextMuted">#8A8AA3</Color>
+    <Color x:Key="TextMuted">#6A6A84</Color>
     <Color x:Key="TextOnPrimary">#FFFFFF</Color>
     <Color x:Key="TextOnPrimaryMuted">#D6D3FA</Color>
 
@@ -21,16 +21,18 @@
     <Color x:Key="Magenta">#B93EC9</Color>
     <Color x:Key="Gold">#CFA96E</Color>
     <Color x:Key="Teal">#2AA7A0</Color>
+    <Color x:Key="Right">#1B7A50</Color>
+    <Color x:Key="Wrong">#C62F27</Color>
 
-    <!-- ===== Градиенты для карточек разделов ===== -->
+    <!-- ===== Градиенты для карточек разделов (белый текст читается на обоих концах) ===== -->
     <LinearGradientBrush x:Key="GradIndigo" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="#4F5BD5" Offset="0" />
         <GradientStop Color="#7B5BE8" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="GradFire" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#F0453C" Offset="0" />
-        <GradientStop Color="#FF8A4B" Offset="1" />
+        <GradientStop Color="#D93A31" Offset="0" />
+        <GradientStop Color="#DB5F28" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="GradMagenta" StartPoint="0,0" EndPoint="1,1">
@@ -39,13 +41,13 @@
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="GradGold" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#D9B57C" Offset="0" />
-        <GradientStop Color="#C09257" Offset="1" />
+        <GradientStop Color="#B07F3C" Offset="0" />
+        <GradientStop Color="#8C6224" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="GradTeal" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#2AA7A0" Offset="0" />
-        <GradientStop Color="#3FC9A3" Offset="1" />
+        <GradientStop Color="#1E847E" Offset="0" />
+        <GradientStop Color="#278F74" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="GradNight" StartPoint="0,0" EndPoint="1,1">

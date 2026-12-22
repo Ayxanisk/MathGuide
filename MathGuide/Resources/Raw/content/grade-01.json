@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "grade": 1,
+  "topics": [
+    {
+      "id": "g01-numbers-20",
+      "section": "arithmetic",
+      "title": {
+        "az": "20-yə qədər ədədlər",
+        "ru": "Числа до 20"
+      },
+      "summary": {
+        "az": "Sayma, müqayisə, onluq və təklik.",
+        "ru": "Счёт, сравнение, десятки и единицы."
+      },
+      "subtopics": [
+        {
+          "id": "g01-numbers-20-1",
+          "title": {
+            "az": "Onluq və təklik",
+            "ru": "Десятки и единицы"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "10 təklik birlikdə 1 onluq edir. 14 ədədində 1 onluq və 4 təklik var."
+            },
+            {
+              "kind": "formula",
+              "text": "$$14 = 10 + 4$$"
+            },
+            {
+              "kind": "example",
+              "text": "17 ədədi: 1 onluq və 7 təklik, yəni $17 = 10 + 7$."
+            }
+          ]
+        },
+        {
+          "id": "g01-numbers-20-2",
+          "title": {
+            "az": "Müqayisə",
+            "ru": "Сравнение"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Sayarkən sonra gələn ədəd daha böyükdür. Böyükdür: $>$, kiçikdir: $<$, bərabərdir: $=$."
+            },
+            {
+              "kind": "example",
+              "text": "$12 > 9$, çünki sayarkən 12 ədədi 9-dan sonra gəlir."
+            },
+            {
+              "kind": "tip",
+              "text": "İşarənin açıq tərəfi həmişə böyük ədədə baxır."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "1-01-1",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "1 onluq və 6 təklikdən ibarət ədəd hansıdır?",
+          "options": [
+            "10",
+            "16",
+            "61",
+            "6",
+            "7"
+          ],
+          "correctOption": 1,
+          "answer": "16",
+          "hints": [
+            "1 onluq 10 deməkdir."
+          ],
+          "steps": [
+            {
+              "text": "1 onluq $= 10$."
+            },
+            {
+              "text": "$10 + 6 = 16$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "1-01-2",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "15 ilə 17 arasında hansı ədəd var?",
+          "answers": [
+            "16"
+          ],
+          "answer": "16",
+          "hints": [
+            "15-dən sonra gələn ədədi de."
+          ],
+          "steps": [
+            {
+              "text": "15-dən sonra 16 gəlir, 16-dan sonra isə 17."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "1-01-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Hansı müqayisə doğrudur?",
+          "options": [
+            "$13 > 11$",
+            "$20 < 18$",
+            "$9 > 12$",
+            "$15 < 14$",
+            "$10 = 11$"
+          ],
+          "correctOption": 0,
+          "answer": "$13 > 11$",
+          "hints": [
+            "Hər ədədin saymada yerini tap."
+          ],
+          "steps": [
+            {
+              "text": "11 ədədi saymada 13-dən əvvəl gəlir, ona görə $13 > 11$."
+            },
+            {
+              "text": "Qalan müqayisələrin hamısı səhvdir."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g01-add-sub-20",
+      "section": "arithmetic",
+      "title": {
+        "az": "20 dairəsində toplama və çıxma",
+        "ru": "Сложение и вычитание до 20"
+      },
+      "summary": {
+        "az": "Onluğa tamamlama üsulu.",
+        "ru": "Приём дополнения до десятка."
+      },
+      "subtopics": [
+        {
+          "id": "g01-add-sub-20-1",
+          "title": {
+            "az": "Onluğa tamamlama",
+            "ru": "Дополнение до десятка"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Toplama zamanı əvvəlcə birinci ədədi 10-a tamamla, sonra qalanı əlavə et."
+            },
+            {
+              "kind": "example",
+              "text": "$8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$"
+            }
+          ]
+        },
+        {
+          "id": "g01-add-sub-20-2",
+          "title": {
+            "az": "Çıxma",
+            "ru": "Вычитание"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Çıxma toplamanın əksidir. Cavabı toplama ilə yoxlamaq olar."
+            },
+            {
+              "kind": "formula",
+              "text": "$$13 - 5 = 8, \\quad 8 + 5 = 13$$"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "1-02-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $7 + 6$",
+          "answers": [
+            "13"
+          ],
+          "answer": "13",
+          "hints": [
+            "7-ni 10-a tamamlamaq üçün neçə lazımdır?"
+          ],
+          "steps": [
+            {
+              "text": "$7 + 3 = 10$"
+            },
+            {
+              "text": "6-dan 3 götürdük, 3 qaldı: $10 + 3 = 13$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "1-02-2",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Hesabla: $15 - 8$",
+          "answers": [
+            "7"
+          ],
+          "answer": "7",
+          "hints": [
+            "Əvvəlcə 5 çıx, sonra qalanını."
+          ],
+          "steps": [
+            {
+              "text": "$15 - 5 = 10$"
+            },
+            {
+              "text": "8-dən 5-ni çıxdıq, 3 qaldı: $10 - 3 = 7$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "1-02-3",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Ayanın 12 alması var idi. 4 almanı dostuna verdi, sonra 3 alma aldı. Neçə alması oldu?",
+          "options": [
+            "5",
+            "11",
+            "19",
+            "8",
+            "13"
+          ],
+          "correctOption": 1,
+          "answer": "11",
+          "hints": [
+            "Vermək çıxma, almaq toplama deməkdir."
+          ],
+          "steps": [
+            {
+              "text": "$12 - 4 = 8$ alma qaldı."
+            },
+            {
+              "text": "$8 + 3 = 11$ alma oldu."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g01-shapes",
+      "section": "geometry",
+      "title": {
+        "az": "Sadə həndəsi fiqurlar",
+        "ru": "Простые фигуры"
+      },
+      "summary": {
+        "az": "Üçbucaq, kvadrat, düzbucaqlı və dairə.",
+        "ru": "Треугольник, квадрат, прямоугольник и круг."
+      },
+      "subtopics": [
+        {
+          "id": "g01-shapes-1",
+          "title": {
+            "az": "Fiqurların tərəfləri",
+            "ru": "Стороны фигур"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Üçbucağın 3 tərəfi və 3 bucağı var. Kvadratın və düzbucaqlının 4 tərəfi və 4 bucağı var. Dairənin tərəfi yoxdur."
+            },
+            {
+              "kind": "tip",
+              "text": "Kvadratın bütün tərəfləri bərabərdir."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "1-03-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Üçbucağın neçə tərəfi var?",
+          "answers": [
+            "3"
+          ],
+          "answer": "3",
+          "hints": [
+            "Fiqurun adına diqqət et."
+          ],
+          "steps": [
+            {
+              "text": "Üçbucağın 3 bucağı və 3 tərəfi var."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "1-03-2",
+          "type": "choice",
+          "difficulty": "easy",
+          "prompt": "Bütün tərəfləri bərabər olan dördbucaqlı hansıdır?",
+          "options": [
+            "Nöqtə",
+            "Dairə",
+            "Düz xətt",
+            "Kvadrat",
+            "Üçbucaq"
+          ],
+          "correctOption": 3,
+          "answer": "Kvadrat",
+          "hints": [
+            "Dörd tərəfi olan fiquru axtar."
+          ],
+          "steps": [
+            {
+              "text": "Kvadratın 4 tərəfi var və hamısı bərabərdir."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "1-03-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "2 üçbucaq və 1 kvadratın birlikdə neçə tərəfi var?",
+          "answers": [
+            "10"
+          ],
+          "answer": "10",
+          "hints": [
+            "Hər fiqurun tərəflərini ayrı say."
+          ],
+          "steps": [
+            {
+              "text": "2 üçbucaq: $3 + 3 = 6$ tərəf."
+            },
+            {
+              "text": "1 kvadrat: 4 tərəf."
+            },
+            {
+              "text": "$6 + 4 = 10$."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g01-length-cm",
+      "section": "measurement",
+      "title": {
+        "az": "Uzunluq: santimetr",
+        "ru": "Длина: сантиметр"
+      },
+      "summary": {
+        "az": "Xətkeşlə ölçmə və müqayisə.",
+        "ru": "Измерение линейкой и сравнение."
+      },
+      "subtopics": [
+        {
+          "id": "g01-length-cm-1",
+          "title": {
+            "az": "Santimetrlə ölçmə",
+            "ru": "Измерение в сантиметрах"
+          },
+          "verification": {
+            "status": "draft"
+          },
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Uzunluğu xətkeşlə ölçürük. Parçanın bir ucunu 0 bölgüsünə qoy, o biri ucunun göstərdiyi ədədi oxu."
+            },
+            {
+              "kind": "example",
+              "text": "Bir ucu 0-da, o biri ucu 7-də olan parçanın uzunluğu 7 sm-dir."
+            },
+            {
+              "kind": "tip",
+              "text": "Ölçməyə 1-dən yox, 0-dan başla."
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "1-04-1",
+          "type": "coded",
+          "difficulty": "easy",
+          "prompt": "Lent 9 sm idi. Ondan 4 sm kəsdilər. Neçə santimetr qaldı?",
+          "answers": [
+            "5"
+          ],
+          "answer": "5 sm",
+          "hints": [
+            "Kəsmək çıxma deməkdir."
+          ],
+          "steps": [
+            {
+              "text": "$9 - 4 = 5$ sm."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "1-04-2",
+          "type": "choice",
+          "difficulty": "medium",
+          "prompt": "Parçanın bir ucu xətkeşin 2, o biri ucu 8 bölgüsündədir. Uzunluğu neçə santimetrdir?",
+          "options": [
+            "8 sm",
+            "10 sm",
+            "6 sm",
+            "2 sm",
+            "7 sm"
+          ],
+          "correctOption": 2,
+          "answer": "6 sm",
+          "hints": [
+            "Parça 0-dan başlamır."
+          ],
+          "steps": [
+            {
+              "text": "Uclar arasındakı fərqi tapırıq: $8 - 2 = 6$ sm."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "1-04-3",
+          "type": "coded",
+          "difficulty": "medium",
+          "prompt": "Qırmızı lent 11 sm, mavi lent ondan 5 sm uzundur. Mavi lent neçə santimetrdir?",
+          "answers": [
+            "16"
+          ],
+          "answer": "16 sm",
+          "hints": [
+            "\"5 sm uzundur\" 5 əlavə etmək deməkdir."
+          ],
+          "steps": [
+            {
+              "text": "$11 + 5 = 16$ sm."
+            }
+          ],
+          "verification": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
