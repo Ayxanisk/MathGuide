@@ -1,0 +1,108 @@
+"""Opens the app on a running Android emulator, walks through the main screens and saves screenshots.
+
+Fails when the app crashes or an expected text does not appear.
+Usage: python3 .github/smoke_test.py path/to/app.apk output-folder
+"""
+import pathlib
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ElementTree
+
+PACKAGE = "com.companyname.mathguide"
+apk, output = sys.argv[1], pathlib.Path(sys.argv[2])
+output.mkdir(parents=True, exist_ok=True)
+
+
+def adb(*arguments, check=True):
+    return subprocess.run(["adb", *arguments], check=check, capture_output=True, timeout=300).stdout
+
+
+def nodes():
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
+    text = adb("exec-out", "cat", "/sdcard/ui.xml", check=False).decode("utf-8", "replace")
+    try:
+        return list(ElementTree.fromstring(text).iter("node"))
+    except ElementTree.ParseError:
+        return []
+
+
+def find(text, timeout=40):
+    """Waits for a node whose text or description starts with the text."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        for node in nodes():
+            if any(node.get(name, "").casefold().startswith(text.casefold()) for name in ("text", "content-desc")):
+                return node
+        time.sleep(1)
+    shot("failure")
+    print("On screen:", [n.get("text") or n.get("content-desc") for n in nodes() if n.get("text") or n.get("content-desc")])
+    print(adb("logcat", "-d", "-t", "400", "AndroidRuntime:E", "DOTNET:V", "mono-rt:E", "*:S", check=False).decode("utf-8", "replace"))
+    sys.exit(f"'{text}' did not appear")
+
+
+def tap(text):
+    left, top, right, bottom = map(int, re.findall(r"\d+", find(text).get("bounds")))
+    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+    time.sleep(2)
+
+
+def shot(name):
+    (output / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p"))
+
+
+adb("install", "-r", apk)
+adb("logcat", "-c", check=False)
+adb("shell", "monkey", "-p", PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
+
+find("Salam", timeout=120)
+find("Buradan başla")
+shot("1-home")
+
+tap("Dərslər")
+find("Ədədlər və hesab")
+shot("2-lessons")
+tap("Ədədlər və hesab")
+tap("Adi kəsrlər")
+find("Test həll et")
+find("Əsas xassə")  # inside the formula view
+time.sleep(3)
+shot("3-topic")
+
+tap("Test həll et")
+find("Sual 1/3")
+time.sleep(3)
+shot("4-quiz")
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+tap("Testdən çıx")
+tap("Məsələlər")
+tap("Hesabla")
+tap("İpucu göstər")
+tap("Həlli göstər")
+find("Addım-addım həll")
+time.sleep(3)
+shot("5-solution")
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+time.sleep(1)
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+time.sleep(1)
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+time.sleep(1)
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+
+tap("Testlər")
+find("Uyğun məsələ")
+shot("6-tests")
+tap("Kalkulyator")
+tap("Məsələn: 5x")
+adb("shell", "input", "text", "5x=5x+1")
+adb("shell", "input", "keyevent", "KEYCODE_ENTER")
+find("Həlli yoxdur")
+shot("7-calculator")
+adb("shell", "input", "keyevent", "KEYCODE_ESCAPE")
+tap("İnkişaf")
+find("cavab")
+shot("8-progress")
+
+print("All screens opened.")
