@@ -53,9 +53,7 @@ public static class UserSession
         ValidateCredentials(name, email, password);
 
         var normalizedEmail = NormalizeEmail(email);
-        var existing = await _database!.Table<UserAccount>()
-            .FirstOrDefaultAsync(user => user.Email == normalizedEmail);
-        if (existing is not null)
+        if (await FindByEmailAsync(normalizedEmail) is not null)
             throw new InvalidOperationException(L.T("Account_Exists"));
 
         var salt = RandomNumberGenerator.GetBytes(16);
@@ -67,7 +65,7 @@ public static class UserSession
             PasswordHash = HashPassword(password, salt)
         };
 
-        await _database.InsertAsync(user);
+        await _database!.InsertAsync(user);
         await SetCurrentUserAsync(user);
     }
 
@@ -77,8 +75,7 @@ public static class UserSession
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
             throw new ArgumentException(L.T("Account_FillLogin"));
 
-        var user = await _database!.Table<UserAccount>()
-            .FirstOrDefaultAsync(item => item.Email == NormalizeEmail(email));
+        var user = await FindByEmailAsync(NormalizeEmail(email));
         if (user is null || !VerifyPassword(password, user.PasswordHash, user.PasswordSalt))
             throw new InvalidOperationException(L.T("Account_WrongLogin"));
 
@@ -94,14 +91,13 @@ public static class UserSession
             throw new ArgumentException(L.T("Account_FillName"));
 
         var normalizedEmail = NormalizeEmail(email);
-        var duplicate = await _database!.Table<UserAccount>()
-            .FirstOrDefaultAsync(user => user.Email == normalizedEmail && user.Id != _currentUser.Id);
-        if (duplicate is not null)
+        var owner = await FindByEmailAsync(normalizedEmail);
+        if (owner is not null && owner.Id != _currentUser.Id)
             throw new InvalidOperationException(L.T("Account_Exists"));
 
         _currentUser.Name = name.Trim();
         _currentUser.Email = normalizedEmail;
-        await _database.UpdateAsync(_currentUser);
+        await _database!.UpdateAsync(_currentUser);
         Changed?.Invoke(null, EventArgs.Empty);
     }
 
@@ -143,6 +139,13 @@ public static class UserSession
         Preferences.Default.Set(CurrentUserIdKey, user.Id);
         Changed?.Invoke(null, EventArgs.Empty);
         return Task.CompletedTask;
+    }
+
+    // Compared in memory: SQLite cannot run NormalizeEmail, and older accounts may differ in letter case.
+    private static async Task<UserAccount?> FindByEmailAsync(string normalizedEmail)
+    {
+        var users = await _database!.Table<UserAccount>().ToListAsync();
+        return users.FirstOrDefault(user => string.Equals(user.Email, normalizedEmail, StringComparison.OrdinalIgnoreCase));
     }
 
     private static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
